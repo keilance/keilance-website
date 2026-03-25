@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KEILANCE — The Art of Professional Body Brightening. Advanced Luminosity & Body Radiance Systems. 北海道乳酸を核心成分とした、日本発のプロフェッショナル・ボディブライトニングシステム。" />
+  <meta name="theme-color" content="#F8F5F0" />
+  <title>KEILANCE — The Art of Professional Body Brightening</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <meta property="og:title"       content="KEILANCE — The Art of Professional Body Brightening" />
+  <meta property="og:description" content="Advanced Luminosity & Body Radiance Systems. 北海道乳酸の力で、身体の輝きを芸術へ。" />
+  <meta property="og:type"        content="website" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════ -->
+<header class="nav" role="banner">
+  <a href="#" class="nav-logo" aria-label="KEILANCE Home">KEILANCE</a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#philosophy" data-i18n="nav-philosophy">Philosophy</a>
+    <a href="#aesthetics" data-i18n="nav-aesthetics">Aesthetics</a>
+    <a href="#treatment"  data-i18n="nav-treatment">Treatment</a>
+    <a href="#products"   data-i18n="nav-products">Products</a>
+    <a href="#salon"      data-i18n="nav-salon">Salon</a>
+    <a href="#contact"    data-i18n="nav-contact">Contact</a>
+  </nav>
+
+  <div class="nav-lang" role="group" aria-label="Language selector">
+    <button data-lang="ja" aria-label="日本語">JP</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="en" class="active" aria-label="English">EN</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="zh" aria-label="中文">ZH</button>
+  </div>
+
+  <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-lines" aria-hidden="true"></div>
+  <div class="hero-jp-accent" aria-hidden="true">美</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="hero-eyebrow">Professional Body Brightening — Tokyo, Japan</p>
+    <h1 class="hero-title">KEILANCE</h1>
+    <div class="hero-divider" aria-hidden="true"></div>
+    <p class="hero-tagline" data-i18n="hero-tagline">The Art of Professional Body Brightening</p>
+    <p class="hero-jp-sub" data-i18n="hero-sub">身体の輝きを、芸術へ</p>
+    <button class="hero-scroll" onclick="document.getElementById('philosophy').scrollIntoView({behavior:'smooth'})" aria-label="Scroll to content">
+      <span class="hero-scroll-line" aria-hidden="true"></span>
+      <span data-i18n="hero-scroll">Discover</span>
+    </button>
+  </div>
+</section>
+
+<!-- ══ BRAND ESSENCE ════════════════════════════════════════ -->
+<section class="brand-essence" aria-label="Brand Essence">
+  <div class="brand-essence-inner">
+    <div class="essence-strip reveal">
+      <div class="essence-item">
+        <span class="essence-jp" data-i18n="e1-jp">「身体は、最も長く忘れられてきた奢侈品だ」</span>
+        <span class="essence-en" data-i18n="e1-en">The body is the most long-forgotten luxury.</span>
+      </div>
+      <div class="essence-divider" aria-hidden="true">—</div>
+      <div class="essence-item">
+        <span class="essence-jp" data-i18n="e2-jp">「私たちはスキンケアを売らない。信念を売る」</span>
+        <span class="essence-en" data-i18n="e2-en">We don't sell skincare. We sell belief.</span>
+      </div>
+      <div class="essence-divider" aria-hidden="true">—</div>
+      <div class="essence-item">
+        <span class="essence-jp" data-i18n="e3-jp">「元々美しかったことを思い出させるために存在する」</span>
+        <span class="essence-en" data-i18n="e3-en">We exist to remind you of the beauty you always had.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PHILOSOPHY ═══════════════════════════════════════════ -->
+<section class="philosophy" id="philosophy" aria-label="Brand Philosophy">
+  <div class="philosophy-bg-char" aria-hidden="true">構</div>
+  <div class="philosophy-inner">
+    <header class="philosophy-header reveal">
+      <span class="section-label" data-i18n="phil-label">Our Philosophy</span>
+      <h2 class="section-title-display" data-i18n="phil-title">Beauty Within Structure</h2>
+      <p class="section-title-jp" data-i18n="phil-sub">美的哲学の四柱</p>
+    </header>
+
+    <div class="philosophy-pillars" role="list">
+      <article class="pillar reveal reveal-delay-1" role="listitem">
+        <div class="pillar-number">01</div>
+        <div class="pillar-jp">構造</div>
+        <div class="pillar-en" data-i18n="p1-en">Structure</div>
+        <p class="pillar-text" data-i18n="p1-txt">真の美は内なる秩序から。すべての工程・成分・空間デザインは深く考えられた構造。私たちは「差不多」に反対する。</p>
+      </article>
+      <article class="pillar reveal reveal-delay-2" role="listitem">
+        <div class="pillar-number">02</div>
+        <div class="pillar-jp">精緻</div>
+        <div class="pillar-en" data-i18n="p2-en">Precision</div>
+        <p class="pillar-text" data-i18n="p2-txt">曖昧さは顧客への不敬。成分・手法・コミュニケーション、すべてに精確さを求める。精准即尊重。</p>
+      </article>
+      <article class="pillar reveal reveal-delay-3" role="listitem">
+        <div class="pillar-number">03</div>
+        <div class="pillar-jp">均衡</div>
+        <div class="pillar-en" data-i18n="p3-en">Balance</div>
+        <p class="pillar-text" data-i18n="p3-txt">過ぎず足りず。肌が「ケアされている」と感じ、「侵害されている」とは感じさせない。平衡即智慧。</p>
+      </article>
+      <article class="pillar reveal reveal-delay-4" role="listitem">
+        <div class="pillar-number">04</div>
+        <div class="pillar-jp">恒久</div>
+        <div class="pillar-en" data-i18n="p4-en">Longevity</div>
+        <p class="pillar-text" data-i18n="p4-txt">一時の感動ではなく、3ヶ月後・3年後も感謝される選択を作る。恒久即価値。</p>
+      </article>
+    </div>
+
+    <div class="philosophy-manifesto reveal">
+      <blockquote class="manifesto-quote" data-i18n="manifesto-quote">"身体護理を、真剣に向き合うべき<br>生活哲学へ。"</blockquote>
+      <div class="manifesto-meta">
+        <div class="manifesto-meta-label" data-i18n="manifesto-meta-label">Brand Mission</div>
+        <p class="manifesto-meta-text" data-i18n="manifesto-meta-text">让身体护理，<br>成为一种值得被认真对待<br>的生活哲学</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRAND ORIGIN ══════════════════════════════════════════ -->
+<section class="origin" aria-label="Brand Origin">
+  <div class="origin-inner">
+    <div class="origin-grid">
+      <div class="origin-content reveal">
+        <span class="section-label" style="color:var(--amber);" data-i18n="origin-label">Brand Origin</span>
+        <h2 class="section-title-display" style="color:#F8F5F0; margin-bottom:2.5rem;" data-i18n="origin-title">The Name<br><em>Keilance</em></h2>
+        <p class="body-text" style="color:rgba(248,245,240,0.6); margin-bottom:3rem;" data-i18n="origin-body">Every letter carries an unwavering commitment to perfection and innovation.</p>
+        <div class="origin-letters">
+          <div class="origin-letter-block">
+            <span class="origin-letter">KEI</span>
+            <div class="origin-letter-desc" data-i18n="kei-desc"><strong>創業者 Kei の魂</strong><br>「究極の美」への探求を体現する。創業者の名が示す通り、美への終わりなき問いが、このブランドの始まりである。</div>
+          </div>
+          <div class="origin-letter-block">
+            <span class="origin-letter">LANCE</span>
+            <div class="origin-letter-desc" data-i18n="lance-desc"><strong>すべての女性の内なる光</strong><br>すべての女性の内なる美を照らす光の象徴。ランの花のように、気高く優雅に、独自の魅力を放ち続ける。</div>
+          </div>
+        </div>
+      </div>
+      <div class="origin-visual reveal reveal-delay-2">
+        <div class="origin-frame">
+          <div class="origin-frame-content">
+            <span class="origin-frame-char">蘭</span>
+            <div class="origin-frame-label" data-i18n="origin-frame-label">Like an orchid—noble, graceful,<br>radiating its own unique brilliance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AESTHETICS ════════════════════════════════════════════ -->
+<section class="aesthetics" id="aesthetics" aria-label="Japanese Aesthetics">
+  <div class="aesthetics-inner">
+    <header class="aesthetics-header">
+      <div class="aesthetics-desc reveal">
+        <span class="section-label" data-i18n="aes-label">Japanese Aesthetics</span>
+        <h2 class="section-title-display" data-i18n="aes-title">四つの美の<br>見方</h2>
+        <p class="section-title-jp" data-i18n="aes-sub">日式身蕴美学 · 四次元情緒価値</p>
+        <p class="body-text mt-sm" data-i18n="aes-body">気韻は全身に宿り、風骨は顔を超える。<br>身体を丁寧に慈しむことで、時を超えた美の姿勢が成就する。</p>
+      </div>
+      <div class="aesthetics-line reveal reveal-delay-1" aria-hidden="true"></div>
+    </header>
+
+    <div class="aesthetics-grid" role="list">
+      <article class="aesthetic-card reveal reveal-delay-1" role="listitem">
+        <div class="aesthetic-card-bg" aria-hidden="true">間</div>
+        <div class="aesthetic-jp">間</div>
+        <div class="aesthetic-romaji" data-i18n="ma-romaji">Ma — Whitespace</div>
+        <div class="aesthetic-line-accent" aria-hidden="true"></div>
+        <p class="aesthetic-text" data-i18n="ma-text">手法のリズムに意図的な余白。沈黙は身体と意識の対話。その静けさの中にこそ、癒しが宿る。</p>
+      </article>
+      <article class="aesthetic-card reveal reveal-delay-2" role="listitem">
+        <div class="aesthetic-card-bg" aria-hidden="true">和</div>
+        <div class="aesthetic-jp">和</div>
+        <div class="aesthetic-romaji" data-i18n="wa-romaji">Wa — Harmony</div>
+        <div class="aesthetic-line-accent" aria-hidden="true"></div>
+        <p class="aesthetic-text" data-i18n="wa-text">力感・温度・リズムの調和。タオルの温度から手法の締めくくりまで——細部の気配が品格を生む。</p>
+      </article>
+      <article class="aesthetic-card reveal reveal-delay-3" role="listitem">
+        <div class="aesthetic-card-bg" aria-hidden="true">丁</div>
+        <div class="aesthetic-jp">丁寧</div>
+        <div class="aesthetic-romaji" data-i18n="teinei-romaji">Teinei — Meticulous Care</div>
+        <div class="aesthetic-line-accent" aria-hidden="true"></div>
+        <p class="aesthetic-text" data-i18n="teinei-text">統一された圧力・温度・リズムの調和が日本美学の均衡を映す。細部への配慮こそが、最高の敬意の形。</p>
+      </article>
+      <article class="aesthetic-card reveal reveal-delay-4" role="listitem">
+        <div class="aesthetic-card-bg" aria-hidden="true">静</div>
+        <div class="aesthetic-jp">静</div>
+        <div class="aesthetic-romaji" data-i18n="shizuka-romaji">Shizuka — Inner Quiet</div>
+        <div class="aesthetic-line-accent" aria-hidden="true"></div>
+        <p class="aesthetic-text" data-i18n="shizuka-text">施術後、透明感ある肌だけでなく、深い静けさと自己帰属感を持ち帰る。それが KEILANCEの約束。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TREATMENT ════════════════════════════════════════════ -->
+<section class="treatment" id="treatment" aria-label="Signature Treatment">
+  <div class="treatment-inner">
+    <div class="treatment-grid">
+      <div class="treatment-content">
+        <span class="section-label reveal" data-i18n="treat-label">Signature Treatment</span>
+        <h2 class="section-title-display reveal reveal-delay-1" data-i18n="treat-title">Hokkaido<br>Lactic Pelling</h2>
+        <p class="treatment-name reveal reveal-delay-2" data-i18n="treat-name">北海道乳酸 全身美白システム</p>
+        <p class="treatment-body reveal reveal-delay-2" data-i18n="treat-body">世界初の「全身美白」コンセプトを実現した、北海道産低温発酵乳酸による唯一無二のボディセラピー。競合他社がトラネキサム酸やハーブ系成分を使う中、KEILANCEの北海道産乳酸は、原産地固有の菌株による特許成分であり、複製不可能。<br><br>AHA（α-ヒドロキシ酸）ファミリーとして、角質代謝を促進し、肌色を明るく整え、バリア機能を細胞レベルから再構築する。</p>
+
+        <div class="treatment-ingredients reveal reveal-delay-2">
+          <div class="ingredients-label" data-i18n="ingr-label">5大美白ターゲット成分</div>
+          <div class="ingredients-list">
+            <div class="ingredient-item">
+              <span class="ingredient-abbr">LA</span>
+              <span class="ingredient-name" data-i18n="ingr-la-name">天然乳酸 6%</span>
+              <span class="ingredient-note" data-i18n="ingr-la-note">北海道由来・メラニン除去</span>
+            </div>
+            <div class="ingredient-item">
+              <span class="ingredient-abbr">AR</span>
+              <span class="ingredient-name" data-i18n="ingr-ar-name">α-アルブチン</span>
+              <span class="ingredient-note" data-i18n="ingr-ar-note">チロシナーゼ抑制・シミ改善</span>
+            </div>
+            <div class="ingredient-item">
+              <span class="ingredient-abbr">VC</span>
+              <span class="ingredient-name" data-i18n="ingr-vc-name">ビタミンC誘導体</span>
+              <span class="ingredient-note" data-i18n="ingr-vc-note">高浸透・くすみ防止</span>
+            </div>
+            <div class="ingredient-item">
+              <span class="ingredient-abbr">HA</span>
+              <span class="ingredient-name" data-i18n="ingr-ha-name">トリプルヒアルロン酸</span>
+              <span class="ingredient-note" data-i18n="ingr-ha-note">超低分子・深層潤い</span>
+            </div>
+            <div class="ingredient-item">
+              <span class="ingredient-abbr">TX</span>
+              <span class="ingredient-name" data-i18n="ingr-tx-name">トラネキサム酸 &amp; APPS</span>
+              <span class="ingredient-note" data-i18n="ingr-tx-note">メラニン合成初期防止</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#salon" class="treatment-cta reveal reveal-delay-3">
+          <span data-i18n="treat-cta">施術について問い合わせる</span>
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+            <path d="M0 5H14M10 1L14.5 5L10 9" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="treatment-visual reveal reveal-delay-2">
+        <div class="treatment-frame">
+          <img src="photos/image21.jpeg" alt="KEILANCE Hokkaido Lactic Acid Product Line" class="treatment-frame-img" loading="lazy" />
+          <div class="treatment-frame-overlay">
+            <div class="treatment-frame-content">
+              <span class="treatment-frame-kanji">乳</span>
+              <span class="treatment-frame-label" data-i18n="treat-frame-label">Hokkaido Lactic Acid</span>
+            </div>
+            <div class="treatment-tag" data-i18n="treat-tag">Exclusive Formula</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-process reveal">
+      <div class="process-header">
+        <span class="section-label" data-i18n="process-label">Treatment Process</span>
+        <h3 style="font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2.5rem); font-weight:300; color:#F8F5F0; letter-spacing:0.02em;">
+          <span data-i18n="process-title">24時間めぐる美白サイクル</span><br>
+          <span style="font-style:italic; opacity:0.5; font-size:0.6em;" data-i18n="process-subtitle">9-Step Brightening Ritual</span>
+        </h3>
+      </div>
+      <div class="process-steps">
+        <div class="process-step"><span class="step-num">01</span><span class="step-name" data-i18n="step-1">オールインワン<br>クレンジングジェル</span></div>
+        <div class="process-step"><span class="step-num">02</span><span class="step-name" data-i18n="step-2">天然乳酸<br>ピーリング液</span></div>
+        <div class="process-step"><span class="step-num">03</span><span class="step-name" data-i18n="step-3">pH<br>中和液</span></div>
+        <div class="process-step"><span class="step-num">04</span><span class="step-name" data-i18n="step-4">美白マスク<br>米発酵液配合</span></div>
+        <div class="process-step"><span class="step-num">05</span><span class="step-name" data-i18n="step-5">高濃度ヒアルロン酸<br>美容液</span></div>
+        <div class="process-step"><span class="step-num">06</span><span class="step-name" data-i18n="step-6">ビタミンC<br>美容液</span></div>
+        <div class="process-step"><span class="step-num">07</span><span class="step-name" data-i18n="step-7">α-アルブチン<br>美容液</span></div>
+        <div class="process-step"><span class="step-num">08</span><span class="step-name" data-i18n="step-8">美白保湿<br>ボディミルク</span></div>
+        <div class="process-step"><span class="step-num">09</span><span class="step-name" data-i18n="step-9">SPF保護 &amp;<br>仕上げ</span></div>
+      </div>
+    </div>
+
+    <div class="treatment-features" role="list">
+      <article class="treatment-feature reveal reveal-delay-1" role="listitem">
+        <div class="treatment-feature-icon">源</div>
+        <h3 class="treatment-feature-title" data-i18n="feat-1-title">Pure Origin</h3>
+        <p class="treatment-feature-text" data-i18n="feat-1-text">北海道の気候と雪解け水固有の低温発酵プロセスにより生成。この菌株は場所に固有であり、他では再現不可能。</p>
+      </article>
+      <article class="treatment-feature reveal reveal-delay-2" role="listitem">
+        <div class="treatment-feature-icon">技</div>
+        <h3 class="treatment-feature-title" data-i18n="feat-2-title">Medical-Grade Precision</h3>
+        <p class="treatment-feature-text" data-i18n="feat-2-text">小売基準を遥かに超えるプロフェッショナルグレードの濃度。全身への治療的適用システムとして開発。</p>
+      </article>
+      <article class="treatment-feature reveal reveal-delay-3" role="listitem">
+        <div class="treatment-feature-icon">果</div>
+        <h3 class="treatment-feature-title" data-i18n="feat-3-title">Compounding Results</h3>
+        <p class="treatment-feature-text" data-i18n="feat-3-text">一時的な明るさではなく、施術を重ねるごとに蓄積される。3ヶ月後・3年後も感謝される身体の輝きの体系。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ═════════════════════════════════════════════════ -->
+<div class="stats" aria-label="Brand metrics">
+  <div class="stats-inner">
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number"><span data-count="5" data-suffix="">—</span><sup>億円+</sup></div>
+      <div class="stat-label" data-i18n="stat1-label">Annual Revenue</div>
+      <div class="stat-sub" data-i18n="stat1-sub">年間売上実績</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number"><span data-count="250" data-suffix="">—</span><sup>Salons</sup></div>
+      <div class="stat-label" data-i18n="stat2-label">Certified Partner Salons</div>
+      <div class="stat-sub" data-i18n="stat2-sub">認定提携サロン数</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number"><span data-count="19" data-suffix="">—</span><sup>Countries</sup></div>
+      <div class="stat-label" data-i18n="stat3-label">Countries &amp; Regions</div>
+      <div class="stat-sub" data-i18n="stat3-sub">展開国・地域</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-4">
+      <div class="stat-number"><span data-count="1000" data-suffix="">—</span><sup>Target</sup></div>
+      <div class="stat-label" data-i18n="stat4-label">Salon Network Vision</div>
+      <div class="stat-sub" data-i18n="stat4-sub">サロンネットワーク目標</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRODUCTS ══════════════════════════════════════════════ -->
+<section class="products" id="products" aria-label="Product Ecosystem">
+  <div class="products-inner">
+    <header class="products-header">
+      <div class="products-header-left reveal">
+        <span class="section-label" data-i18n="prod-label">Product Ecosystem</span>
+        <h2 class="section-title-display" data-i18n="prod-title">Four Pillars<br>of Care</h2>
+        <p class="section-title-jp" data-i18n="prod-sub">製品エコシステム</p>
+      </div>
+      <div class="products-header-right reveal reveal-delay-1">
+        <p class="body-text" data-i18n="prod-body">プロサロン施術から、ホームケアの日常儀式まで。KEILANCE製品エコシステムは、輝きの旅のあらゆる段階を支える4つの柱で構成される。</p>
+      </div>
+    </header>
+
+    <div class="products-grid" role="list">
+      <article class="product-card reveal reveal-delay-1" role="listitem">
+        <div class="product-card-bg">
+          <div class="product-card-fill product-card-fill-1">
+            <img src="photos/image28.jpeg" alt="Peeling Products" loading="lazy" class="product-card-img" />
+          </div>
+          <div class="product-card-inner">
+            <div class="product-number">01</div>
+            <div class="product-category" data-i18n="p1-cat">Professional</div>
+            <div class="product-name-jp">北海道乳酸 Pelling</div>
+            <div class="product-name-en" data-i18n="p1-subname">Salon Professional</div>
+            <div class="product-card-line" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <p class="product-desc" data-i18n="p1-desc">サロン専用・全身美白システム。9ステップ、24時間めぐる美白サイクル。プロ濃度の北海道乳酸。</p>
+          <div class="product-price">¥30,000 — ¥80,000+</div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-2" role="listitem">
+        <div class="product-card-bg">
+          <div class="product-card-fill product-card-fill-2">
+            <img src="photos/image45.jpeg" alt="Ficus Shining Products" loading="lazy" class="product-card-img" />
+          </div>
+          <div class="product-card-inner">
+            <div class="product-number">02</div>
+            <div class="product-category" data-i18n="p2-cat">Home Care</div>
+            <div class="product-name-jp">Ficus Shining</div>
+            <div class="product-name-en" data-i18n="p2-subname">地中海イチジクシリーズ</div>
+            <div class="product-card-line" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <p class="product-desc" data-i18n="p2-desc">フランス・グラースの調香師による特注フレグランス。3日で透明感。72時間保湿持続。</p>
+          <div class="product-price" data-i18n="p2-price">Home Care Line</div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-3" role="listitem">
+        <div class="product-card-bg">
+          <div class="product-card-fill product-card-fill-3"></div>
+          <div class="product-card-inner">
+            <div class="product-number">03</div>
+            <div class="product-category" data-i18n="p3-cat">Medical Grade</div>
+            <div class="product-name-jp">EXOQUEEN</div>
+            <div class="product-name-en" data-i18n="p3-subname">Exosome Anti-Aging</div>
+            <div class="product-card-line" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <p class="product-desc" data-i18n="p3-desc">72時間でリバイタライズ。28日で逆転。エレクトロポレーション技術で真皮層2.0mmに直達。</p>
+          <div class="product-price" data-i18n="p3-price">Medical Line</div>
+        </div>
+      </article>
+
+      <article class="product-card reveal reveal-delay-4" role="listitem">
+        <div class="product-card-bg">
+          <div class="product-card-fill product-card-fill-4"></div>
+          <div class="product-card-inner">
+            <div class="product-number">04</div>
+            <div class="product-category" data-i18n="p4-cat">Longevity</div>
+            <div class="product-name-jp">Amber</div>
+            <div class="product-name-en" data-i18n="p4-subname">Long-term Wellness</div>
+            <div class="product-card-line" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="product-card-content">
+          <p class="product-desc" data-i18n="p4-desc">恒久的な美学のための長寿ウェルネス。美を一時のイベントではなく、持続する哲学として。</p>
+          <div class="product-price" data-i18n="p4-price">Longevity Line</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="ficus-detail reveal">
+      <div class="ficus-detail-inner">
+        <div class="ficus-text">
+          <span class="section-label" style="color:var(--amber);" data-i18n="ficus-label">Ficus Shining — Featured</span>
+          <h3 style="font-family:var(--font-display); font-size:clamp(1.8rem,4vw,3.5rem); font-weight:300; margin:1rem 0 1.5rem; letter-spacing:0.02em;" data-i18n="ficus-title">地中海の陽光を、<br><em>肌に閉じ込める</em></h3>
+          <p class="body-text" style="max-width:420px; margin-bottom:2rem;" data-i18n="ficus-body">フランス・グラースの世界最高峰の調香師が手がける特注フレグランス。地中海の陽光・清らかさ・イチジクの芳醇な香りに肌を浸す、唯一無二のホームケア体験。</p>
+        </div>
+        <div class="ficus-notes">
+          <div class="note-layer">
+            <span class="note-label" data-i18n="note-top-label">Top</span>
+            <span class="note-content">Lemon · Fig</span>
+          </div>
+          <div class="note-layer">
+            <span class="note-label" data-i18n="note-mid-label">Middle</span>
+            <span class="note-content">Floral · Fig · Coconut</span>
+          </div>
+          <div class="note-layer">
+            <span class="note-label" data-i18n="note-last-label">Last</span>
+            <span class="note-content">Fig · Vanilla · Musk</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SPA ═══════════════════════════════════════════════════ -->
+<section class="spa" aria-label="Spa Concept">
+  <div class="spa-inner">
+    <header class="spa-header reveal">
+      <span class="section-label" style="color:var(--amber-light);" data-i18n="spa-label">Spa Experience</span>
+      <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="spa-title">Hinoki Spa<br><em style="font-size:0.55em; opacity:0.5;">桧木スパ体験</em></h2>
+    </header>
+    <div class="spa-elements">
+      <div class="spa-element reveal reveal-delay-1">
+        <div class="spa-element-jp">桧</div>
+        <div class="spa-element-en" data-i18n="spa1-en">Hinoki</div>
+        <p class="spa-element-text" data-i18n="spa1-text">日本桧木の芳息が、静寂と安神の空間を創る</p>
+      </div>
+      <div class="spa-element reveal reveal-delay-2">
+        <div class="spa-element-jp">石</div>
+        <div class="spa-element-en" data-i18n="spa2-en">Stone</div>
+        <p class="spa-element-text" data-i18n="spa2-text">天然石材の沈稳な質感が内なる安定をもたらす</p>
+      </div>
+      <div class="spa-element reveal reveal-delay-3">
+        <div class="spa-element-jp">水</div>
+        <div class="spa-element-en" data-i18n="spa3-en">Water</div>
+        <p class="spa-element-text" data-i18n="spa3-text">潺潺と流れる水音が、心身を静かに浄化する</p>
+      </div>
+      <div class="spa-element reveal reveal-delay-4">
+        <div class="spa-element-jp">光</div>
+        <div class="spa-element-en" data-i18n="spa4-en">Light</div>
+        <p class="spa-element-text" data-i18n="spa4-text">柔らかな光と余白が、禅の韻と沈黙の詩を生む</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MANIFESTO ════════════════════════════════════════════ -->
+<section class="manifesto-section" aria-label="Brand Manifesto">
+  <div class="manifesto-section-inner">
+    <header class="manifesto-section-header reveal">
+      <span class="section-label" data-i18n="manifest-label">Brand Manifesto</span>
+      <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="manifest-title">六つの誓い<br><span style="font-size:0.55em; opacity:0.5; font-style:italic;">Six Sacred Vows</span></h2>
+    </header>
+
+    <div class="manifesto-vows" role="list">
+      <article class="vow-item reveal reveal-delay-1" role="listitem">
+        <div class="vow-num">Ⅰ</div>
+        <div class="vow-content">
+          <div class="vow-jp">永遠に大衆化しない</div>
+          <div class="vow-en" data-i18n="vow1-en">Never Mass-Market</div>
+          <p class="vow-text" data-i18n="vow1-text">稀少性がブランド価値の一部。大衆化はブランドの意味を失わせる。排他性はエリート主義ではなく、誠実さである。</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-2" role="listitem">
+        <div class="vow-num">Ⅱ</div>
+        <div class="vow-content">
+          <div class="vow-jp">永遠に割引・セールをしない</div>
+          <div class="vow-en" data-i18n="vow2-en">Never Compete on Price</div>
+          <p class="vow-text" data-i18n="vow2-text">価格戦争はブランドの自己否定。私たちは価値で勝つ。価格そのものが、基準の声明である。</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-1" role="listitem">
+        <div class="vow-num">Ⅲ</div>
+        <div class="vow-content">
+          <div class="vow-jp">永遠に効能を誇張しない</div>
+          <div class="vow-en" data-i18n="vow3-en">Never Exaggerate Efficacy</div>
+          <p class="vow-text" data-i18n="vow3-text">奇跡の約束はしない。不安を煽らない。本物の効能は結果で語る。信頼を積み上げ、緊急性を演出しない。</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-2" role="listitem">
+        <div class="vow-num">Ⅳ</div>
+        <div class="vow-content">
+          <div class="vow-jp">永遠に成分を妥協しない</div>
+          <div class="vow-en" data-i18n="vow4-en">Never Compromise Ingredients</div>
+          <p class="vow-text" data-i18n="vow4-text">北海道乳酸の純度基準は交渉不可。コスト削減のための成分妥協はない。成分こそがブランドである。</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-1" role="listitem">
+        <div class="vow-num">Ⅴ</div>
+        <div class="vow-content">
+          <div class="vow-jp">永遠に日本の魂を失わない</div>
+          <div class="vow-en" data-i18n="vow5-en">Never Lose the Japanese Soul</div>
+          <p class="vow-text" data-i18n="vow5-text">言語はローカライズできる。しかし、日本の美学的精神は希釈しない。すべての市場に、ひとつの魂。</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-2" role="listitem">
+        <div class="vow-num">Ⅵ</div>
+        <div class="vow-content">
+          <div class="vow-jp">永遠に急いで拡大しない</div>
+          <div class="vow-en" data-i18n="vow6-en">Never Rush Expansion</div>
+          <p class="vow-text" data-i18n="vow6-text">3年遅れても、誤った方法で速く進まない。すべての市場・パートナー・製品ラインが問いに答えなければならない——「これはKEILANCEか?」</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SALON ═════════════════════════════════════════════════ -->
+<section class="salon" id="salon" aria-label="Salon Partnership">
+  <div class="salon-inner">
+    <div class="salon-content">
+      <span class="section-label reveal" data-i18n="salon-label">Salon Partnership</span>
+      <h2 class="section-title-display reveal reveal-delay-1" data-i18n="salon-title">Certified<br>Keilance Salons</h2>
+      <p class="section-title-jp reveal reveal-delay-1" data-i18n="salon-sub">認定サロン制度</p>
+
+      <div class="salon-benefits reveal reveal-delay-2">
+        <div class="salon-benefit">
+          <div class="salon-benefit-icon" aria-hidden="true"></div>
+          <div class="salon-benefit-content">
+            <div class="salon-benefit-title" data-i18n="benefit1-title">独占販売権</div>
+            <p class="salon-benefit-text" data-i18n="benefit1-text">認定サロンは地域のKEILANCEプロフェッショナル治療システムへの独占的な権利を受け取る。小売不可。チェーン不可。</p>
+          </div>
+        </div>
+        <div class="salon-benefit">
+          <div class="salon-benefit-icon" aria-hidden="true"></div>
+          <div class="salon-benefit-content">
+            <div class="salon-benefit-title" data-i18n="benefit2-title">完全トレーニング＆認定</div>
+            <p class="salon-benefit-text" data-i18n="benefit2-text">KEILANCE技術・哲学・儀式の包括的トレーニング。医学博士・住吉周子医師監修のカリキュラム。</p>
+          </div>
+        </div>
+        <div class="salon-benefit">
+          <div class="salon-benefit-icon" aria-hidden="true"></div>
+          <div class="salon-benefit-content">
+            <div class="salon-benefit-title" data-i18n="benefit3-title">ブランドエコシステムサポート</div>
+            <p class="salon-benefit-text" data-i18n="benefit3-text">マーケティング素材、ビジュアル標準、クライアントジャーニー設計。すべての認定サロンが妥協なくKEILANCE基準を体現。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-3" style="display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:3rem;">
+        <a href="mailto:salon@keilance.com" class="btn-primary">
+          <span data-i18n="salon-cta1">サロン提携を問い合わせる</span>
+          <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+            <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </a>
+        <a href="#treatment" class="btn-secondary">
+          <span data-i18n="salon-cta2">施術について</span>
+          <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+            <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="salon-visual reveal reveal-delay-2">
+      <div class="salon-frame">
+        <div class="salon-frame-text">
+          <span class="salon-frame-jp">認</span>
+          <span class="salon-frame-label" data-i18n="salon-cert-label">Certified Partner Salon</span>
+        </div>
+        <div class="salon-cert-badge">
+          <div class="salon-cert-badge-label">KEILANCE</div>
+          <div class="salon-cert-badge-text" data-i18n="salon-cert-text">Certified Salon</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROADMAP ═══════════════════════════════════════════════ -->
+<section class="roadmap" aria-label="Growth Roadmap">
+  <div class="roadmap-inner">
+    <header class="roadmap-header reveal">
+      <span class="section-label" style="color:var(--amber-light);" data-i18n="road-label">Strategic Vision</span>
+      <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="road-title">成長ロードマップ<br><em style="font-size:0.5em; opacity:0.4; font-style:italic;">Growth Roadmap</em></h2>
+    </header>
+    <div class="roadmap-phases">
+      <div class="roadmap-phase reveal reveal-delay-1">
+        <div class="phase-marker" data-i18n="phase1-marker">Now</div>
+        <div class="phase-revenue">5億円</div>
+        <div class="phase-label" data-i18n="phase1-label">コアサロン 250店</div>
+        <div class="phase-desc" data-i18n="phase1-desc">日本・アジアの基盤確立。代理店80%・直営20%。</div>
+      </div>
+      <div class="roadmap-arrow" aria-hidden="true">→</div>
+      <div class="roadmap-phase reveal reveal-delay-2">
+        <div class="phase-marker" data-i18n="phase2-marker">3 Years</div>
+        <div class="phase-revenue">10億円</div>
+        <div class="phase-label" data-i18n="phase2-label">代理店 200店以上</div>
+        <div class="phase-desc" data-i18n="phase2-desc">中国・東南アジア規模化。ホームケア拡充。</div>
+      </div>
+      <div class="roadmap-arrow" aria-hidden="true">→</div>
+      <div class="roadmap-phase reveal reveal-delay-3">
+        <div class="phase-marker" data-i18n="phase3-marker">5 Years</div>
+        <div class="phase-revenue">20億円</div>
+        <div class="phase-label" data-i18n="phase3-label">アジア全域安定</div>
+        <div class="phase-desc" data-i18n="phase3-desc">SG・Dubai・HK 新市場立ち上げ。</div>
+      </div>
+      <div class="roadmap-arrow" aria-hidden="true">→</div>
+      <div class="roadmap-phase reveal reveal-delay-4">
+        <div class="phase-marker" data-i18n="phase4-marker">10 Years</div>
+        <div class="phase-revenue">50億円+</div>
+        <div class="phase-label" data-i18n="phase4-label">グローバルブランド</div>
+        <div class="phase-desc" data-i18n="phase4-desc">ヨーロッパ進出。ウェルネス分野での確立。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ═══════════════════════════════════════════════ -->
+<section class="contact-section" id="contact" aria-label="Contact">
+  <div class="contact-inner">
+    <div class="contact-content reveal">
+      <span class="section-label" data-i18n="contact-label">Contact</span>
+      <h2 class="section-title-display" data-i18n="contact-title">東京銀座<br><em style="font-size:0.55em; opacity:0.6;">Tokyo Ginza HQ</em></h2>
+    </div>
+    <div class="contact-details reveal reveal-delay-1">
+      <div class="contact-item">
+        <span class="contact-label" data-i18n="c-hq-label">Headquarters</span>
+        <span class="contact-value" data-i18n="c-hq-value">東京都中央区銀座7丁目14番15号 SKビル4階</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label" data-i18n="c-tel-label">Phone</span>
+        <span class="contact-value"><a href="tel:0368227983">03-6822-7983</a><span style="font-size:0.72rem; color:var(--text-muted);" data-i18n="c-tel-hours"> （平日 9:00〜18:00）</span></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label" data-i18n="c-access-label">Access</span>
+        <span class="contact-value" data-i18n="c-access-value">東京メトロ銀座駅 徒歩2分 / 東銀座駅 徒歩4分</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label" data-i18n="c-gen-label">General</span>
+        <span class="contact-value"><a href="mailto:info@keilance.com">info@keilance.com</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label" data-i18n="c-partner-label">Salon Partnership</span>
+        <span class="contact-value"><a href="mailto:salon@keilance.com">salon@keilance.com</a></span>
+      </div>
+    </div>
+    <div class="contact-locations reveal reveal-delay-2">
+      <div class="location-label" data-i18n="loc-title">Global Locations</div>
+      <div class="location-list">
+        <span class="location-item">🇯🇵 Tokyo · Ginza (HQ)</span>
+        <span class="location-item">🇨🇳 Guangzhou (Flagship)</span>
+        <span class="location-item">🇺🇸 New York · Manhattan<br><em style="font-size:0.8em; opacity:0.6;">NEDESHIKO</em></span>
+        <span class="location-item">🇺🇸 Los Angeles</span>
+        <span class="location-item">🇨🇦 Toronto</span>
+        <span class="location-item" style="color:var(--amber);">+ 19 Countries &amp; Regions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">KEILANCE</div>
+        <div class="footer-tagline" data-i18n="foot-tagline">Defined by Structure. Refined by Beauty.</div>
+        <p class="footer-brand-text" data-i18n="foot-brand">Advanced Luminosity &amp; Body Radiance Systems.<br>日本発・北海道乳酸を核心成分とした<br>プロフェッショナル・ボディブライトニングシステム。<br><br>アジアを起点に19カ国・地域へ展開。</p>
+      </div>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-nav">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#philosophy" data-i18n="nav-philosophy">Philosophy</a></li>
+          <li><a href="#aesthetics" data-i18n="nav-aesthetics">Aesthetics</a></li>
+          <li><a href="#treatment"  data-i18n="nav-treatment">Treatment</a></li>
+          <li><a href="#products"   data-i18n="nav-products">Products</a></li>
+          <li><a href="#salon"      data-i18n="nav-salon">Salon</a></li>
+          <li><a href="#contact"    data-i18n="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-prod">Products</div>
+        <ul class="footer-links">
+          <li><a href="#products">Hokkaido Lactic Pelling</a></li>
+          <li><a href="#products">Ficus Shining</a></li>
+          <li><a href="#products">EXOQUEEN</a></li>
+          <li><a href="#products">Amber</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-medical">Medical Supervision</div>
+          <p style="font-size:0.72rem; font-weight:300; color:rgba(248,245,240,0.35); line-height:1.8;" data-i18n="foot-medical-text">医学博士<br>住吉周子医師<br>監修・提携</p>
+        </div>
+      </nav>
+      <div>
+        <div class="footer-col-title" data-i18n="foot-col-contact">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:0368227983">03-6822-7983</a></li>
+          <li><a href="mailto:info@keilance.com">info@keilance.com</a></li>
+          <li><a href="mailto:salon@keilance.com">salon@keilance.com</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-markets">Markets</div>
+          <ul class="footer-links">
+            <li><a href="#">Japan · China</a></li>
+            <li><a href="#">Korea · USA</a></li>
+            <li><a href="#">France · SE Asia</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-i18n="foot-copy">© 2026 Kei.beauty株式会社 / KEILANCE. All rights reserved.</div>
+      <div class="footer-bottom-jp">構造が美学である · 精準が尊重である · 平衡が智慧である · 恒久が価値である</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

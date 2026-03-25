@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdftotext '/Users/yamamoto/githubproject/keilancehomepage/KEILANCE brandbook内部.pdf' -)",
+      "Bash(brew install:*)",
+      "Bash(python3:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3 -c \":*)",
+      "Read(//tmp/**)",
+      "Bash(pdfinfo '/Users/yamamoto/githubproject/keilancehomepage/KEILANCE brandbook内部.pdf')",
+      "Skill(update-config)",
+      "Bash(open:*)"
+    ]
+  }
+}
