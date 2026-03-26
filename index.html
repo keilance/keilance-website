@@ -18,6 +18,8 @@
 </head>
 <body>
 
+<div class="scroll-progress" aria-hidden="true"></div>
+
 <div class="cursor" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
 
@@ -42,6 +44,15 @@
     <button data-lang="zh" aria-label="中文">ZH</button>
   </div>
 
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+    <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+    <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+    </svg>
+  </button>
+
   <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -50,6 +61,7 @@
 <!-- ══ HERO ════════════════════════════════════════════════ -->
 <section class="hero" aria-label="Hero">
   <div class="hero-bg" aria-hidden="true"></div>
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
   <div class="hero-lines" aria-hidden="true"></div>
   <div class="hero-jp-accent" aria-hidden="true">美</div>
 
@@ -84,6 +96,93 @@
         <span class="essence-jp" data-i18n="e3-jp">「元々美しかったことを思い出させるために存在する」</span>
         <span class="essence-en" data-i18n="e3-en">We exist to remind you of the beauty you always had.</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRAND STORY (Apple-style scroll) ════════════════════ -->
+<section class="brand-story" id="story" aria-label="Brand Story">
+  <div class="story-scroll-space">
+    <div class="story-sticky">
+
+      <!-- progress dots -->
+      <div class="story-nav" aria-hidden="true">
+        <button class="story-dot active" data-chapter="0"></button>
+        <button class="story-dot" data-chapter="1"></button>
+        <button class="story-dot" data-chapter="2"></button>
+        <button class="story-dot" data-chapter="3"></button>
+        <button class="story-dot" data-chapter="4"></button>
+      </div>
+
+      <!-- chapter counter -->
+      <div class="story-counter"><span class="story-counter-current">01</span> / 05</div>
+
+      <!-- background kanji (changes per chapter) -->
+      <div class="story-bg-char" aria-hidden="true">始</div>
+
+      <!-- Chapter 0: The Beginning -->
+      <div class="story-chapter active" data-chapter="0">
+        <span class="story-label" data-i18n="story-0-label">Chapter One</span>
+        <h2 class="story-title" data-i18n="story-0-title">The Beginning</h2>
+        <p class="story-subtitle" data-i18n="story-0-sub">Ginza, Tokyo — 2015</p>
+        <div class="story-divider" aria-hidden="true"></div>
+        <p class="story-body" data-i18n="story-0-body">In the heart of Ginza, founder Kei asked a question no one was asking: why does the world treat the body as an afterthought? Facial care had become art. Body care remained routine. That gap became the origin of KEILANCE.</p>
+        <div class="story-accent" data-i18n="story-0-accent">「なぜ身体は、忘れられた奢侈品なのか」</div>
+      </div>
+
+      <!-- Chapter 1: The Discovery -->
+      <div class="story-chapter" data-chapter="1">
+        <span class="story-label" data-i18n="story-1-label">Chapter Two</span>
+        <h2 class="story-title" data-i18n="story-1-title">The Discovery</h2>
+        <p class="story-subtitle" data-i18n="story-1-sub">Hokkaido, Japan</p>
+        <div class="story-divider" aria-hidden="true"></div>
+        <p class="story-body" data-i18n="story-1-body">Deep in Hokkaido's pristine environment, a unique bacterial strain produces lactic acid through low-temperature fermentation — impossible to replicate anywhere else on Earth. This became our core: a patented ingredient born from place, not a lab.</p>
+        <div class="story-accent" data-i18n="story-1-accent">「北海道の大地が生んだ、唯一無二の成分」</div>
+      </div>
+
+      <!-- Chapter 2: The Philosophy -->
+      <div class="story-chapter" data-chapter="2">
+        <span class="story-label" data-i18n="story-2-label">Chapter Three</span>
+        <h2 class="story-title" data-i18n="story-2-title">The Philosophy</h2>
+        <p class="story-subtitle" data-i18n="story-2-sub">Structure. Precision. Balance. Longevity.</p>
+        <div class="story-divider" aria-hidden="true"></div>
+        <p class="story-body" data-i18n="story-2-body">We don't sell skincare. We sell belief. Every formulation, every ritual, every space is designed with the same conviction: body care deserves to be a life philosophy worth taking seriously.</p>
+        <div class="story-accent" data-i18n="story-2-accent">「身体護理を、生活哲学へ」</div>
+      </div>
+
+      <!-- Chapter 3: The Proof -->
+      <div class="story-chapter" data-chapter="3">
+        <span class="story-label" data-i18n="story-3-label">Chapter Four</span>
+        <h2 class="story-title" data-i18n="story-3-title">The Proof</h2>
+        <p class="story-subtitle" data-i18n="story-3-sub">Numbers Tell the Story</p>
+        <div class="story-divider" aria-hidden="true"></div>
+        <div class="story-stats">
+          <div class="story-stat">
+            <span class="story-stat-num" data-target="19">0</span>
+            <span class="story-stat-label" data-i18n="story-3-stat1">Countries & Regions</span>
+          </div>
+          <div class="story-stat">
+            <span class="story-stat-num" data-target="250">0</span>
+            <span class="story-stat-label" data-i18n="story-3-stat2">Certified Salons</span>
+          </div>
+          <div class="story-stat">
+            <span class="story-stat-num" data-target="5">0</span>
+            <span class="story-stat-unit">億円+</span>
+            <span class="story-stat-label" data-i18n="story-3-stat3">Annual Revenue</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 4: The Future -->
+      <div class="story-chapter" data-chapter="4">
+        <span class="story-label" data-i18n="story-4-label">Chapter Five</span>
+        <h2 class="story-title" data-i18n="story-4-title">The Future</h2>
+        <p class="story-subtitle" data-i18n="story-4-sub">One Soul Across All Markets</p>
+        <div class="story-divider" aria-hidden="true"></div>
+        <p class="story-body" data-i18n="story-4-body">From Tokyo to the world. Language may be localized, but the Japanese aesthetic spirit is never diluted. Every market, every partner, every product must answer one question: Is this KEILANCE?</p>
+        <div class="story-accent" data-i18n="story-4-accent">「すべての市場に、ひとつの魂」</div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -263,14 +362,11 @@
 
       <div class="treatment-visual reveal reveal-delay-2">
         <div class="treatment-frame">
-          <img src="photos/image21.jpeg" alt="KEILANCE Hokkaido Lactic Acid Product Line" class="treatment-frame-img" loading="lazy" />
-          <div class="treatment-frame-overlay">
-            <div class="treatment-frame-content">
-              <span class="treatment-frame-kanji">乳</span>
-              <span class="treatment-frame-label" data-i18n="treat-frame-label">Hokkaido Lactic Acid</span>
-            </div>
-            <div class="treatment-tag" data-i18n="treat-tag">Exclusive Formula</div>
+          <div class="treatment-frame-content">
+            <span class="treatment-frame-kanji">乳</span>
+            <span class="treatment-frame-label" data-i18n="treat-frame-label">Hokkaido Lactic Acid</span>
           </div>
+          <div class="treatment-tag" data-i18n="treat-tag">Exclusive Formula</div>
         </div>
       </div>
     </div>
@@ -283,16 +379,17 @@
           <span style="font-style:italic; opacity:0.5; font-size:0.6em;" data-i18n="process-subtitle">9-Step Brightening Ritual</span>
         </h3>
       </div>
+      <div class="process-line-track" aria-hidden="true"><div class="process-line-fill"></div></div>
       <div class="process-steps">
-        <div class="process-step"><span class="step-num">01</span><span class="step-name" data-i18n="step-1">オールインワン<br>クレンジングジェル</span></div>
-        <div class="process-step"><span class="step-num">02</span><span class="step-name" data-i18n="step-2">天然乳酸<br>ピーリング液</span></div>
-        <div class="process-step"><span class="step-num">03</span><span class="step-name" data-i18n="step-3">pH<br>中和液</span></div>
-        <div class="process-step"><span class="step-num">04</span><span class="step-name" data-i18n="step-4">美白マスク<br>米発酵液配合</span></div>
-        <div class="process-step"><span class="step-num">05</span><span class="step-name" data-i18n="step-5">高濃度ヒアルロン酸<br>美容液</span></div>
-        <div class="process-step"><span class="step-num">06</span><span class="step-name" data-i18n="step-6">ビタミンC<br>美容液</span></div>
-        <div class="process-step"><span class="step-num">07</span><span class="step-name" data-i18n="step-7">α-アルブチン<br>美容液</span></div>
-        <div class="process-step"><span class="step-num">08</span><span class="step-name" data-i18n="step-8">美白保湿<br>ボディミルク</span></div>
-        <div class="process-step"><span class="step-num">09</span><span class="step-name" data-i18n="step-9">SPF保護 &amp;<br>仕上げ</span></div>
+        <div class="process-step"><span class="step-num">01</span><span class="step-name" data-i18n="step-1">オールインワン<br>クレンジングジェル</span><div class="step-detail" data-i18n="step-1-detail">肌表面の汚れ・皮脂・メイク残りを優しく除去。施術の浸透効率を最大化するための第一歩。</div></div>
+        <div class="process-step"><span class="step-num">02</span><span class="step-name" data-i18n="step-2">天然乳酸<br>ピーリング液</span><div class="step-detail" data-i18n="step-2-detail">北海道産低温発酵乳酸6%を全身に塗布。古い角質を穏やかに溶解し、メラニンを含む老廃細胞を除去。</div></div>
+        <div class="process-step"><span class="step-num">03</span><span class="step-name" data-i18n="step-3">pH<br>中和液</span><div class="step-detail" data-i18n="step-3-detail">酸性ピーリング後の肌pHを最適値に戻す。肌への刺激を最小限に抑え、バリア機能を保護。</div></div>
+        <div class="process-step"><span class="step-num">04</span><span class="step-name" data-i18n="step-4">美白マスク<br>米発酵液配合</span><div class="step-detail" data-i18n="step-4-detail">日本伝統の米発酵技術を活用。トラネキサム酸配合でメラニン生成を抑制しながら深層保湿。</div></div>
+        <div class="process-step"><span class="step-num">05</span><span class="step-name" data-i18n="step-5">高濃度ヒアルロン酸<br>美容液</span><div class="step-detail" data-i18n="step-5-detail">3種の分子量のヒアルロン酸が表皮から真皮まで多層保湿。ピーリング後の肌に即座に潤いを補充。</div></div>
+        <div class="process-step"><span class="step-num">06</span><span class="step-name" data-i18n="step-6">ビタミンC<br>美容液</span><div class="step-detail" data-i18n="step-6-detail">高浸透型ビタミンC誘導体が酸化ストレスを中和。コラーゲン生成を促進し、くすみを防止。</div></div>
+        <div class="process-step"><span class="step-num">07</span><span class="step-name" data-i18n="step-7">α-アルブチン<br>美容液</span><div class="step-detail" data-i18n="step-7-detail">チロシナーゼ活性を選択的に抑制。既存のシミを薄くし、新たなメラニン生成を未然に防ぐ。</div></div>
+        <div class="process-step"><span class="step-num">08</span><span class="step-name" data-i18n="step-8">美白保湿<br>ボディミルク</span><div class="step-detail" data-i18n="step-8-detail">有効成分を肌に封じ込めるリッチなボディミルク。72時間持続保湿で施術効果を最大限に持続。</div></div>
+        <div class="process-step"><span class="step-num">09</span><span class="step-name" data-i18n="step-9">SPF保護 &amp;<br>仕上げ</span><div class="step-detail" data-i18n="step-9-detail">施術後の敏感な肌を紫外線から保護。美白効果の維持と新たな色素沈着の予防を両立。</div></div>
       </div>
     </div>
 
@@ -312,6 +409,33 @@
         <h3 class="treatment-feature-title" data-i18n="feat-3-title">Compounding Results</h3>
         <p class="treatment-feature-text" data-i18n="feat-3-text">一時的な明るさではなく、施術を重ねるごとに蓄積される。3ヶ月後・3年後も感謝される身体の輝きの体系。</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEFORE / AFTER ══════════════════════════════════════ -->
+<section class="before-after" aria-label="Before and After">
+  <div class="before-after-inner">
+    <span class="section-label" data-i18n="ba-label" style="color:var(--amber); text-align:center; display:block;">Results</span>
+    <h2 class="section-title-display" data-i18n="ba-title" style="text-align:center; margin-bottom:4rem;">Visible Transformation</h2>
+    <div class="ba-compare">
+      <div class="ba-side ba-before-side">
+        <div class="ba-skin ba-skin-before" aria-hidden="true"></div>
+        <span class="ba-label-tag" data-i18n="ba-before">Before</span>
+      </div>
+      <div class="ba-side ba-after-side">
+        <div class="ba-skin ba-skin-after" aria-hidden="true"></div>
+        <span class="ba-label-tag" data-i18n="ba-after">After</span>
+      </div>
+      <div class="ba-slider" aria-label="Drag to compare">
+        <div class="ba-slider-line"></div>
+        <div class="ba-slider-handle">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7 4L3 10L7 16" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M13 4L17 10L13 16" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -360,7 +484,7 @@
       <article class="product-card reveal reveal-delay-1" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-1">
-            <img src="photos/image28.jpeg" alt="Peeling Products" loading="lazy" class="product-card-img" />
+
           </div>
           <div class="product-card-inner">
             <div class="product-number">01</div>
@@ -379,7 +503,7 @@
       <article class="product-card reveal reveal-delay-2" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-2">
-            <img src="photos/image45.jpeg" alt="Ficus Shining Products" loading="lazy" class="product-card-img" />
+
           </div>
           <div class="product-card-inner">
             <div class="product-number">02</div>
@@ -397,7 +521,9 @@
 
       <article class="product-card reveal reveal-delay-3" role="listitem">
         <div class="product-card-bg">
-          <div class="product-card-fill product-card-fill-3"></div>
+          <div class="product-card-fill product-card-fill-3">
+
+          </div>
           <div class="product-card-inner">
             <div class="product-number">03</div>
             <div class="product-category" data-i18n="p3-cat">Medical Grade</div>
@@ -414,7 +540,9 @@
 
       <article class="product-card reveal reveal-delay-4" role="listitem">
         <div class="product-card-bg">
-          <div class="product-card-fill product-card-fill-4"></div>
+          <div class="product-card-fill product-card-fill-4">
+
+          </div>
           <div class="product-card-inner">
             <div class="product-number">04</div>
             <div class="product-category" data-i18n="p4-cat">Longevity</div>
@@ -430,6 +558,16 @@
       </article>
     </div>
 
+    <div class="products-carousel-nav" aria-label="Carousel navigation">
+      <button class="carousel-arrow carousel-arrow-left" aria-label="Previous">
+        <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M16 5H2M6 1L1.5 5L6 9" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <div class="carousel-dots"></div>
+      <button class="carousel-arrow carousel-arrow-right" aria-label="Next">
+        <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M10 1L14.5 5L10 9" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+    </div>
+
     <div class="ficus-detail reveal">
       <div class="ficus-detail-inner">
         <div class="ficus-text">
@@ -437,18 +575,27 @@
           <h3 style="font-family:var(--font-display); font-size:clamp(1.8rem,4vw,3.5rem); font-weight:300; margin:1rem 0 1.5rem; letter-spacing:0.02em;" data-i18n="ficus-title">地中海の陽光を、<br><em>肌に閉じ込める</em></h3>
           <p class="body-text" style="max-width:420px; margin-bottom:2rem;" data-i18n="ficus-body">フランス・グラースの世界最高峰の調香師が手がける特注フレグランス。地中海の陽光・清らかさ・イチジクの芳醇な香りに肌を浸す、唯一無二のホームケア体験。</p>
         </div>
-        <div class="ficus-notes">
-          <div class="note-layer">
-            <span class="note-label" data-i18n="note-top-label">Top</span>
-            <span class="note-content">Lemon · Fig</span>
+        <div class="ficus-notes ficus-pyramid">
+          <div class="pyramid-layer pyramid-top">
+            <div class="pyramid-shape"></div>
+            <div class="pyramid-info">
+              <span class="note-label" data-i18n="note-top-label">Top</span>
+              <span class="note-content">Lemon · Fig</span>
+            </div>
           </div>
-          <div class="note-layer">
-            <span class="note-label" data-i18n="note-mid-label">Middle</span>
-            <span class="note-content">Floral · Fig · Coconut</span>
+          <div class="pyramid-layer pyramid-mid">
+            <div class="pyramid-shape"></div>
+            <div class="pyramid-info">
+              <span class="note-label" data-i18n="note-mid-label">Middle</span>
+              <span class="note-content">Floral · Fig · Coconut</span>
+            </div>
           </div>
-          <div class="note-layer">
-            <span class="note-label" data-i18n="note-last-label">Last</span>
-            <span class="note-content">Fig · Vanilla · Musk</span>
+          <div class="pyramid-layer pyramid-last">
+            <div class="pyramid-shape"></div>
+            <div class="pyramid-info">
+              <span class="note-label" data-i18n="note-last-label">Last</span>
+              <span class="note-content">Fig · Vanilla · Musk</span>
+            </div>
           </div>
         </div>
       </div>
@@ -545,6 +692,39 @@
           <p class="vow-text" data-i18n="vow6-text">3年遅れても、誤った方法で速く進まない。すべての市場・パートナー・製品ラインが問いに答えなければならない——「これはKEILANCEか?」</p>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══════════════════════════════════════════ -->
+<section class="testimonials" aria-label="Testimonials">
+  <div class="testimonials-watermark" aria-hidden="true">声</div>
+  <div class="testimonials-inner">
+    <span class="section-label" data-i18n="test-label" style="color:var(--amber-light); text-align:center; display:block;">Client Voices</span>
+    <div class="testimonial-carousel">
+      <div class="testimonial-track">
+        <div class="testimonial-slide">
+          <blockquote class="testimonial-quote" data-i18n="test-1-quote">"After just three sessions, my skin had a luminosity I hadn't seen in years. This isn't skincare — it's transformation."</blockquote>
+          <cite class="testimonial-cite" data-i18n="test-1-cite">— Yuki M., Tokyo</cite>
+        </div>
+        <div class="testimonial-slide">
+          <blockquote class="testimonial-quote" data-i18n="test-2-quote">"The attention to detail in every step is extraordinary. You can feel the philosophy behind each touch."</blockquote>
+          <cite class="testimonial-cite" data-i18n="test-2-cite">— Sarah L., New York</cite>
+        </div>
+        <div class="testimonial-slide">
+          <blockquote class="testimonial-quote" data-i18n="test-3-quote">"I've tried countless brightening treatments across Asia. Nothing compares to KEILANCE's Hokkaido lactic system."</blockquote>
+          <cite class="testimonial-cite" data-i18n="test-3-cite">— Chen Wei, Guangzhou</cite>
+        </div>
+        <div class="testimonial-slide">
+          <blockquote class="testimonial-quote" data-i18n="test-4-quote">"It's not just about the results — it's the entire experience. The silence, the precision, the calm you carry home."</blockquote>
+          <cite class="testimonial-cite" data-i18n="test-4-cite">— Mika T., Osaka</cite>
+        </div>
+        <div class="testimonial-slide">
+          <blockquote class="testimonial-quote" data-i18n="test-5-quote">"Six months later, I still receive compliments. The compounding effect is real — my skin keeps improving."</blockquote>
+          <cite class="testimonial-cite" data-i18n="test-5-cite">— Isabelle R., Paris</cite>
+        </div>
+      </div>
+      <div class="testimonial-dots"></div>
     </div>
   </div>
 </section>

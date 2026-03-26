@@ -51,11 +51,17 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 function animateCounter(el, target, duration = 2000) {
   const start    = performance.now();
   const isFloat  = target % 1 !== 0;
+  const parentNum = el.closest('.stat-number');
   const update   = time => {
     const p = Math.min((time - start) / duration, 1);
     const e = 1 - Math.pow(1 - p, 3);
     el.textContent = isFloat ? (e * target).toFixed(1) : Math.round(e * target);
-    if (p < 1) requestAnimationFrame(update);
+    if (p < 1) {
+      requestAnimationFrame(update);
+    } else if (parentNum) {
+      parentNum.classList.add('counter-done');
+      setTimeout(() => parentNum.classList.remove('counter-done'), 500);
+    }
   };
   requestAnimationFrame(update);
 }
@@ -197,6 +203,30 @@ const T = {
     'ficus-title': '地中海の陽光を、<br><em>肌に閉じ込める</em>',
     'ficus-body':  'フランス・グラースの世界最高峰の調香師が手がける特注フレグランス。地中海の陽光・清らかさ・イチジクの芳醇な香りに肌を浸す、唯一無二のホームケア体験。',
     'note-top-label': 'トップ', 'note-mid-label': 'ミドル', 'note-last-label': 'ラスト',
+    // step details
+    'step-1-detail': '肌表面の汚れ・皮脂・メイク残りを優しく除去。施術の浸透効率を最大化するための第一歩。',
+    'step-2-detail': '北海道産低温発酵乳酸6%を全身に塗布。古い角質を穏やかに溶解し、メラニンを含む老廃細胞を除去。',
+    'step-3-detail': '酸性ピーリング後の肌pHを最適値に戻す。肌への刺激を最小限に抑え、バリア機能を保護。',
+    'step-4-detail': '日本伝統の米発酵技術を活用。トラネキサム酸配合でメラニン生成を抑制しながら深層保湿。',
+    'step-5-detail': '3種の分子量のヒアルロン酸が表皮から真皮まで多層保湿。ピーリング後の肌に即座に潤いを補充。',
+    'step-6-detail': '高浸透型ビタミンC誘導体が酸化ストレスを中和。コラーゲン生成を促進し、くすみを防止。',
+    'step-7-detail': 'チロシナーゼ活性を選択的に抑制。既存のシミを薄くし、新たなメラニン生成を未然に防ぐ。',
+    'step-8-detail': '有効成分を肌に封じ込めるリッチなボディミルク。72時間持続保湿で施術効果を最大限に持続。',
+    'step-9-detail': '施術後の敏感な肌を紫外線から保護。美白効果の維持と新たな色素沈着の予防を両立。',
+    // before/after
+    'ba-label': '施術効果', 'ba-title': '目に見える変化', 'ba-before': '施術前', 'ba-after': '施術後',
+    // testimonials
+    'test-label': 'お客様の声',
+    'test-1-quote': '「たった3回の施術で、何年も見なかった透明感が戻りました。これはスキンケアではなく、変容です。」',
+    'test-1-cite': '— Y.M. 様、東京',
+    'test-2-quote': '「一つひとつのステップへの丁寧さが素晴らしい。触れるたびに、その哲学を感じます。」',
+    'test-2-cite': '— S.L. 様、ニューヨーク',
+    'test-3-quote': '「アジア中のブライトニング施術を試しました。KEILANCEの北海道乳酸システムに匹敵するものはありません。」',
+    'test-3-cite': '— 陳薇 様、広州',
+    'test-4-quote': '「結果だけでなく、体験そのもの。静けさ、精確さ、持ち帰る穏やかさ、すべてが特別です。」',
+    'test-4-cite': '— M.T. 様、大阪',
+    'test-5-quote': '「半年経っても、褒められ続けます。蓄積効果は本物——肌が日々良くなり続けています。」',
+    'test-5-cite': '— I.R. 様、パリ',
     // spa
     'spa-label': 'スパ体験',
     'spa-title': 'Hinoki Spa<br><em style="font-size:0.55em; opacity:0.5;">桧木スパ体験</em>',
@@ -243,6 +273,21 @@ const T = {
     'foot-col-nav': 'ナビゲーション', 'foot-col-prod': '製品', 'foot-col-contact': 'お問い合わせ',
     'foot-col-medical': '医学監修', 'foot-medical-text': '医学博士<br>住吉周子医師<br>監修・提携',
     'foot-col-markets': '市場', 'foot-copy': '© 2026 Kei.beauty株式会社 / KEILANCE. All rights reserved.',
+    // brand story
+    'story-0-label': '第一章', 'story-0-title': '始まり', 'story-0-sub': '東京・銀座 — 2015年',
+    'story-0-body': '銀座の中心で、創業者Keiは誰も問わなかった疑問を投げかけた——なぜ世界は身体を後回しにするのか？フェイシャルケアは芸術となった。ボディケアは日常のままだった。その差が、KEILANCEの原点となった。',
+    'story-0-accent': '「なぜ身体は、忘れられた奢侈品なのか」',
+    'story-1-label': '第二章', 'story-1-title': '発見', 'story-1-sub': '北海道',
+    'story-1-body': '北海道の清らかな環境の奥深くで、独自の菌株が低温発酵により乳酸を生み出す——地球上の他のどこでも再現不可能。これが私たちの核心となった：ラボではなく、土地から生まれた特許成分。',
+    'story-1-accent': '「北海道の大地が生んだ、唯一無二の成分」',
+    'story-2-label': '第三章', 'story-2-title': '哲学', 'story-2-sub': '構造・精緻・均衡・恒久',
+    'story-2-body': '私たちはスキンケアを売らない。信念を売る。すべての処方、すべての儀式、すべての空間は同じ信念で設計される：身体ケアは、真剣に向き合うべき生活哲学である。',
+    'story-2-accent': '「身体護理を、生活哲学へ」',
+    'story-3-label': '第四章', 'story-3-title': '証明', 'story-3-sub': '数字が語るストーリー',
+    'story-3-stat1': '展開国・地域', 'story-3-stat2': '認定サロン', 'story-3-stat3': '年間売上',
+    'story-4-label': '第五章', 'story-4-title': '未来', 'story-4-sub': 'すべての市場に、ひとつの魂',
+    'story-4-body': '東京から世界へ。言語はローカライズできる。しかし日本の美学的精神は希釈しない。すべての市場、すべてのパートナー、すべての製品が一つの問いに答えなければならない：これはKEILANCEか？',
+    'story-4-accent': '「すべての市場に、ひとつの魂」',
   },
 
   en: {
@@ -315,6 +360,30 @@ const T = {
     'ficus-title': 'Capturing Mediterranean<br><em>sunlight in your skin</em>',
     'ficus-body': 'A bespoke fragrance crafted by one of Grasse, France\'s finest master perfumers. Immerse your skin in Mediterranean sunlight, clarity, and the rich scent of fig.',
     'note-top-label': 'Top', 'note-mid-label': 'Middle', 'note-last-label': 'Last',
+    // step details
+    'step-1-detail': 'Gently removes surface impurities, sebum, and residue. The essential first step to maximize treatment penetration.',
+    'step-2-detail': 'Hokkaido low-temperature fermented lactic acid 6% applied full-body. Gently dissolves dead keratin and removes melanin-laden cells.',
+    'step-3-detail': 'Restores skin pH to optimal levels after acid peeling. Minimizes irritation and protects barrier function.',
+    'step-4-detail': 'Leveraging traditional Japanese rice fermentation. Tranexamic acid suppresses melanin while providing deep hydration.',
+    'step-5-detail': 'Three molecular weights of hyaluronic acid deliver multi-layer hydration from epidermis to dermis. Instantly replenishes post-peel skin.',
+    'step-6-detail': 'High-penetration vitamin C derivative neutralizes oxidative stress. Promotes collagen synthesis and prevents dullness.',
+    'step-7-detail': 'Selectively inhibits tyrosinase activity. Fades existing spots while preventing new melanin formation.',
+    'step-8-detail': 'Rich body milk that seals in active ingredients. 72-hour sustained hydration maximizes treatment longevity.',
+    'step-9-detail': 'Protects sensitized post-treatment skin from UV. Maintains brightening results while preventing new pigmentation.',
+    // before/after
+    'ba-label': 'Results', 'ba-title': 'Visible Transformation', 'ba-before': 'Before', 'ba-after': 'After',
+    // testimonials
+    'test-label': 'Client Voices',
+    'test-1-quote': '"After just three sessions, my skin had a luminosity I hadn\'t seen in years. This isn\'t skincare — it\'s transformation."',
+    'test-1-cite': '— Yuki M., Tokyo',
+    'test-2-quote': '"The attention to detail in every step is extraordinary. You can feel the philosophy behind each touch."',
+    'test-2-cite': '— Sarah L., New York',
+    'test-3-quote': '"I\'ve tried countless brightening treatments across Asia. Nothing compares to KEILANCE\'s Hokkaido lactic system."',
+    'test-3-cite': '— Chen Wei, Guangzhou',
+    'test-4-quote': '"It\'s not just about the results — it\'s the entire experience. The silence, the precision, the calm you carry home."',
+    'test-4-cite': '— Mika T., Osaka',
+    'test-5-quote': '"Six months later, I still receive compliments. The compounding effect is real — my skin keeps improving."',
+    'test-5-cite': '— Isabelle R., Paris',
     'spa-label': 'Spa Experience',
     'spa-title': 'Hinoki Spa<br><em style="font-size:0.55em; opacity:0.5;">Japanese Hinoki Experience</em>',
     'spa1-en': 'Hinoki', 'spa1-text': 'The fragrance of Japanese hinoki cypress creates a space of silence and spiritual calm.',
@@ -352,6 +421,21 @@ const T = {
     'foot-col-nav': 'Navigation', 'foot-col-prod': 'Products', 'foot-col-contact': 'Contact',
     'foot-col-medical': 'Medical Supervision', 'foot-medical-text': 'Medical Doctor<br>Shuko Sumiyoshi<br>Supervising Physician',
     'foot-col-markets': 'Markets', 'foot-copy': '© 2026 Kei.beauty Co., Ltd. / KEILANCE. All rights reserved.',
+    // brand story
+    'story-0-label': 'Chapter One', 'story-0-title': 'The Beginning', 'story-0-sub': 'Ginza, Tokyo — 2015',
+    'story-0-body': 'In the heart of Ginza, founder Kei asked a question no one was asking: why does the world treat the body as an afterthought? Facial care had become art. Body care remained routine. That gap became the origin of KEILANCE.',
+    'story-0-accent': '"Why is the body the most forgotten luxury?"',
+    'story-1-label': 'Chapter Two', 'story-1-title': 'The Discovery', 'story-1-sub': 'Hokkaido, Japan',
+    'story-1-body': 'Deep in Hokkaido\'s pristine environment, a unique bacterial strain produces lactic acid through low-temperature fermentation — impossible to replicate anywhere else on Earth. This became our core: a patented ingredient born from place, not a lab.',
+    'story-1-accent': '"An ingredient born from the land of Hokkaido"',
+    'story-2-label': 'Chapter Three', 'story-2-title': 'The Philosophy', 'story-2-sub': 'Structure. Precision. Balance. Longevity.',
+    'story-2-body': 'We don\'t sell skincare. We sell belief. Every formulation, every ritual, every space is designed with the same conviction: body care deserves to be a life philosophy worth taking seriously.',
+    'story-2-accent': '"Let body care become a life philosophy"',
+    'story-3-label': 'Chapter Four', 'story-3-title': 'The Proof', 'story-3-sub': 'Numbers Tell the Story',
+    'story-3-stat1': 'Countries & Regions', 'story-3-stat2': 'Certified Salons', 'story-3-stat3': 'Annual Revenue',
+    'story-4-label': 'Chapter Five', 'story-4-title': 'The Future', 'story-4-sub': 'One Soul Across All Markets',
+    'story-4-body': 'From Tokyo to the world. Language may be localized, but the Japanese aesthetic spirit is never diluted. Every market, every partner, every product must answer one question: Is this KEILANCE?',
+    'story-4-accent': '"One soul across all markets"',
   },
 
   zh: {
@@ -424,6 +508,30 @@ const T = {
     'ficus-title': '将地中海阳光，<br><em>封存于肌肤</em>',
     'ficus-body': '由法国格拉斯顶级调香师精心调制的定制香氛。将地中海的阳光、清澈与无花果醇厚的香气浸润肌肤，带来无与伦比的居家护理体验。',
     'note-top-label': '前调', 'note-mid-label': '中调', 'note-last-label': '后调',
+    // step details
+    'step-1-detail': '温和去除肌肤表面污垢、皮脂与残留。最大化后续疗程渗透效率的关键第一步。',
+    'step-2-detail': '将北海道低温发酵乳酸6%全身涂抹。温和溶解老旧角质，去除含黑色素的废旧细胞。',
+    'step-3-detail': '酸性焕肤后将肌肤pH恢复至最佳值。最小化刺激，保护屏障功能。',
+    'step-4-detail': '运用日本传统米发酵技术。配合氨甲环酸抑制黑色素生成，同时深层保湿。',
+    'step-5-detail': '三种分子量透明质酸从表皮到真皮多层保湿。立即为焕肤后肌肤补充水分。',
+    'step-6-detail': '高渗透维生素C衍生物中和氧化应激。促进胶原蛋白合成，防止暗沉。',
+    'step-7-detail': '选择性抑制酪氨酸酶活性。淡化现有色斑，从源头阻断新黑色素生成。',
+    'step-8-detail': '丰盈身体乳锁住活性成分。72小时持续保湿，最大限度延续疗程效果。',
+    'step-9-detail': '保护疗程后敏感肌肤免受紫外线侵害。维持焕白效果并预防新色素沉着。',
+    // before/after
+    'ba-label': '疗程效果', 'ba-title': '肉眼可见的蜕变', 'ba-before': '疗程前', 'ba-after': '疗程后',
+    // testimonials
+    'test-label': '客户心声',
+    'test-1-quote': '「仅三次疗程，肌肤就恢复了多年未见的透亮感。这不是护肤——这是蜕变。」',
+    'test-1-cite': '— Y.M.，东京',
+    'test-2-quote': '「每一步的用心都令人惊叹。你能感受到每一次触碰背后的哲学。」',
+    'test-2-cite': '— Sarah L.，纽约',
+    'test-3-quote': '「我在亚洲尝试过无数焕白疗程。没有任何一个能与KEILANCE的北海道乳酸系统相比。」',
+    'test-3-cite': '— 陈薇，广州',
+    'test-4-quote': '「不仅是效果——而是整个体验。那份宁静、精准，以及你带回家的从容。」',
+    'test-4-cite': '— M.T.，大阪',
+    'test-5-quote': '「半年后依然收到赞美。累积效果是真实的——肌肤持续在变好。」',
+    'test-5-cite': '— Isabelle R.，巴黎',
     'spa-label': '水疗体验',
     'spa-title': '桧木水疗<br><em style="font-size:0.55em; opacity:0.5;">Hinoki Spa</em>',
     'spa1-en': '桧 / Hinoki', 'spa1-text': '日本桧木的芬芳，营造宁静与安神的空间',
@@ -461,6 +569,21 @@ const T = {
     'foot-col-nav': '导航', 'foot-col-prod': '产品', 'foot-col-contact': '联系我们',
     'foot-col-medical': '医学监督', 'foot-medical-text': '医学博士<br>住吉周子医师<br>监督医师',
     'foot-col-markets': '市场', 'foot-copy': '© 2026 Kei.beauty株式会社 / KEILANCE. 版权所有。',
+    // brand story
+    'story-0-label': '第一章', 'story-0-title': '起点', 'story-0-sub': '东京银座 — 2015年',
+    'story-0-body': '在银座的中心，创始人Kei提出了一个无人问津的问题——为什么世界将身体护理视为附属品？面部护理已成为艺术。身体护理仍是例行公事。这个空白，成为了KEILANCE的起点。',
+    'story-0-accent': '「为什么身体是被遗忘最久的奢侈品？」',
+    'story-1-label': '第二章', 'story-1-title': '发现', 'story-1-sub': '北海道',
+    'story-1-body': '在北海道纯净的环境深处，独特的菌株通过低温发酵产生乳酸——这在地球上任何其他地方都无法复制。这成为了我们的核心：不是实验室产物，而是源自土地的专利成分。',
+    'story-1-accent': '「北海道大地孕育的，独一无二的成分」',
+    'story-2-label': '第三章', 'story-2-title': '哲学', 'story-2-sub': '结构・精准・平衡・恒久',
+    'story-2-body': '我们不卖护肤品。我们卖信念。每一个配方、每一个仪式、每一个空间都以同样的信念设计：身体护理值得被当作一种认真对待的生活哲学。',
+    'story-2-accent': '「让身体护理，成为生活哲学」',
+    'story-3-label': '第四章', 'story-3-title': '证明', 'story-3-sub': '数字讲述故事',
+    'story-3-stat1': '覆盖国家及地区', 'story-3-stat2': '认证沙龙', 'story-3-stat3': '年营业额',
+    'story-4-label': '第五章', 'story-4-title': '未来', 'story-4-sub': '所有市场，一个灵魂',
+    'story-4-body': '从东京到世界。语言可以本地化，但日本美学精神绝不稀释。每个市场、每个合作伙伴、每个产品都必须回答一个问题：这是KEILANCE吗？',
+    'story-4-accent': '「所有市场，一个灵魂」',
   }
 };
 
@@ -495,6 +618,31 @@ function setLang(lang) {
 }
 
 langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+
+// ── Theme Toggle (Dark / Brown Mode) ─────────────────────
+const themeToggle = document.querySelector('.theme-toggle');
+const iconLight = document.querySelector('.theme-icon-light');
+const iconDark  = document.querySelector('.theme-icon-dark');
+
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (iconLight && iconDark) {
+    iconLight.style.display = theme === 'dark' ? 'none' : '';
+    iconDark.style.display  = theme === 'dark' ? '' : 'none';
+  }
+  try { localStorage.setItem('keilance-theme', theme); } catch(e) {}
+}
+
+// Load saved preference
+const savedTheme = (() => { try { return localStorage.getItem('keilance-theme'); } catch(e) { return null; } })();
+if (savedTheme) setTheme(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+}
 
 // ── Mobile Menu ────────────────────────────────────────────
 const hamburger = document.querySelector('.nav-hamburger');
@@ -538,3 +686,450 @@ window.addEventListener('scroll', () => {
 
 // ── Init: set English as default ──────────────────────────
 setLang('en');
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 1: Scroll Progress Bar
+// ══════════════════════════════════════════════════════════════
+const scrollProgress = document.querySelector('.scroll-progress');
+if (scrollProgress) {
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0) scrollProgress.style.width = (window.scrollY / h * 100) + '%';
+  }, { passive: true });
+}
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 2: Hero Enhancements
+// ══════════════════════════════════════════════════════════════
+
+// -- Staggered text reveals --
+setTimeout(() => document.querySelector('.hero-eyebrow')?.classList.add('hero-visible'), 300);
+setTimeout(() => document.querySelector('.hero-title')?.classList.add('hero-visible'), 600);
+setTimeout(() => document.querySelector('.hero-divider')?.classList.add('hero-visible'), 1000);
+setTimeout(() => document.querySelector('.hero-tagline')?.classList.add('hero-visible'), 1300);
+setTimeout(() => document.querySelector('.hero-jp-sub')?.classList.add('hero-visible'), 1600);
+setTimeout(() => document.querySelector('.hero-scroll')?.classList.add('hero-visible'), 2000);
+
+// -- Canvas particle system --
+(function initHeroParticles() {
+  const canvas = document.querySelector('.hero-particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let animId = null;
+  let heroVisible = true;
+  const particles = [];
+  const PARTICLE_COUNT = 45;
+
+  function resize() {
+    const hero = canvas.closest('.hero');
+    if (!hero) return;
+    canvas.width = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const warmColors = [
+    'rgba(184,160,128,0.3)',
+    'rgba(200,180,152,0.25)',
+    'rgba(200,196,188,0.2)',
+    'rgba(226,224,218,0.2)',
+    'rgba(184,160,128,0.15)'
+  ];
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.8 + 0.5,
+      speed: Math.random() * 0.3 + 0.1,
+      phase: Math.random() * Math.PI * 2,
+      freq: Math.random() * 0.008 + 0.003,
+      color: warmColors[Math.floor(Math.random() * warmColors.length)]
+    });
+  }
+
+  function animate() {
+    if (!heroVisible) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      p.y -= p.speed;
+      p.x += Math.sin(p.phase) * 0.3;
+      p.phase += p.freq;
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    animId = requestAnimationFrame(animate);
+  }
+
+  const heroEl = document.querySelector('.hero');
+  const heroObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      heroVisible = entry.isIntersecting;
+      if (heroVisible && !animId) animate();
+      if (!heroVisible && animId) { cancelAnimationFrame(animId); animId = null; }
+    });
+  }, { threshold: 0 });
+  if (heroEl) heroObs.observe(heroEl);
+  animate();
+})();
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 3: Treatment Process Interactive
+// ══════════════════════════════════════════════════════════════
+(function initProcessSteps() {
+  const processSection = document.querySelector('.treatment-process');
+  if (!processSection) return;
+  const steps = processSection.querySelectorAll('.process-step');
+  const lineTrack = processSection.querySelector('.process-line-track');
+
+  // Accordion
+  steps.forEach(step => {
+    step.addEventListener('click', () => {
+      const isActive = step.classList.contains('step-active');
+      steps.forEach(s => s.classList.remove('step-active'));
+      if (!isActive) step.classList.add('step-active');
+    });
+  });
+
+  // Animate connecting line + stagger entrance
+  const processObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (lineTrack) lineTrack.classList.add('animated');
+        steps.forEach((step, i) => {
+          setTimeout(() => step.classList.add('step-revealed'), i * 80);
+        });
+        processObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  processObs.observe(processSection);
+})();
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 4: Products Horizontal Carousel
+// ══════════════════════════════════════════════════════════════
+(function initProductsCarousel() {
+  const grid = document.querySelector('.products-grid');
+  if (!grid) return;
+  const cards = grid.querySelectorAll('.product-card');
+  const dotsContainer = document.querySelector('.carousel-dots');
+  const arrowLeft = document.querySelector('.carousel-arrow-left');
+  const arrowRight = document.querySelector('.carousel-arrow-right');
+  if (!dotsContainer) return;
+
+  // Build dots
+  cards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to product ' + (i + 1));
+    dot.addEventListener('click', () => {
+      cards[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    });
+    dotsContainer.appendChild(dot);
+  });
+  const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+  function updateDots() {
+    const scrollLeft = grid.scrollLeft;
+    const cardWidth = cards[0].offsetWidth + 2;
+    const idx = Math.round(scrollLeft / cardWidth);
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  grid.addEventListener('scroll', updateDots, { passive: true });
+
+  // Arrows
+  if (arrowLeft) arrowLeft.addEventListener('click', () => {
+    const cardWidth = cards[0].offsetWidth + 2;
+    grid.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+  });
+  if (arrowRight) arrowRight.addEventListener('click', () => {
+    const cardWidth = cards[0].offsetWidth + 2;
+    grid.scrollBy({ left: cardWidth, behavior: 'smooth' });
+  });
+
+  // Drag-to-scroll with momentum
+  let isDragging = false, startX = 0, scrollStart = 0, velX = 0, lastX = 0, lastT = 0;
+
+  function onDown(e) {
+    isDragging = true;
+    grid.classList.add('dragging');
+    startX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    scrollStart = grid.scrollLeft;
+    velX = 0;
+    lastX = startX;
+    lastT = Date.now();
+  }
+  function onMove(e) {
+    if (!isDragging) return;
+    const x = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    const diff = startX - x;
+    grid.scrollLeft = scrollStart + diff;
+    const now = Date.now();
+    const dt = now - lastT;
+    if (dt > 0) velX = (lastX - x) / dt;
+    lastX = x;
+    lastT = now;
+  }
+  function onUp() {
+    if (!isDragging) return;
+    isDragging = false;
+    grid.classList.remove('dragging');
+    // Momentum
+    const momentum = velX * 150;
+    grid.scrollBy({ left: momentum, behavior: 'smooth' });
+  }
+
+  grid.addEventListener('mousedown', onDown);
+  grid.addEventListener('mousemove', onMove);
+  grid.addEventListener('mouseup', onUp);
+  grid.addEventListener('mouseleave', onUp);
+  grid.addEventListener('touchstart', onDown, { passive: true });
+  grid.addEventListener('touchmove', onMove, { passive: true });
+  grid.addEventListener('touchend', onUp);
+
+  // Prevent click on drag
+  grid.addEventListener('click', e => {
+    if (Math.abs(velX) > 0.2) e.preventDefault();
+  }, true);
+})();
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 5: Fragrance Notes Pyramid Entrance
+// ══════════════════════════════════════════════════════════════
+(function initPyramid() {
+  const layers = document.querySelectorAll('.pyramid-layer');
+  if (!layers.length) return;
+  const ficusSection = document.querySelector('.ficus-detail');
+  if (!ficusSection) return;
+
+  const pyramidObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Bottom-to-top stagger: last first, top last
+        const reversed = Array.from(layers).reverse();
+        reversed.forEach((layer, i) => {
+          setTimeout(() => layer.classList.add('pyramid-revealed'), i * 200);
+        });
+        pyramidObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  pyramidObs.observe(ficusSection);
+})();
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 6: Before/After Slider
+// ══════════════════════════════════════════════════════════════
+(function initBeforeAfter() {
+  const container = document.querySelector('.ba-compare');
+  if (!container) return;
+  const slider = container.querySelector('.ba-slider');
+  const beforeSide = container.querySelector('.ba-before-side');
+  if (!slider || !beforeSide) return;
+
+  let isDragging = false;
+
+  function setPosition(x) {
+    const rect = container.getBoundingClientRect();
+    let pct = ((x - rect.left) / rect.width) * 100;
+    pct = Math.max(5, Math.min(95, pct));
+    slider.style.left = pct + '%';
+    beforeSide.style.width = pct + '%';
+  }
+
+  function onDown(e) {
+    isDragging = true;
+    e.preventDefault();
+  }
+  function onMove(e) {
+    if (!isDragging) return;
+    const x = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+    setPosition(x);
+  }
+  function onUp() { isDragging = false; }
+
+  slider.addEventListener('mousedown', onDown);
+  slider.addEventListener('touchstart', onDown, { passive: false });
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('touchmove', onMove, { passive: true });
+  window.addEventListener('mouseup', onUp);
+  window.addEventListener('touchend', onUp);
+})();
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 7: Testimonial Carousel
+// ══════════════════════════════════════════════════════════════
+(function initTestimonials() {
+  const track = document.querySelector('.testimonial-track');
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dotsContainer = document.querySelector('.testimonial-dots');
+  if (!track || slides.length === 0 || !dotsContainer) return;
+
+  let current = 0;
+  let interval = null;
+  const INTERVAL_MS = 5000;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'testimonial-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = dotsContainer.querySelectorAll('.testimonial-dot');
+
+  function goTo(idx) {
+    current = idx;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function next() {
+    goTo((current + 1) % slides.length);
+  }
+
+  function startAuto() {
+    stopAuto();
+    interval = setInterval(next, INTERVAL_MS);
+  }
+  function stopAuto() {
+    if (interval) { clearInterval(interval); interval = null; }
+  }
+
+  // Pause on hover
+  const section = document.querySelector('.testimonials');
+  if (section) {
+    section.addEventListener('mouseenter', stopAuto);
+    section.addEventListener('mouseleave', startAuto);
+  }
+
+  startAuto();
+})();
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE 8: Micro-Interactions
+// ══════════════════════════════════════════════════════════════
+const isDesktop = window.matchMedia('(pointer: fine)').matches;
+
+// -- Magnetic Buttons --
+if (isDesktop) {
+  const magneticEls = document.querySelectorAll('.btn-primary, .btn-secondary, .treatment-cta');
+  magneticEls.forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const radius = 100;
+      if (dist < radius) {
+        const pull = (1 - dist / radius) * 8;
+        const tx = (dx / dist) * pull || 0;
+        const ty = (dy / dist) * pull || 0;
+        el.style.transform = 'translate(' + tx + 'px, ' + ty + 'px)';
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+      el.style.transition = 'transform 0.4s ease';
+      setTimeout(() => { el.style.transition = ''; }, 400);
+    });
+  });
+
+  // -- Card Tilt --
+  const tiltEls = document.querySelectorAll('.product-card, .aesthetic-card');
+  tiltEls.forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = 'perspective(600px) rotateX(' + (-y * 3) + 'deg) rotateY(' + (x * 3) + 'deg)';
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+      el.style.transition = 'transform 0.5s ease';
+      setTimeout(() => { el.style.transition = ''; }, 500);
+    });
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// BRAND STORY — Apple-style scroll-driven chapters
+// ══════════════════════════════════════════════════════════════
+const storySection = document.querySelector('.brand-story');
+if (storySection) {
+  const scrollSpace = storySection.querySelector('.story-scroll-space');
+  const chapters = storySection.querySelectorAll('.story-chapter');
+  const dots = storySection.querySelectorAll('.story-dot');
+  const counterEl = storySection.querySelector('.story-counter-current');
+  const bgChar = storySection.querySelector('.story-bg-char');
+  const totalChapters = chapters.length;
+  const bgChars = ['始', '酸', '哲', '証', '未'];
+  let currentChapter = 0;
+  let storyStatsAnimated = false;
+
+  function setChapter(idx) {
+    if (idx === currentChapter && chapters[idx].classList.contains('active')) return;
+    chapters.forEach((ch, i) => {
+      ch.classList.remove('active', 'exit-up');
+      if (i < idx) ch.classList.add('exit-up');
+    });
+    chapters[idx].classList.add('active');
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    if (counterEl) counterEl.textContent = String(idx + 1).padStart(2, '0');
+    if (bgChar) bgChar.textContent = bgChars[idx] || '';
+    currentChapter = idx;
+
+    // Animate stats on chapter 3
+    if (idx === 3 && !storyStatsAnimated) {
+      storyStatsAnimated = true;
+      storySection.querySelectorAll('.story-stat-num[data-target]').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const start = performance.now();
+        const duration = 2000;
+        const isFloat = target % 1 !== 0;
+        (function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const e = 1 - Math.pow(1 - p, 3);
+          el.textContent = isFloat ? (e * target).toFixed(1) : Math.round(e * target);
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+      });
+    }
+  }
+
+  // Scroll-driven chapter switching
+  window.addEventListener('scroll', () => {
+    const rect = scrollSpace.getBoundingClientRect();
+    const sectionTop = -rect.top;
+    const sectionHeight = scrollSpace.offsetHeight - window.innerHeight;
+    if (sectionTop < 0 || sectionTop > sectionHeight) return;
+    const progress = sectionTop / sectionHeight;
+    const idx = Math.min(Math.floor(progress * totalChapters), totalChapters - 1);
+    setChapter(idx);
+  }, { passive: true });
+
+  // Click on dots to navigate
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.dataset.chapter);
+      const sectionTop = storySection.offsetTop;
+      const sectionHeight = scrollSpace.offsetHeight - window.innerHeight;
+      const targetScroll = sectionTop + (idx / totalChapters) * sectionHeight;
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    });
+  });
+}
+
+// ── Re-apply translations after DOM injection ──────────────
+setLang(currentLang);
