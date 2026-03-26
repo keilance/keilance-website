@@ -1133,3 +1133,49 @@ if (storySection) {
 
 // ── Re-apply translations after DOM injection ──────────────
 setLang(currentLang);
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE: Page Preloader
+// ══════════════════════════════════════════════════════════════
+window.addEventListener('load', () => {
+  const preloader = document.querySelector('.preloader');
+  if (preloader) {
+    setTimeout(() => preloader.classList.add('loaded'), 400);
+    setTimeout(() => { preloader.style.display = 'none'; }, 1200);
+  }
+});
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE: Back to Top Button
+// ══════════════════════════════════════════════════════════════
+const backToTop = document.querySelector('.back-to-top');
+if (backToTop) {
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// FEATURE: Active Nav Section Highlighting
+// ══════════════════════════════════════════════════════════════
+(function initActiveNav() {
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  if (!sections.length || !navAnchors.length) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navAnchors.forEach(a => {
+          a.classList.toggle('nav-active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+})();
