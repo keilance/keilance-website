@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KEILANCE Brand Philosophy — Beauty Within Structure. Four pillars of aesthetic philosophy: Structure, Precision, Balance, Longevity. 美的哲学の四柱。" />
+  <meta name="theme-color" content="#F8F5F0" />
+  <meta name="keywords" content="KEILANCE, brand philosophy, beauty structure, precision, balance, longevity, Japanese aesthetics, 美的哲学, 構造, 精緻, 均衡, 恒久" />
+  <meta name="author" content="Kei.beauty Co., Ltd." />
+  <title>KEILANCE — Beauty Within Structure | Brand Philosophy</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A1A18'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%23C8B498' text-anchor='middle' letter-spacing='2'%3EK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Preconnect & Preload -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" as="style" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="KEILANCE — Beauty Within Structure | Brand Philosophy" />
+  <meta property="og:description" content="Four pillars of aesthetic philosophy: Structure, Precision, Balance, Longevity. 美的哲学の四柱。" />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://keilance.com/philosophy" />
+  <meta property="og:site_name"   content="KEILANCE" />
+  <meta property="og:locale"      content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="KEILANCE — Beauty Within Structure | Brand Philosophy" />
+  <meta name="twitter:description" content="Four pillars of aesthetic philosophy: Structure, Precision, Balance, Longevity." />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+</head>
+<body>
+
+<!-- Atmospheric Particles -->
+<div class="atmosphere-particles" aria-hidden="true" id="atmosphere"></div>
+
+<!-- Preloader -->
+<div class="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-logo">KEILANCE</div>
+    <div class="preloader-tagline">The Art of Professional Body Brightening</div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- Skip to content (a11y) -->
+<a href="#page-content" class="skip-link">Skip to main content</a>
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- Sound Toggle -->
+<button id="sound-toggle" class="sound-toggle" aria-label="Toggle ambient sound" aria-pressed="false" title="Ambient Sound">
+  <svg class="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>
+  </svg>
+  <svg class="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+  </svg>
+</button>
+
+<button class="back-to-top" aria-label="Scroll to top" title="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M8 14V2M2 7l6-5.5L14 7"/>
+  </svg>
+</button>
+
+<!-- ══ VERSION BAR ═════════════════════════════════════════ -->
+<div class="version-bar" aria-label="Site version">v0.9.2 — Brand Website Preview</div>
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════ -->
+<header class="nav" role="banner">
+  <a href="index.html" class="nav-logo" aria-label="KEILANCE Home">KEILANCE</a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="philosophy.html" data-i18n="nav-philosophy">Philosophy</a>
+    <a href="aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a>
+    <a href="treatment.html"  data-i18n="nav-treatment">Treatment</a>
+    <a href="products.html"   data-i18n="nav-products">Products</a>
+    <a href="salon.html"      data-i18n="nav-salon">Salon</a>
+    <a href="contact.html"    data-i18n="nav-contact">Contact</a>
+  </nav>
+
+  <div class="nav-lang" role="group" aria-label="Language selector">
+    <button data-lang="ja" aria-label="日本語">JP</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="en" class="active" aria-label="English">EN</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="zh" aria-label="中文">ZH</button>
+  </div>
+
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+    <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+    <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+    </svg>
+  </button>
+
+  <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ══ PAGE HERO ═══════════════════════════════════════════ -->
+<section class="page-hero" aria-label="Philosophy Hero">
+  <h1 class="page-hero-title reveal" data-i18n="phil-hero-title">Beauty Within Structure</h1>
+  <p class="page-hero-subtitle reveal reveal-delay-1" data-i18n="phil-hero-sub">美的哲学の四柱 — Four Pillars of Aesthetic Philosophy</p>
+  <nav class="breadcrumb reveal reveal-delay-2" aria-label="Breadcrumb">
+    <a href="index.html" data-i18n="breadcrumb-home">Home</a>
+    <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+    <span class="breadcrumb-current" data-i18n="breadcrumb-philosophy">Philosophy</span>
+  </nav>
+</section>
+
+<!-- ══ PAGE CONTENT ════════════════════════════════════════ -->
+<main class="page-content" id="page-content">
+
+  <!-- ── Pillar 01: Structure / 構造 ──────────────────────── -->
+  <section class="pillar-section" aria-label="Structure">
+    <div class="pillar-section-bg-char" aria-hidden="true">構</div>
+    <div class="pillar-section-inner">
+      <div class="pillar-section-number reveal" data-i18n="phil-p1-num">01 — First Pillar</div>
+      <div class="pillar-section-title-jp reveal reveal-delay-1" data-i18n="phil-p1-jp">構造</div>
+      <h2 class="pillar-section-title-en reveal reveal-delay-1" data-i18n="phil-p1-en">Structure</h2>
+      <p class="pillar-section-desc reveal reveal-delay-2" data-i18n="phil-p1-desc">True beauty emerges from inner order. Every process, every ingredient, every spatial design at KEILANCE is built upon deeply considered structure. We reject approximation. We reject "good enough." In our philosophy, structure is not rigidity -- it is the invisible architecture that allows beauty to breathe, to grow, to endure. From the molecular arrangement of our Hokkaido lactic acid to the choreography of our nine-step treatment ritual, nothing is accidental. Structure is the foundation upon which all artistry rests.</p>
+      <blockquote class="pillar-section-quote reveal reveal-delay-3" data-i18n="phil-p1-quote">"True beauty is born from inner order. We stand against approximation."</blockquote>
+    </div>
+  </section>
+
+  <!-- ── Pillar 02: Precision / 精緻 ─────────────────────── -->
+  <section class="pillar-section" aria-label="Precision">
+    <div class="pillar-section-bg-char" aria-hidden="true">精</div>
+    <div class="pillar-section-inner">
+      <div class="pillar-section-number reveal" data-i18n="phil-p2-num">02 — Second Pillar</div>
+      <div class="pillar-section-title-jp reveal reveal-delay-1" data-i18n="phil-p2-jp">精緻</div>
+      <h2 class="pillar-section-title-en reveal reveal-delay-1" data-i18n="phil-p2-en">Precision</h2>
+      <p class="pillar-section-desc reveal reveal-delay-2" data-i18n="phil-p2-desc">Ambiguity is disrespect to the client. In ingredients, in technique, in communication -- we demand exactness in all things. Precision is respect made tangible. It means knowing the exact pH level where lactic acid transforms skin without aggression. It means training our therapists until their pressure is unified to within a single gram. It means communicating with clarity, never hiding behind vague promises. When we say precision, we mean that every detail has been measured, considered, and perfected.</p>
+      <blockquote class="pillar-section-quote reveal reveal-delay-3" data-i18n="phil-p2-quote">"Precision is respect. Ambiguity is the enemy of trust."</blockquote>
+    </div>
+  </section>
+
+  <!-- ── Pillar 03: Balance / 均衡 ────────────────────────── -->
+  <section class="pillar-section" aria-label="Balance">
+    <div class="pillar-section-bg-char" aria-hidden="true">均</div>
+    <div class="pillar-section-inner">
+      <div class="pillar-section-number reveal" data-i18n="phil-p3-num">03 — Third Pillar</div>
+      <div class="pillar-section-title-jp reveal reveal-delay-1" data-i18n="phil-p3-jp">均衡</div>
+      <h2 class="pillar-section-title-en reveal reveal-delay-1" data-i18n="phil-p3-en">Balance</h2>
+      <p class="pillar-section-desc reveal reveal-delay-2" data-i18n="phil-p3-desc">Neither too much nor too little. The skin should feel cared for, never invaded. Balance is wisdom made physical. In Japanese aesthetics, the space between elements is as important as the elements themselves. Our formulations exist at the precise equilibrium where efficacy meets gentleness. Our treatment rhythm alternates between active transformation and restful recovery. We believe that the body knows its own truth -- our role is not to override it, but to restore its natural balance with patient, intelligent care.</p>
+      <blockquote class="pillar-section-quote reveal reveal-delay-3" data-i18n="phil-p3-quote">"Balance is wisdom. The skin should feel cared for, never invaded."</blockquote>
+    </div>
+  </section>
+
+  <!-- ── Pillar 04: Longevity / 恒久 ─────────────────────── -->
+  <section class="pillar-section" aria-label="Longevity">
+    <div class="pillar-section-bg-char" aria-hidden="true">恒</div>
+    <div class="pillar-section-inner">
+      <div class="pillar-section-number reveal" data-i18n="phil-p4-num">04 — Fourth Pillar</div>
+      <div class="pillar-section-title-jp reveal reveal-delay-1" data-i18n="phil-p4-jp">恒久</div>
+      <h2 class="pillar-section-title-en reveal reveal-delay-1" data-i18n="phil-p4-en">Longevity</h2>
+      <p class="pillar-section-desc reveal reveal-delay-2" data-i18n="phil-p4-desc">Not a fleeting moment of delight, but a choice that earns gratitude three months, three years later. Longevity is value. We design every product and every treatment to compound over time. The first session reveals potential. The sixth session reveals transformation. The twelfth session reveals a new relationship with your own body. This is not the instant gratification of trends -- it is the slow, certain radiance of a philosophy committed to lasting change. We build beauty that endures.</p>
+      <blockquote class="pillar-section-quote reveal reveal-delay-3" data-i18n="phil-p4-quote">"We create choices that earn gratitude years later. Longevity is value."</blockquote>
+    </div>
+  </section>
+
+  <!-- ── Brand Manifesto ──────────────────────────────────── -->
+  <section class="manifesto-banner" aria-label="Brand Manifesto">
+    <div class="manifesto-banner-label reveal" data-i18n="phil-manifesto-label">Brand Mission</div>
+    <blockquote class="manifesto-banner-quote reveal reveal-delay-1" data-i18n="phil-manifesto-quote">"身体護理を、真剣に向き合うべき<br>生活哲学へ。"</blockquote>
+    <p class="manifesto-banner-label reveal reveal-delay-2" style="margin-top:1.5rem; opacity:0.5;" data-i18n="phil-manifesto-en">To elevate body care into a life philosophy worthy of being taken seriously.</p>
+  </section>
+
+  <!-- ── Six Sacred Vows ──────────────────────────────────── -->
+  <section class="page-vows" aria-label="Six Sacred Vows">
+    <div class="page-vows-header">
+      <span class="section-label reveal" style="color:var(--amber-light);" data-i18n="phil-vows-label">Brand Manifesto</span>
+      <h2 class="section-title-display reveal reveal-delay-1" style="color:#F8F5F0;" data-i18n="phil-vows-title">六つの誓い<br><span style="font-size:0.55em; opacity:0.5; font-style:italic;">Six Sacred Vows</span></h2>
+    </div>
+
+    <div class="manifesto-vows" role="list" style="max-width:900px; margin:0 auto;">
+      <article class="vow-item reveal reveal-delay-1" role="listitem">
+        <div class="vow-num">&#8544;</div>
+        <div class="vow-content">
+          <div class="vow-jp" data-i18n="phil-vow1-jp">永遠に大衆化しない</div>
+          <div class="vow-en" data-i18n="phil-vow1-en">Never Mass-Market</div>
+          <p class="vow-text" data-i18n="phil-vow1-text">Scarcity is part of brand value. Mass-market dilutes meaning. Exclusivity is not elitism -- it is integrity. We limit distribution deliberately, because what is available to everyone belongs to no one.</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-2" role="listitem">
+        <div class="vow-num">&#8545;</div>
+        <div class="vow-content">
+          <div class="vow-jp" data-i18n="phil-vow2-jp">永遠に割引・セールをしない</div>
+          <div class="vow-en" data-i18n="phil-vow2-en">Never Compete on Price</div>
+          <p class="vow-text" data-i18n="phil-vow2-text">Price wars are brand self-denial. We win on value. The price itself is a statement of standards. Every discount undermines the trust of clients who chose us for who we are.</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-1" role="listitem">
+        <div class="vow-num">&#8546;</div>
+        <div class="vow-content">
+          <div class="vow-jp" data-i18n="phil-vow3-jp">永遠に効能を誇張しない</div>
+          <div class="vow-en" data-i18n="phil-vow3-en">Never Exaggerate Efficacy</div>
+          <p class="vow-text" data-i18n="phil-vow3-text">We make no miracle promises. We do not exploit insecurity. Real efficacy speaks through results. We build trust through patience, never through manufactured urgency.</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-2" role="listitem">
+        <div class="vow-num">&#8547;</div>
+        <div class="vow-content">
+          <div class="vow-jp" data-i18n="phil-vow4-jp">永遠に成分を妥協しない</div>
+          <div class="vow-en" data-i18n="phil-vow4-en">Never Compromise Ingredients</div>
+          <p class="vow-text" data-i18n="phil-vow4-text">The purity standard of Hokkaido lactic acid is non-negotiable. There is no ingredient compromise for cost reduction. The ingredient is the brand.</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-1" role="listitem">
+        <div class="vow-num">&#8548;</div>
+        <div class="vow-content">
+          <div class="vow-jp" data-i18n="phil-vow5-jp">永遠に日本の魂を失わない</div>
+          <div class="vow-en" data-i18n="phil-vow5-en">Never Lose the Japanese Soul</div>
+          <p class="vow-text" data-i18n="phil-vow5-text">Language can be localized. But the Japanese aesthetic spirit is never diluted. One soul across all markets. Every touchpoint must feel unmistakably KEILANCE.</p>
+        </div>
+      </article>
+      <article class="vow-item reveal reveal-delay-2" role="listitem">
+        <div class="vow-num">&#8549;</div>
+        <div class="vow-content">
+          <div class="vow-jp" data-i18n="phil-vow6-jp">永遠に急いで拡大しない</div>
+          <div class="vow-en" data-i18n="phil-vow6-en">Never Rush Expansion</div>
+          <p class="vow-text" data-i18n="phil-vow6-text">Better to be three years late than to move fast in the wrong way. Every market, every partner, every product line must answer one question: Is this KEILANCE?</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────────────────────── -->
+  <section class="page-cta" aria-label="Call to Action">
+    <h2 class="page-cta-title reveal" data-i18n="phil-cta-title">Explore Our Treatment</h2>
+    <p class="page-cta-sub reveal reveal-delay-1" data-i18n="phil-cta-sub">哲学が宿る施術を体験する</p>
+    <a href="treatment.html" class="btn-primary reveal reveal-delay-2">
+      <span data-i18n="phil-cta-btn">Discover the Ritual</span>
+      <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+        <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </a>
+  </section>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">KEILANCE</div>
+        <div class="footer-tagline" data-i18n="foot-tagline">Defined by Structure. Refined by Beauty.</div>
+        <p class="footer-brand-text" data-i18n="foot-brand">Advanced Luminosity &amp; Body Radiance Systems.<br>日本発・北海道乳酸を核心成分とした<br>プロフェッショナル・ボディブライトニングシステム。<br><br>アジアを起点に19カ国・地域へ展開。</p>
+      </div>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-nav">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="philosophy.html" data-i18n="nav-philosophy">Philosophy</a></li>
+          <li><a href="aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a></li>
+          <li><a href="treatment.html"  data-i18n="nav-treatment">Treatment</a></li>
+          <li><a href="products.html"   data-i18n="nav-products">Products</a></li>
+          <li><a href="salon.html"      data-i18n="nav-salon">Salon</a></li>
+          <li><a href="contact.html"    data-i18n="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-prod">Products</div>
+        <ul class="footer-links">
+          <li><a href="products.html">Hokkaido Lactic Pelling</a></li>
+          <li><a href="products.html">Ficus Shining</a></li>
+          <li><a href="products.html">EXOQUEEN</a></li>
+          <li><a href="products.html">Amber</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-medical">Medical Supervision</div>
+          <p style="font-size:0.72rem; font-weight:300; color:rgba(248,245,240,0.35); line-height:1.8;" data-i18n="foot-medical-text">医学博士<br>住吉周子医師<br>監修・提携</p>
+        </div>
+      </nav>
+      <div>
+        <div class="footer-col-title" data-i18n="foot-col-contact">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:0368227983">03-6822-7983</a></li>
+          <li><a href="mailto:info@keilance.com">info@keilance.com</a></li>
+          <li><a href="mailto:salon@keilance.com">salon@keilance.com</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-markets">Markets</div>
+          <ul class="footer-links">
+            <li><a href="#">Japan &middot; China</a></li>
+            <li><a href="#">Korea &middot; USA</a></li>
+            <li><a href="#">France &middot; SE Asia</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-i18n="foot-copy">&copy; 2026 Kei.beauty株式会社 / KEILANCE. All rights reserved.</div>
+      <div class="footer-bottom-jp">構造が美学である &middot; 精準が尊重である &middot; 平衡が智慧である &middot; 恒久が価値である</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/interactive.js"></script>
+</body>
+</html>

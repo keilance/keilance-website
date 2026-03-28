@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KEILANCE Hokkaido Lactic Pelling — The world's first full-body brightening system. 北海道産低温発酵乳酸を核心成分とした9ステップ全身美白システム。" />
+  <meta name="theme-color" content="#F8F5F0" />
+  <meta name="keywords" content="KEILANCE, Hokkaido lactic pelling, body brightening treatment, lactic acid, AHA, full body whitening, 全身美白, 北海道乳酸ピーリング" />
+  <meta name="author" content="Kei.beauty Co., Ltd." />
+  <title>KEILANCE — Hokkaido Lactic Pelling | Signature Treatment</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A1A18'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%23C8B498' text-anchor='middle' letter-spacing='2'%3EK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Preconnect & Preload -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" as="style" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="KEILANCE — Hokkaido Lactic Pelling | Signature Treatment" />
+  <meta property="og:description" content="The world's first full-body brightening system powered by Hokkaido low-temperature fermented lactic acid." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://keilance.com/treatment.html" />
+  <meta property="og:site_name"   content="KEILANCE" />
+  <meta property="og:locale"      content="ja_JP" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+</head>
+<body>
+
+<!-- Atmospheric Particles -->
+<div class="atmosphere-particles" aria-hidden="true" id="atmosphere"></div>
+
+<!-- Preloader -->
+<div class="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-logo">KEILANCE</div>
+    <div class="preloader-tagline">The Art of Professional Body Brightening</div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- Skip to content (a11y) -->
+<a href="#treatment-overview" class="skip-link">Skip to main content</a>
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- Back to Top -->
+<!-- Sound Toggle -->
+<button id="sound-toggle" class="sound-toggle" aria-label="Toggle ambient sound" aria-pressed="false" title="Ambient Sound">
+  <svg class="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>
+  </svg>
+  <svg class="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+  </svg>
+</button>
+
+<button class="back-to-top" aria-label="Scroll to top" title="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M8 14V2M2 7l6-5.5L14 7"/>
+  </svg>
+</button>
+
+<!-- ══ VERSION BAR ═════════════════════════════════════════ -->
+<div class="version-bar" aria-label="Site version">v0.9.2 — Brand Website Preview</div>
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════ -->
+<header class="nav" role="banner">
+  <a href="index.html" class="nav-logo" aria-label="KEILANCE Home">KEILANCE</a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="philosophy.html" data-i18n="nav-philosophy">Philosophy</a>
+    <a href="aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a>
+    <a href="treatment.html"  data-i18n="nav-treatment">Treatment</a>
+    <a href="products.html"   data-i18n="nav-products">Products</a>
+    <a href="salon.html"      data-i18n="nav-salon">Salon</a>
+    <a href="contact.html"    data-i18n="nav-contact">Contact</a>
+  </nav>
+
+  <div class="nav-lang" role="group" aria-label="Language selector">
+    <button data-lang="ja" aria-label="日本語">JP</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="en" class="active" aria-label="English">EN</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="zh" aria-label="中文">ZH</button>
+  </div>
+
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+    <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+    <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+    </svg>
+  </button>
+
+  <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ══ PAGE HERO ═══════════════════════════════════════════ -->
+<section class="page-hero" aria-label="Treatment Hero">
+  <div class="page-hero__bg" style="background-image:url('photos/site/treatment-1.jpg');" aria-hidden="true"></div>
+  <div class="page-hero__overlay" aria-hidden="true"></div>
+  <div class="page-hero__content">
+    <h1 class="page-hero__title" data-i18n="treat-hero-title">Hokkaido Lactic Pelling</h1>
+    <p class="page-hero__subtitle" data-i18n="treat-hero-subtitle">北海道乳酸 全身美白システム — The World's First Full-Body Brightening System</p>
+    <div class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html" data-i18n="breadcrumb-home">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">&gt;</span>
+      <span class="breadcrumb__current" data-i18n="breadcrumb-treatment">Treatment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TREATMENT OVERVIEW ══════════════════════════════════ -->
+<div class="treatment-overview" id="treatment-overview">
+  <div class="treatment-overview-text reveal">
+    <span class="section-label" data-i18n="treat-overview-label">Signature Treatment</span>
+    <h2 class="section-title-display" data-i18n="treat-overview-title">The Science of<br><em>Luminous Skin</em></h2>
+    <p class="body-text" data-i18n="treat-overview-body-1" style="margin-bottom:1.5rem;">
+      世界初の「全身美白」コンセプトを実現した、北海道産低温発酵乳酸による唯一無二のボディセラピー。競合他社がトラネキサム酸やハーブ系成分を使う中、KEILANCEの北海道産乳酸は、原産地固有の菌株による特許成分であり、複製不可能。
+    </p>
+    <p class="body-text" data-i18n="treat-overview-body-2" style="margin-bottom:1.5rem;">
+      AHA（α-ヒドロキシ酸）ファミリーとして、角質代謝を促進し、肌色を明るく整え、バリア機能を細胞レベルから再構築する。北海道の気候と雪解け水固有の低温発酵プロセスにより生成されたこの乳酸は、場所に固有であり他では再現不可能な成分。
+    </p>
+    <p class="body-text" data-i18n="treat-overview-body-3">
+      一時的な明るさではなく、施術を重ねるごとに蓄積される美白効果。3ヶ月後・3年後も感謝される身体の輝きの体系として、プロフェッショナルサロンでのみ施術可能な、医薬部外品グレードのシステムです。
+    </p>
+  </div>
+  <div class="treatment-overview-visual reveal reveal-delay-2">
+    <img src="photos/site/treatment-1.jpg" alt="KEILANCE professional body brightening treatment" loading="lazy">
+  </div>
+</div>
+
+<!-- ══ 5 KEY INGREDIENTS ═══════════════════════════════════ -->
+<section class="ingredient-cards-section" aria-label="Key Ingredients">
+  <canvas id="ingredient-canvas" class="ingredient-canvas" aria-hidden="true"></canvas>
+  <div class="ingredient-cards-inner">
+    <header class="reveal">
+      <span class="section-label" style="color:var(--amber-light);" data-i18n="ingr-section-label">Key Ingredients</span>
+      <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="ingr-section-title">5大美白ターゲット成分<br><em style="font-size:0.55em; opacity:0.5; font-style:italic;">Five Brightening Actives</em></h2>
+    </header>
+
+    <div class="ingredient-cards">
+      <article class="ingredient-card reveal reveal-delay-1">
+        <div class="ingredient-card-abbr" data-i18n="ingr-la-abbr">LA</div>
+        <h3 class="ingredient-card-name" data-i18n="ingr-la-card-name">Natural Lactic Acid 6%</h3>
+        <p class="ingredient-card-detail" data-i18n="ingr-la-card-detail">北海道の原生環境で低温発酵された天然乳酸。原産地固有の菌株により生成される特許成分であり、世界のどこでも複製不可能。AHAファミリーの中核成分として、古い角質を穏やかに溶解し、メラニンを含む老廃細胞を効果的に除去。肌のターンオーバーを正常化し、透明感ある素肌を取り戻す。</p>
+      </article>
+
+      <article class="ingredient-card reveal reveal-delay-2">
+        <div class="ingredient-card-abbr" data-i18n="ingr-ar-abbr">AR</div>
+        <h3 class="ingredient-card-name" data-i18n="ingr-ar-card-name">α-Arbutin</h3>
+        <p class="ingredient-card-detail" data-i18n="ingr-ar-card-detail">チロシナーゼ活性を選択的に抑制する高純度α-アルブチン。メラニン生成の初期段階に作用し、既存のシミ・くすみを薄くしながら、新たな色素沈着を未然に防止。ハイドロキノンの誘導体でありながら、肌への刺激が極めて少なく、全身への使用に最適。</p>
+      </article>
+
+      <article class="ingredient-card reveal reveal-delay-3">
+        <div class="ingredient-card-abbr" data-i18n="ingr-vc-abbr">VC</div>
+        <h3 class="ingredient-card-name" data-i18n="ingr-vc-card-name">Vitamin C Derivative</h3>
+        <p class="ingredient-card-detail" data-i18n="ingr-vc-card-detail">高浸透型ビタミンC誘導体（APPS）が、従来のビタミンCの100倍以上の浸透力で真皮層に到達。酸化ストレスを中和し、コラーゲン生成を活性化。くすみの原因となる酸化メラニンを還元し、内側から輝く肌を実現する。</p>
+      </article>
+
+      <article class="ingredient-card reveal reveal-delay-4">
+        <div class="ingredient-card-abbr" data-i18n="ingr-ha-abbr">HA</div>
+        <h3 class="ingredient-card-name" data-i18n="ingr-ha-card-name">Triple Hyaluronic Acid</h3>
+        <p class="ingredient-card-detail" data-i18n="ingr-ha-card-detail">3種の異なる分子量のヒアルロン酸が、表皮から真皮まで多層的に保湿。高分子が肌表面にバリアを形成し、低分子が角質層深部まで浸透。超低分子が真皮層に到達し、ピーリング後の肌に即座に潤いを補充する。72時間持続保湿。</p>
+      </article>
+
+      <article class="ingredient-card reveal reveal-delay-1">
+        <div class="ingredient-card-abbr" data-i18n="ingr-tx-abbr">TX</div>
+        <h3 class="ingredient-card-name" data-i18n="ingr-tx-card-name">Tranexamic Acid &amp; APPS</h3>
+        <p class="ingredient-card-detail" data-i18n="ingr-tx-card-detail">トラネキサム酸がメラニン合成の初期段階でプラスミンを阻害し、メラノサイトの活性化を根本から抑制。APPS（パルミチン酸アスコルビルリン酸3Na）との相乗効果により、多段階でメラニン生成経路をブロック。肝斑・色素沈着に対する臨床的エビデンスを持つ成分。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9-STEP PROCESS ══════════════════════════════════════ -->
+<section class="process-section" aria-label="Treatment Process">
+  <div class="process-section-inner">
+    <header class="reveal">
+      <span class="section-label" style="color:var(--amber-light);" data-i18n="process-section-label">Treatment Process</span>
+      <h3 style="font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2.5rem); font-weight:300; color:#F8F5F0; letter-spacing:0.02em;">
+        <span data-i18n="process-section-title">24時間めぐる美白サイクル</span><br>
+        <span style="font-style:italic; opacity:0.5; font-size:0.6em;" data-i18n="process-section-subtitle">9-Step Brightening Ritual</span>
+      </h3>
+    </header>
+
+    <div class="process-grid">
+      <article class="process-card reveal reveal-delay-1">
+        <div class="process-card-num">01</div>
+        <h4 class="process-card-name" data-i18n="step-1">オールインワン<br>クレンジングジェル</h4>
+        <p class="process-card-detail" data-i18n="step-1-detail">肌表面の汚れ・皮脂・メイク残りを優しく除去。施術の浸透効率を最大化するための第一歩。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-2">
+        <div class="process-card-num">02</div>
+        <h4 class="process-card-name" data-i18n="step-2">天然乳酸<br>ピーリング液</h4>
+        <p class="process-card-detail" data-i18n="step-2-detail">北海道産低温発酵乳酸6%を全身に塗布。古い角質を穏やかに溶解し、メラニンを含む老廃細胞を除去。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-3">
+        <div class="process-card-num">03</div>
+        <h4 class="process-card-name" data-i18n="step-3">pH<br>中和液</h4>
+        <p class="process-card-detail" data-i18n="step-3-detail">酸性ピーリング後の肌pHを最適値に戻す。肌への刺激を最小限に抑え、バリア機能を保護。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-1">
+        <div class="process-card-num">04</div>
+        <h4 class="process-card-name" data-i18n="step-4">美白マスク<br>米発酵液配合</h4>
+        <p class="process-card-detail" data-i18n="step-4-detail">日本伝統の米発酵技術を活用。トラネキサム酸配合でメラニン生成を抑制しながら深層保湿。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-2">
+        <div class="process-card-num">05</div>
+        <h4 class="process-card-name" data-i18n="step-5">高濃度ヒアルロン酸<br>美容液</h4>
+        <p class="process-card-detail" data-i18n="step-5-detail">3種の分子量のヒアルロン酸が表皮から真皮まで多層保湿。ピーリング後の肌に即座に潤いを補充。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-3">
+        <div class="process-card-num">06</div>
+        <h4 class="process-card-name" data-i18n="step-6">ビタミンC<br>美容液</h4>
+        <p class="process-card-detail" data-i18n="step-6-detail">高浸透型ビタミンC誘導体が酸化ストレスを中和。コラーゲン生成を促進し、くすみを防止。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-1">
+        <div class="process-card-num">07</div>
+        <h4 class="process-card-name" data-i18n="step-7">α-アルブチン<br>美容液</h4>
+        <p class="process-card-detail" data-i18n="step-7-detail">チロシナーゼ活性を選択的に抑制。既存のシミを薄くし、新たなメラニン生成を未然に防ぐ。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-2">
+        <div class="process-card-num">08</div>
+        <h4 class="process-card-name" data-i18n="step-8">美白保湿<br>ボディミルク</h4>
+        <p class="process-card-detail" data-i18n="step-8-detail">有効成分を肌に封じ込めるリッチなボディミルク。72時間持続保湿で施術効果を最大限に持続。</p>
+      </article>
+
+      <article class="process-card reveal reveal-delay-3">
+        <div class="process-card-num">09</div>
+        <h4 class="process-card-name" data-i18n="step-9">SPF保護 &amp;<br>仕上げ</h4>
+        <p class="process-card-detail" data-i18n="step-9-detail">施術後の敏感な肌を紫外線から保護。美白効果の維持と新たな色素沈着の予防を両立。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TREATMENT FEATURES ══════════════════════════════════ -->
+<section class="features-section" aria-label="Treatment Features">
+  <div class="features-section-inner">
+    <header class="reveal">
+      <span class="section-label" data-i18n="feat-section-label">Why KEILANCE</span>
+      <h2 class="section-title-display" data-i18n="feat-section-title">Three Pillars of<br><em>Excellence</em></h2>
+    </header>
+
+    <div class="features-grid" role="list">
+      <article class="feature-card reveal reveal-delay-1" role="listitem">
+        <div class="feature-card-icon">源</div>
+        <h3 class="feature-card-title" data-i18n="feat-1-title">Pure Origin</h3>
+        <p class="feature-card-text" data-i18n="feat-1-text">北海道の気候と雪解け水固有の低温発酵プロセスにより生成。この菌株は場所に固有であり、他では再現不可能。</p>
+      </article>
+      <article class="feature-card reveal reveal-delay-2" role="listitem">
+        <div class="feature-card-icon">技</div>
+        <h3 class="feature-card-title" data-i18n="feat-2-title">Medical-Grade Precision</h3>
+        <p class="feature-card-text" data-i18n="feat-2-text">小売基準を遥かに超えるプロフェッショナルグレードの濃度。全身への治療的適用システムとして開発。</p>
+      </article>
+      <article class="feature-card reveal reveal-delay-3" role="listitem">
+        <div class="feature-card-icon">果</div>
+        <h3 class="feature-card-title" data-i18n="feat-3-title">Compounding Results</h3>
+        <p class="feature-card-text" data-i18n="feat-3-text">一時的な明るさではなく、施術を重ねるごとに蓄積される。3ヶ月後・3年後も感謝される身体の輝きの体系。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEFORE / AFTER ══════════════════════════════════════ -->
+<section class="before-after" aria-label="Before and After">
+  <div class="before-after-inner">
+    <span class="section-label" data-i18n="ba-label" style="color:var(--amber); text-align:center; display:block;">Results</span>
+    <h2 class="section-title-display" data-i18n="ba-title" style="text-align:center; margin-bottom:4rem;">Visible Transformation</h2>
+    <div class="ba-compare">
+      <div class="ba-side ba-before-side">
+        <div class="ba-skin ba-skin-before" aria-hidden="true"></div>
+        <span class="ba-label-tag" data-i18n="ba-before">Before</span>
+      </div>
+      <div class="ba-side ba-after-side">
+        <div class="ba-skin ba-skin-after" aria-hidden="true"></div>
+        <span class="ba-label-tag" data-i18n="ba-after">After</span>
+      </div>
+      <div class="ba-slider" aria-label="Drag to compare">
+        <div class="ba-slider-line"></div>
+        <div class="ba-slider-handle">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7 4L3 10L7 16" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M13 4L17 10L13 16" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Call to Action">
+  <div class="cta-banner-inner reveal">
+    <h2 class="cta-banner-title" data-i18n="treat-cta-title">Experience the Transformation</h2>
+    <div class="cta-banner-actions">
+      <a href="salon.html" class="btn-primary" data-i18n="treat-cta-salon">
+        <span>Find a Certified Salon</span>
+        <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+          <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </a>
+      <a href="contact.html" class="btn-secondary" data-i18n="treat-cta-contact">
+        <span>Book a Consultation</span>
+        <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+          <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">KEILANCE</div>
+        <div class="footer-tagline" data-i18n="foot-tagline">Defined by Structure. Refined by Beauty.</div>
+        <p class="footer-brand-text" data-i18n="foot-brand">Advanced Luminosity &amp; Body Radiance Systems.<br>日本発・北海道乳酸を核心成分とした<br>プロフェッショナル・ボディブライトニングシステム。<br><br>アジアを起点に19カ国・地域へ展開。</p>
+      </div>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-nav">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="philosophy.html" data-i18n="nav-philosophy">Philosophy</a></li>
+          <li><a href="aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a></li>
+          <li><a href="treatment.html"  data-i18n="nav-treatment">Treatment</a></li>
+          <li><a href="products.html"   data-i18n="nav-products">Products</a></li>
+          <li><a href="salon.html"      data-i18n="nav-salon">Salon</a></li>
+          <li><a href="contact.html"    data-i18n="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-prod">Products</div>
+        <ul class="footer-links">
+          <li><a href="products/hokkaido-lactic-pelling.html">Hokkaido Lactic Pelling</a></li>
+          <li><a href="products/ficus-shining.html">Ficus Shining</a></li>
+          <li><a href="products/exoqueen.html">EXOQUEEN</a></li>
+          <li><a href="products/amber.html">Amber</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-medical">Medical Supervision</div>
+          <p style="font-size:0.72rem; font-weight:300; color:rgba(248,245,240,0.35); line-height:1.8;" data-i18n="foot-medical-text">医学博士<br>住吉周子医師<br>監修・提携</p>
+        </div>
+      </nav>
+      <div>
+        <div class="footer-col-title" data-i18n="foot-col-contact">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:0368227983">03-6822-7983</a></li>
+          <li><a href="mailto:info@keilance.com">info@keilance.com</a></li>
+          <li><a href="mailto:salon@keilance.com">salon@keilance.com</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-markets">Markets</div>
+          <ul class="footer-links">
+            <li><a href="#">Japan · China</a></li>
+            <li><a href="#">Korea · USA</a></li>
+            <li><a href="#">France · SE Asia</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-i18n="foot-copy">&copy; 2026 Kei.beauty株式会社 / KEILANCE. All rights reserved.</div>
+      <div class="footer-bottom-jp">構造が美学である · 精準が尊重である · 平衡が智慧である · 恒久が価値である</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/interactive.js"></script>
+</body>
+</html>

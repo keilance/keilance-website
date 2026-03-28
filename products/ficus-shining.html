@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ficus Shining — Mediterranean Fig Home Care Series by KEILANCE. Custom Grasse fragrance, 3-day transparency, 72-hour hydration." />
+  <meta name="theme-color" content="#F8F5F0" />
+  <title>KEILANCE — Ficus Shining | Mediterranean Fig Home Care Series</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A1A18'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%23C8B498' text-anchor='middle' letter-spacing='2'%3EK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Preconnect & Preload -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" as="style" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KEILANCE — Ficus Shining" />
+  <meta property="og:description" content="Mediterranean Fig Home Care Series. Custom Grasse fragrance, 3-day transparency." />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="KEILANCE" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+</head>
+<body>
+
+<!-- Atmospheric Particles -->
+<div class="atmosphere-particles" aria-hidden="true" id="atmosphere"></div>
+
+<!-- Preloader -->
+<div class="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-logo">KEILANCE</div>
+    <div class="preloader-tagline">The Art of Professional Body Brightening</div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- Skip to content -->
+<a href="#product-detail" class="skip-link">Skip to main content</a>
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- Sound Toggle -->
+<button id="sound-toggle" class="sound-toggle" aria-label="Toggle ambient sound" aria-pressed="false" title="Ambient Sound">
+  <svg class="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>
+  </svg>
+  <svg class="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+  </svg>
+</button>
+
+<button class="back-to-top" aria-label="Scroll to top" title="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M8 14V2M2 7l6-5.5L14 7"/>
+  </svg>
+</button>
+
+<!-- Version Bar -->
+<div class="version-bar" aria-label="Site version">v0.9.2 — Brand Website Preview</div>
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════ -->
+<header class="nav" role="banner">
+  <a href="../index.html" class="nav-logo" aria-label="KEILANCE Home">KEILANCE</a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="../philosophy.html" data-i18n="nav-philosophy">Philosophy</a>
+    <a href="../aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a>
+    <a href="../treatment.html" data-i18n="nav-treatment">Treatment</a>
+    <a href="../products.html" data-i18n="nav-products">Products</a>
+    <a href="../salon.html" data-i18n="nav-salon">Salon</a>
+    <a href="../contact.html" data-i18n="nav-contact">Contact</a>
+  </nav>
+
+  <div class="nav-lang" role="group" aria-label="Language selector">
+    <button data-lang="ja" aria-label="日本語">JP</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="en" class="active" aria-label="English">EN</button>
+    <span aria-hidden="true">|</span>
+    <button data-lang="zh" aria-label="中文">ZH</button>
+  </div>
+
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+    <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+    <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+    </svg>
+  </button>
+
+  <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ══ PAGE HERO ══════════════════════════════════════════ -->
+<section class="page-hero" aria-label="Ficus Shining" style="background-image: url('../photos/site/product-shower.jpg'); background-size: cover; background-position: center;">
+  <h1 class="page-hero-title reveal" data-i18n="product-ficus-title">Ficus Shining</h1>
+  <p class="page-hero-subtitle reveal" data-i18n="product-ficus-subtitle">地中海イチジクシリーズ — Mediterranean Fig Home Care</p>
+  <div class="breadcrumb reveal">
+    <a href="../index.html" data-i18n="breadcrumb-home">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="../products.html" data-i18n="nav-products">Products</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current" data-i18n="product-ficus-name">Ficus Shining</span>
+  </div>
+</section>
+
+<!-- ══ PRODUCT DETAIL ═════════════════════════════════════ -->
+<section class="product-detail" id="product-detail" aria-label="Product details">
+  <div class="product-detail-inner">
+    <div class="product-gallery reveal">
+      <div class="product-gallery-main">
+        <img src="../photos/site/product-shower.jpg" alt="Ficus Shining shower oil product" loading="lazy" />
+      </div>
+      <div class="product-gallery-secondary">
+        <img src="../photos/site/ficus.jpg" alt="Mediterranean fig inspiration" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="product-info reveal">
+      <div class="product-category" data-i18n="product-ficus-category">Home Care</div>
+      <h2 class="product-name" data-i18n="product-ficus-full-name">Ficus Shining</h2>
+      <p class="product-tagline" data-i18n="product-ficus-tagline">"Capturing Mediterranean sunlight in your skin"</p>
+
+      <div class="product-description" data-i18n="product-ficus-desc">
+        <p>Custom fragrance crafted by a master perfumer in Grasse, France — the birthplace of modern perfumery. Mediterranean sunlight, clarity, and rich fig scent woven into every drop.</p>
+        <p>Clarity in 3 days. 72-hour hydration that transforms daily routine into ritual.</p>
+      </div>
+
+      <div class="product-price" data-i18n="product-ficus-price">
+        <span class="product-price-value">Home Care Line</span>
+      </div>
+
+      <div class="product-actions">
+        <a href="../salon.html" class="btn btn-primary" data-i18n="product-find-salon">Find a Salon</a>
+        <a href="../contact.html" class="btn btn-outline" data-i18n="product-contact-us">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FRAGRANCE PROFILE ══════════════════════════════════ -->
+<section class="pillar-section" aria-label="Fragrance profile">
+  <div class="pillar-section-bg-char" aria-hidden="true">香</div>
+  <div class="pillar-section-inner" style="max-width:1100px;">
+    <div class="pillar-section-number reveal" data-i18n="product-fragrance-label">Fragrance Architecture</div>
+    <h2 class="pillar-section-title-en reveal" data-i18n="product-fragrance-title">Scent Pyramid</h2>
+    <p class="pillar-section-desc reveal" data-i18n="product-fragrance-desc">A multi-layered fragrance journey designed by a Grasse master perfumer, evolving throughout the day.</p>
+
+    <div class="fragrance-pyramid reveal">
+      <div class="fragrance-tier">
+        <div class="fragrance-tier-label" data-i18n="fragrance-top-label">Top Notes</div>
+        <div class="fragrance-tier-notes" data-i18n="fragrance-top-notes">Lemon · Fig</div>
+        <p class="fragrance-tier-desc" data-i18n="fragrance-top-desc">Bright, immediate freshness that awakens the senses.</p>
+      </div>
+
+      <div class="fragrance-tier">
+        <div class="fragrance-tier-label" data-i18n="fragrance-mid-label">Middle Notes</div>
+        <div class="fragrance-tier-notes" data-i18n="fragrance-mid-notes">Floral · Fig · Coconut</div>
+        <p class="fragrance-tier-desc" data-i18n="fragrance-mid-desc">The heart of the fragrance — warm, enveloping, and rich.</p>
+      </div>
+
+      <div class="fragrance-tier">
+        <div class="fragrance-tier-label" data-i18n="fragrance-base-label">Last Notes</div>
+        <div class="fragrance-tier-notes" data-i18n="fragrance-base-notes">Fig · Vanilla · Musk</div>
+        <p class="fragrance-tier-desc" data-i18n="fragrance-base-desc">Deep, lasting warmth that lingers on the skin for hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCT LINE ═══════════════════════════════════════ -->
+<section class="pillar-section" aria-label="Product line">
+  <div class="pillar-section-bg-char" aria-hidden="true">輝</div>
+  <div class="pillar-section-inner" style="max-width:1100px;">
+    <div class="pillar-section-number reveal" data-i18n="product-line-label">The Collection</div>
+    <h2 class="pillar-section-title-en reveal" data-i18n="product-line-title">Ficus Shining Series</h2>
+
+    <div class="treatment-steps reveal">
+      <div class="treatment-step">
+        <span class="treatment-step-number">01</span>
+        <div class="treatment-step-content">
+          <h3 class="treatment-step-name" data-i18n="ficus-item-01-name">Ficus Shining Shower Oil</h3>
+          <p class="treatment-step-detail" data-i18n="ficus-item-01-detail">Daily cleansing with brightening actives. Transforms your shower into a Mediterranean ritual — dissolving impurities while infusing luminosity.</p>
+        </div>
+      </div>
+
+      <div class="treatment-step">
+        <span class="treatment-step-number">02</span>
+        <div class="treatment-step-content">
+          <h3 class="treatment-step-name" data-i18n="ficus-item-02-name">Ficus Shining Body Milk</h3>
+          <p class="treatment-step-detail" data-i18n="ficus-item-02-detail">Post-shower hydration lock. Rich yet fast-absorbing formula seals in moisture for 72 hours, maintaining the brightening continuum.</p>
+        </div>
+      </div>
+
+      <div class="treatment-step">
+        <span class="treatment-step-number">03</span>
+        <div class="treatment-step-content">
+          <h3 class="treatment-step-name" data-i18n="ficus-item-03-name">Ficus Shining Body Mist</h3>
+          <p class="treatment-step-detail" data-i18n="ficus-item-03-detail">Refreshing fragrance throughout the day. A fine veil of Mediterranean fig scent that revitalizes and uplifts, anytime, anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KEY BENEFITS ════════════════════════════════════════ -->
+<section class="pillar-section" aria-label="Key benefits">
+  <div class="pillar-section-inner" style="max-width:1100px;">
+    <div class="pillar-section-number reveal" data-i18n="product-benefits-label">Promise</div>
+    <h2 class="pillar-section-title-en reveal" data-i18n="product-benefits-title">Key Benefits</h2>
+
+    <div class="feature-cards reveal">
+      <div class="feature-card">
+        <div class="feature-card-kanji" aria-hidden="true">透</div>
+        <h3 class="feature-card-title" data-i18n="ficus-benefit-01-title">3-Day Transparency</h3>
+        <p class="feature-card-desc" data-i18n="ficus-benefit-01-desc">Visible clarity improvement within just 3 days of consistent use. Skin tone becomes more even and luminous with each application.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-kanji" aria-hidden="true">潤</div>
+        <h3 class="feature-card-title" data-i18n="ficus-benefit-02-title">72-Hour Hydration</h3>
+        <p class="feature-card-desc" data-i18n="ficus-benefit-02-desc">Advanced moisture-locking technology delivers sustained hydration that lasts a full 72 hours — not surface-level, but deep dermal nourishment.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-kanji" aria-hidden="true">匠</div>
+        <h3 class="feature-card-title" data-i18n="ficus-benefit-03-title">Grasse Master Perfumer</h3>
+        <p class="feature-card-desc" data-i18n="ficus-benefit-03-desc">Custom-blended fragrance from the perfume capital of the world. Not a standard scent — a bespoke olfactory composition exclusive to KEILANCE.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RELATED PRODUCTS ═══════════════════════════════════ -->
+<section class="pillar-section related-products" aria-label="Related products">
+  <div class="pillar-section-inner" style="max-width:1100px;">
+    <div class="pillar-section-number reveal" data-i18n="related-label">Explore</div>
+    <h2 class="pillar-section-title-en reveal" data-i18n="related-title">Related Products</h2>
+
+    <div class="related-grid reveal">
+      <a href="hokkaido-lactic-pelling.html" class="related-card">
+        <div class="related-card-image" style="background-image: url('../photos/site/treatment-1.jpg');"></div>
+        <div class="related-card-info">
+          <span class="related-card-category" data-i18n="related-hlp-cat">Professional</span>
+          <h3 class="related-card-name" data-i18n="related-hlp-name">Hokkaido Lactic Pelling</h3>
+          <p class="related-card-desc" data-i18n="related-hlp-desc">Professional Salon Brightening System</p>
+        </div>
+      </a>
+
+      <a href="exoqueen.html" class="related-card">
+        <div class="related-card-image" style="background-image: url('../photos/site/exoqueen.jpg');"></div>
+        <div class="related-card-info">
+          <span class="related-card-category" data-i18n="related-exo-cat">Medical Grade</span>
+          <h3 class="related-card-name" data-i18n="related-exo-name">EXOQUEEN</h3>
+          <p class="related-card-desc" data-i18n="related-exo-desc">Exosome Anti-Aging Technology</p>
+        </div>
+      </a>
+
+      <a href="amber.html" class="related-card">
+        <div class="related-card-image" style="background-image: url('../photos/site/product-oil.jpg');"></div>
+        <div class="related-card-info">
+          <span class="related-card-category" data-i18n="related-amber-cat">Longevity</span>
+          <h3 class="related-card-name" data-i18n="related-amber-name">Amber</h3>
+          <p class="related-card-desc" data-i18n="related-amber-desc">Long-term Wellness &amp; Longevity</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">KEILANCE</div>
+        <div class="footer-tagline" data-i18n="foot-tagline">Defined by Structure. Refined by Beauty.</div>
+        <p class="footer-brand-text" data-i18n="foot-brand">Advanced Luminosity &amp; Body Radiance Systems.<br>日本発・北海道乳酸を核心成分とした<br>プロフェッショナル・ボディブライトニングシステム。<br><br>アジアを起点に19カ国・地域へ展開。</p>
+      </div>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-nav">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="../philosophy.html" data-i18n="nav-philosophy">Philosophy</a></li>
+          <li><a href="../aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a></li>
+          <li><a href="../treatment.html" data-i18n="nav-treatment">Treatment</a></li>
+          <li><a href="../products.html" data-i18n="nav-products">Products</a></li>
+          <li><a href="../salon.html" data-i18n="nav-salon">Salon</a></li>
+          <li><a href="../contact.html" data-i18n="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <div class="footer-col-title" data-i18n="foot-col-prod">Products</div>
+        <ul class="footer-links">
+          <li><a href="hokkaido-lactic-pelling.html">Hokkaido Lactic Pelling</a></li>
+          <li><a href="ficus-shining.html">Ficus Shining</a></li>
+          <li><a href="exoqueen.html">EXOQUEEN</a></li>
+          <li><a href="amber.html">Amber</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-medical">Medical Supervision</div>
+          <p style="font-size:0.72rem; font-weight:300; color:rgba(248,245,240,0.35); line-height:1.8;" data-i18n="foot-medical-text">医学博士<br>住吉周子医師<br>監修・提携</p>
+        </div>
+      </nav>
+      <div>
+        <div class="footer-col-title" data-i18n="foot-col-contact">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:0368227983">03-6822-7983</a></li>
+          <li><a href="mailto:info@keilance.com">info@keilance.com</a></li>
+          <li><a href="mailto:salon@keilance.com">salon@keilance.com</a></li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <div class="footer-col-title" data-i18n="foot-col-markets">Markets</div>
+          <ul class="footer-links">
+            <li><a href="#">Japan · China</a></li>
+            <li><a href="#">Korea · USA</a></li>
+            <li><a href="#">France · SE Asia</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-i18n="foot-copy">&copy; 2026 Kei.beauty株式会社 / KEILANCE. All rights reserved.</div>
+      <div class="footer-bottom-jp">構造が美学である · 精準が尊重である · 平衡が智慧である · 恒久が価値である</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/interactive.js"></script>
+</body>
+</html>

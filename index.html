@@ -67,8 +67,14 @@
   </script>
 
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 </head>
 <body>
+
+<!-- Atmospheric Particles -->
+<div class="atmosphere-particles" aria-hidden="true" id="atmosphere"></div>
 
 <!-- Preloader -->
 <div class="preloader" aria-hidden="true">
@@ -88,11 +94,24 @@
 <div class="cursor-ring" aria-hidden="true"></div>
 
 <!-- Back to Top -->
+<!-- Sound Toggle -->
+<button id="sound-toggle" class="sound-toggle" aria-label="Toggle ambient sound" aria-pressed="false" title="Ambient Sound">
+  <svg class="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>
+  </svg>
+  <svg class="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+  </svg>
+</button>
+
 <button class="back-to-top" aria-label="Scroll to top" title="Back to top">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
     <path d="M8 14V2M2 7l6-5.5L14 7"/>
   </svg>
 </button>
+
+<!-- ══ VERSION BAR ═════════════════════════════════════════ -->
+<div class="version-bar" aria-label="Site version">v0.9.2 — Brand Website Preview</div>
 
 <!-- ══ NAVIGATION ══════════════════════════════════════════ -->
 <header class="nav" role="banner">
@@ -130,22 +149,29 @@
 </header>
 
 <!-- ══ HERO ════════════════════════════════════════════════ -->
-<section class="hero" aria-label="Hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+<section class="hero" aria-label="Hero" id="hero-section">
+  <div class="hero-bg hero-bg-ken-burns" aria-hidden="true" style="background:url('photos/site/hero-bg.jpg') center/cover no-repeat;opacity:0.25;"></div>
+  <div class="hero-vignette" aria-hidden="true" id="hero-vignette"></div>
   <canvas class="hero-particles" aria-hidden="true"></canvas>
+  <canvas class="hero-orbs-canvas" aria-hidden="true" id="hero-orbs"></canvas>
   <div class="hero-lines" aria-hidden="true"></div>
-  <div class="hero-jp-accent" aria-hidden="true">美</div>
+  <div class="hero-jp-accent" aria-hidden="true" data-parallax-layer="0.03">美</div>
 
-  <div class="hero-content">
+  <div class="hero-content" data-parallax-layer="0.015">
     <p class="hero-eyebrow" data-i18n="hero-eyebrow">Professional Body Brightening — Tokyo, Japan</p>
-    <h1 class="hero-title">KEILANCE</h1>
+    <h1 class="hero-title hero-title-shimmer">
+      <span class="hero-letter" style="--i:0">K</span><span class="hero-letter" style="--i:1">E</span><span class="hero-letter" style="--i:2">I</span><span class="hero-letter" style="--i:3">L</span><span class="hero-letter" style="--i:4">A</span><span class="hero-letter" style="--i:5">N</span><span class="hero-letter" style="--i:6">C</span><span class="hero-letter" style="--i:7">E</span>
+    </h1>
     <div class="hero-divider" aria-hidden="true"></div>
     <p class="hero-tagline" data-i18n="hero-tagline">The Art of Professional Body Brightening</p>
     <p class="hero-jp-sub" data-i18n="hero-sub">身体の輝きを、芸術へ</p>
-    <button class="hero-scroll" onclick="document.getElementById('philosophy').scrollIntoView({behavior:'smooth'})" aria-label="Scroll to content">
-      <span class="hero-scroll-line" aria-hidden="true"></span>
-      <span data-i18n="hero-scroll">Discover</span>
-    </button>
+  </div>
+
+  <div class="hero-scroll-indicator" id="hero-scroll-indicator">
+    <div class="scroll-indicator-text">Scroll</div>
+    <div class="scroll-indicator-track">
+      <div class="scroll-indicator-dot"></div>
+    </div>
   </div>
 </section>
 
@@ -199,6 +225,66 @@
         <div class="story-divider" aria-hidden="true"></div>
         <p class="story-body" data-i18n="story-0-body">In the heart of Ginza, founder Kei asked a question no one was asking: why does the world treat the body as an afterthought? Facial care had become art. Body care remained routine. That gap became the origin of KEILANCE.</p>
         <div class="story-accent" data-i18n="story-0-accent">「なぜ身体は、忘れられた奢侈品なのか」</div>
+        <div class="story-image-placeholder" style="display:none;">
+          <svg class="story-placeholder-illust" viewBox="0 0 600 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Night sky -->
+            <rect width="600" height="280" fill="#1A1A18"/>
+            <!-- Ginza street scene silhouette -->
+            <!-- Buildings -->
+            <rect x="0" y="60" width="80" height="220" fill="#232320"/>
+            <rect x="85" y="40" width="100" height="240" fill="#2A2A26"/>
+            <rect x="190" y="80" width="70" height="200" fill="#252522"/>
+            <rect x="340" y="50" width="90" height="230" fill="#2A2A26"/>
+            <rect x="435" y="70" width="75" height="210" fill="#232320"/>
+            <rect x="515" y="45" width="85" height="235" fill="#282825"/>
+            <!-- Warm lit storefront (center focal point) -->
+            <rect x="260" y="140" width="80" height="140" fill="#2D2B26"/>
+            <rect x="268" y="155" width="64" height="85" rx="1" fill="#3D3528" opacity="0.9"/>
+            <!-- Window warm glow -->
+            <rect x="270" y="157" width="60" height="80" rx="1" fill="#5C4A2E" opacity="0.4"/>
+            <rect x="270" y="157" width="60" height="80" rx="1" fill="url(#windowGlow)" opacity="0.6"/>
+            <!-- Bottles silhouette in window -->
+            <rect x="282" y="200" width="8" height="30" rx="2" fill="#3D3528"/>
+            <rect x="295" y="195" width="10" height="35" rx="2" fill="#3D3528"/>
+            <rect x="310" y="202" width="8" height="28" rx="2" fill="#3D3528"/>
+            <!-- Door -->
+            <rect x="285" y="242" width="30" height="38" rx="1" fill="#3A3425"/>
+            <!-- Street/ground -->
+            <rect x="0" y="265" width="600" height="15" fill="#1E1E1B"/>
+            <!-- Silhouette figure walking -->
+            <g transform="translate(220, 195)">
+              <!-- Head -->
+              <circle cx="10" cy="0" r="6" fill="#1A1A18"/>
+              <!-- Body -->
+              <rect x="5" y="6" width="10" height="30" rx="3" fill="#1A1A18"/>
+              <!-- Legs -->
+              <rect x="4" y="34" width="5" height="28" rx="2" fill="#1A1A18" transform="rotate(-5, 6, 34)"/>
+              <rect x="11" y="34" width="5" height="28" rx="2" fill="#1A1A18" transform="rotate(5, 13, 34)"/>
+            </g>
+            <!-- Window glow reflection on street -->
+            <ellipse cx="300" cy="270" rx="50" ry="6" fill="#5C4A2E" opacity="0.15"/>
+            <!-- Subtle stars -->
+            <circle cx="150" cy="25" r="1" fill="#F3EDE4" opacity="0.3"/>
+            <circle cx="400" cy="15" r="1" fill="#F3EDE4" opacity="0.2"/>
+            <circle cx="500" cy="30" r="0.8" fill="#F3EDE4" opacity="0.25"/>
+            <!-- Street lamp -->
+            <rect x="370" y="120" width="3" height="145" fill="#2A2A26"/>
+            <circle cx="371" cy="118" r="5" fill="#5C4A2E" opacity="0.3"/>
+            <circle cx="371" cy="118" r="2" fill="#8B7A5E" opacity="0.5"/>
+            <!-- Lamp glow -->
+            <circle cx="371" cy="118" r="20" fill="#5C4A2E" opacity="0.08"/>
+            <!-- Placeholder label -->
+            <rect x="220" y="10" width="160" height="22" rx="11" fill="#F3EDE4" opacity="0.08"/>
+            <text x="300" y="25" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#F3EDE4" opacity="0.35" letter-spacing="2">PLACEHOLDER</text>
+            <!-- Gradient defs -->
+            <defs>
+              <radialGradient id="windowGlow" cx="50%" cy="50%">
+                <stop offset="0%" stop-color="#D4A54A" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#5C4A2E" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
       </div>
 
       <!-- Chapter 1: The Discovery -->
@@ -259,7 +345,7 @@
 </section>
 
 <!-- ══ PHILOSOPHY ═══════════════════════════════════════════ -->
-<section class="philosophy" id="philosophy" aria-label="Brand Philosophy">
+<section class="philosophy" id="philosophy" aria-label="Brand Philosophy" data-morph-bg>
   <div class="philosophy-bg-char" aria-hidden="true">構</div>
   <div class="philosophy-inner">
     <header class="philosophy-header reveal">
@@ -268,7 +354,7 @@
       <p class="section-title-jp" data-i18n="phil-sub">美的哲学の四柱</p>
     </header>
 
-    <div class="philosophy-pillars" role="list">
+    <div class="philosophy-pillars placeholder-wrap" role="list" data-tooltip="NOTE TO KEICHAN: Philosophy pillar cards (Structure, Precision, Balance, Longevity) are text-only. Consider: abstract geometric illustrations or lifestyle photos for each — Structure: architectural detail (Tadao Ando concrete), Precision: macro shot of instrument or ingredient measurement, Balance: balanced stones or symmetrical composition, Longevity: ancient tree or aged material. Minimal, monochromatic, elegant.">
       <article class="pillar reveal reveal-delay-1" role="listitem">
         <div class="pillar-number">01</div>
         <div class="pillar-jp">構造</div>
@@ -325,12 +411,7 @@
         </div>
       </div>
       <div class="origin-visual reveal reveal-delay-2">
-        <div class="origin-frame">
-          <div class="origin-frame-content">
-            <span class="origin-frame-char">蘭</span>
-            <div class="origin-frame-label" data-i18n="origin-frame-label">Like an orchid—noble, graceful,<br>radiating its own unique brilliance.</div>
-          </div>
-        </div>
+        <img src="photos/site/origin.jpg" alt="KEILANCE serum with autumn leaf on skin" class="origin-photo" loading="lazy">
       </div>
     </div>
   </div>
@@ -346,10 +427,12 @@
         <p class="section-title-jp" data-i18n="aes-sub">日式身蕴美学 · 四次元情緒価値</p>
         <p class="body-text mt-sm" data-i18n="aes-body">気韻は全身に宿り、風骨は顔を超える。<br>身体を丁寧に慈しむことで、時を超えた美の姿勢が成就する。</p>
       </div>
-      <div class="aesthetics-line reveal reveal-delay-1" aria-hidden="true"></div>
+      <div class="aesthetics-photo reveal reveal-delay-1 placeholder-wrap" data-tooltip="NOTE TO KEICHAN: This photo represents the Japanese Aesthetics section header. Verify if this is the final image or a placeholder. Ideal: an elegant, warm-toned shot of luminous skin in soft natural light — emphasizing body (not face) beauty. Think: bare shoulder/back with golden light, or hands in a meditative gesture. Subtle, editorial, not clinical. Color palette: warm ivory, soft gold. Style reference: Kinfolk / Cereal magazine body photography.">
+        <img src="photos/site/aesthetics.jpg" alt="Japanese body aesthetics — luminous skin in warm light" loading="lazy">
+      </div>
     </header>
 
-    <div class="aesthetics-grid" role="list">
+    <div class="aesthetics-grid placeholder-wrap" role="list" data-tooltip="NOTE TO KEICHAN: Aesthetic concept cards (Ma, Wa, Teinei, Shizuka) are text-only with kanji backgrounds. Consider adding: atmospheric background photos for each card — Ma: zen garden with raked sand, Wa: tea ceremony close-up, Teinei: hands carefully folding fabric, Shizuka: still water reflection. Subtle, desaturated, with dark overlay to keep text readable. Or: watercolor-style illustrations in muted tones.">
       <article class="aesthetic-card reveal reveal-delay-1" role="listitem">
         <div class="aesthetic-card-bg" aria-hidden="true">間</div>
         <div class="aesthetic-jp">間</div>
@@ -384,6 +467,7 @@
 
 <!-- ══ TREATMENT ════════════════════════════════════════════ -->
 <section class="treatment" id="treatment" aria-label="Signature Treatment">
+  <canvas id="ingredient-canvas" class="ingredient-canvas" aria-hidden="true"></canvas>
   <div class="treatment-inner">
     <div class="treatment-grid">
       <div class="treatment-content">
@@ -432,13 +516,7 @@
       </div>
 
       <div class="treatment-visual reveal reveal-delay-2">
-        <div class="treatment-frame">
-          <div class="treatment-frame-content">
-            <span class="treatment-frame-kanji">乳</span>
-            <span class="treatment-frame-label" data-i18n="treat-frame-label">Hokkaido Lactic Acid</span>
-          </div>
-          <div class="treatment-tag" data-i18n="treat-tag">Exclusive Formula</div>
-        </div>
+        <img src="photos/site/treatment-1.jpg" alt="KEILANCE professional body treatment" class="treatment-photo" loading="lazy">
       </div>
     </div>
 
@@ -462,6 +540,10 @@
         <div class="process-step"><span class="step-num">08</span><span class="step-name" data-i18n="step-8">美白保湿<br>ボディミルク</span><div class="step-detail" data-i18n="step-8-detail">有効成分を肌に封じ込めるリッチなボディミルク。72時間持続保湿で施術効果を最大限に持続。</div></div>
         <div class="process-step"><span class="step-num">09</span><span class="step-name" data-i18n="step-9">SPF保護 &amp;<br>仕上げ</span><div class="step-detail" data-i18n="step-9-detail">施術後の敏感な肌を紫外線から保護。美白効果の維持と新たな色素沈着の予防を両立。</div></div>
       </div>
+    </div>
+
+    <div class="treatment-scene reveal" style="margin-bottom:4rem;display:flex;justify-content:center;">
+      <img src="photos/site/treatment-2.jpg" alt="Professional treatment technique" style="max-width:600px;width:100%;border-radius:2px;opacity:0.9;" loading="lazy">
     </div>
 
     <div class="treatment-features" role="list">
@@ -489,7 +571,7 @@
   <div class="before-after-inner">
     <span class="section-label" data-i18n="ba-label" style="color:var(--amber); text-align:center; display:block;">Results</span>
     <h2 class="section-title-display" data-i18n="ba-title" style="text-align:center; margin-bottom:4rem;">Visible Transformation</h2>
-    <div class="ba-compare">
+    <div class="ba-compare placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Replace CSS gradient mock-ups with real before/after client photos. Actual skin-before.jpg and skin-after.jpg exist in photos/site/ but are unused. Need: high-res close-up skin shots showing real treatment results — consistent lighting, same body area, clinical but elegant. Warm neutral background. No harsh clinical lighting — keep it luxury. Style reference: SK-II or La Mer result photography.">
       <div class="ba-side ba-before-side">
         <div class="ba-skin ba-skin-before" aria-hidden="true"></div>
         <span class="ba-label-tag" data-i18n="ba-before">Before</span>
@@ -555,7 +637,7 @@
       <article class="product-card reveal reveal-delay-1" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-1">
-
+            <img src="photos/site/product-lineup.jpg" alt="KEILANCE product lineup" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="product-card-inner">
             <div class="product-number">01</div>
@@ -574,7 +656,7 @@
       <article class="product-card reveal reveal-delay-2" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-2">
-
+            <img src="photos/site/product-shower.jpg" alt="Ficus Shining Shower Oil" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="product-card-inner">
             <div class="product-number">02</div>
@@ -593,7 +675,7 @@
       <article class="product-card reveal reveal-delay-3" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-3">
-
+            <img src="photos/site/exoqueen.jpg" alt="EXOQUEEN products" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="product-card-inner">
             <div class="product-number">03</div>
@@ -612,7 +694,7 @@
       <article class="product-card reveal reveal-delay-4" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-4">
-
+            <img src="photos/site/product-oil.jpg" alt="KEILANCE Body Oil" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="product-card-inner">
             <div class="product-number">04</div>
@@ -639,35 +721,37 @@
       </button>
     </div>
 
-    <div class="ficus-detail reveal">
-      <div class="ficus-detail-inner">
+  </div>
+</section>
+
+<!-- ══ FICUS SHINING FEATURE (outside products scroll) ═════ -->
+<section class="ficus-standalone" aria-label="Ficus Shining Feature">
+  <div class="ficus-detail reveal">
+    <div class="ficus-detail-inner">
+      <div class="ficus-top">
         <div class="ficus-text">
           <span class="section-label" style="color:var(--amber);" data-i18n="ficus-label">Ficus Shining — Featured</span>
-          <h3 style="font-family:var(--font-display); font-size:clamp(1.8rem,4vw,3.5rem); font-weight:300; margin:1rem 0 1.5rem; letter-spacing:0.02em;" data-i18n="ficus-title">地中海の陽光を、<br><em>肌に閉じ込める</em></h3>
-          <p class="body-text" style="max-width:420px; margin-bottom:2rem;" data-i18n="ficus-body">フランス・グラースの世界最高峰の調香師が手がける特注フレグランス。地中海の陽光・清らかさ・イチジクの芳醇な香りに肌を浸す、唯一無二のホームケア体験。</p>
+          <h3 class="ficus-title" data-i18n="ficus-title">地中海の陽光を、<br><em>肌に閉じ込める</em></h3>
+          <p class="body-text" style="max-width:460px;" data-i18n="ficus-body">フランス・グラースの世界最高峰の調香師が手がける特注フレグランス。地中海の陽光・清らかさ・イチジクの芳醇な香りに肌を浸す、唯一無二のホームケア体験。</p>
         </div>
-        <div class="ficus-notes ficus-pyramid">
-          <div class="pyramid-layer pyramid-top">
-            <div class="pyramid-shape"></div>
-            <div class="pyramid-info">
-              <span class="note-label" data-i18n="note-top-label">Top</span>
-              <span class="note-content">Lemon · Fig</span>
-            </div>
-          </div>
-          <div class="pyramid-layer pyramid-mid">
-            <div class="pyramid-shape"></div>
-            <div class="pyramid-info">
-              <span class="note-label" data-i18n="note-mid-label">Middle</span>
-              <span class="note-content">Floral · Fig · Coconut</span>
-            </div>
-          </div>
-          <div class="pyramid-layer pyramid-last">
-            <div class="pyramid-shape"></div>
-            <div class="pyramid-info">
-              <span class="note-label" data-i18n="note-last-label">Last</span>
-              <span class="note-content">Fig · Vanilla · Musk</span>
-            </div>
-          </div>
+        <div class="ficus-photo-wrap">
+          <img src="photos/site/ficus.jpg" alt="Applying KEILANCE Body Milk" class="ficus-photo" loading="lazy">
+        </div>
+      </div>
+      <div class="ficus-notes-bar">
+        <div class="ficus-note">
+          <span class="ficus-note-label" data-i18n="note-top-label">Top</span>
+          <span class="ficus-note-scents">Lemon · Fig</span>
+        </div>
+        <div class="ficus-note-divider" aria-hidden="true"></div>
+        <div class="ficus-note">
+          <span class="ficus-note-label" data-i18n="note-mid-label">Middle</span>
+          <span class="ficus-note-scents">Floral · Fig · Coconut</span>
+        </div>
+        <div class="ficus-note-divider" aria-hidden="true"></div>
+        <div class="ficus-note">
+          <span class="ficus-note-label" data-i18n="note-last-label">Last</span>
+          <span class="ficus-note-scents">Fig · Vanilla · Musk</span>
         </div>
       </div>
     </div>
@@ -705,6 +789,71 @@
     </div>
   </div>
 </section>
+
+<!-- ══ BRAND FILM ═══════════════════════════════════════════ -->
+<section class="brand-film" id="film" aria-label="Brand Film">
+  <div class="brand-film-inner">
+    <div class="brand-film-bg">
+      <div class="film-gradient-overlay"></div>
+    </div>
+    <div class="brand-film-content reveal">
+      <span class="section-label" style="color:var(--amber-light);">Brand Film</span>
+      <h2 class="section-title-display" style="color:#F8F5F0;">The Art of<br><em>Radiance</em></h2>
+      <p class="body-text" style="color:rgba(248,245,240,0.5); max-width:480px; margin:0 auto 3rem;">
+        Experience the KEILANCE philosophy — from Hokkaido's pristine landscapes to the precision of our signature treatment ritual.
+      </p>
+      <button class="film-play-btn" data-video-play aria-label="Play brand film">
+        <div class="film-play-ring">
+          <svg class="film-play-ring-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(200,180,152,0.3)" stroke-width="0.5"/>
+            <circle cx="50" cy="50" r="48" fill="none" stroke="var(--amber)" stroke-width="1" stroke-dasharray="302" stroke-dashoffset="302" class="film-play-ring-progress"/>
+          </svg>
+        </div>
+        <div class="film-play-icon">
+          <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+            <path d="M2 2L22 14L2 26V2Z" fill="#F8F5F0" stroke="#F8F5F0" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="film-play-text">Play Film</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-label="Brand Film">
+  <button class="video-modal-close" aria-label="Close video">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F8F5F0" stroke-width="1.5">
+      <path d="M4 4L20 20M20 4L4 20"/>
+    </svg>
+  </button>
+  <div class="video-modal-content" id="video-modal-content">
+    <!--
+      ═══ HOW TO ADD YOUR VIDEO ═══
+
+      YOUTUBE: Replace VIDEO_ID with your YouTube video ID
+      <iframe src="" data-src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&rel=0&modestbranding=1&color=white"
+              frameborder="0" allow="autoplay; encrypted-media" allowfullscreen
+              style="width:100%;height:100%;"></iframe>
+
+      VIMEO: Replace VIDEO_ID with your Vimeo video ID
+      <iframe src="" data-src="https://player.vimeo.com/video/VIDEO_ID?autoplay=1&title=0&byline=0&portrait=0"
+              frameborder="0" allow="autoplay; fullscreen" allowfullscreen
+              style="width:100%;height:100%;"></iframe>
+
+      SELF-HOSTED: Put your .mp4 in the video/ folder
+      <video class="video-modal-player" controls autoplay style="width:100%;height:100%;object-fit:cover;">
+        <source src="video/brand-film.mp4" type="video/mp4">
+      </video>
+
+      For now, using a YouTube embed as example. Change the VIDEO_ID below:
+    -->
+    <video class="video-modal-player" id="brand-film-video" controls preload="none" playsinline>
+      <source src="video/brand-film.mp4" type="video/mp4">
+      <source src="video/brand-film.mov" type="video/quicktime">
+    </video>
+  </div>
+</div>
 
 <!-- ══ MANIFESTO ════════════════════════════════════════════ -->
 <section class="manifesto-section" aria-label="Brand Manifesto">
@@ -772,7 +921,7 @@
   <div class="testimonials-watermark" aria-hidden="true">声</div>
   <div class="testimonials-inner">
     <span class="section-label" data-i18n="test-label" style="color:var(--amber-light); text-align:center; display:block;">Client Voices</span>
-    <div class="testimonial-carousel">
+    <div class="testimonial-carousel placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Testimonials need real client photos/avatars next to each quote. Currently text-only — no faces. Consider: small circular portrait photos (60x60px) for each client, or at minimum verified badges. Also verify if testimonial names/quotes are real or placeholder copy. If placeholder, collect actual client testimonials with permission to use their name and photo.">
       <div class="testimonial-track">
         <div class="testimonial-slide">
           <blockquote class="testimonial-quote" data-i18n="test-1-quote">"After just three sessions, my skin had a luminosity I hadn't seen in years. This isn't skincare — it's transformation."</blockquote>
@@ -809,7 +958,7 @@
       <p class="section-title-jp reveal reveal-delay-1" data-i18n="salon-sub">認定サロン制度</p>
 
       <div class="salon-benefits reveal reveal-delay-2">
-        <div class="salon-benefit">
+        <div class="salon-benefit placeholder-wrap" data-tooltip="NOTE TO KEICHAN: All 3 salon benefit icons are empty — just showing a thin amber line. Need: elegant minimal icons for each benefit. 1) Exclusive Rights → a shield or key icon, 2) Training & Certification → a certificate/diploma icon, 3) Brand Ecosystem → a connected nodes/network icon. Style: fine line art, amber/gold tone, matching the luxury aesthetic. Size: ~40x40px SVG icons.">
           <div class="salon-benefit-icon" aria-hidden="true"></div>
           <div class="salon-benefit-content">
             <div class="salon-benefit-title" data-i18n="benefit1-title">独占販売権</div>
@@ -849,16 +998,7 @@
     </div>
 
     <div class="salon-visual reveal reveal-delay-2">
-      <div class="salon-frame">
-        <div class="salon-frame-text">
-          <span class="salon-frame-jp">認</span>
-          <span class="salon-frame-label" data-i18n="salon-cert-label">Certified Partner Salon</span>
-        </div>
-        <div class="salon-cert-badge">
-          <div class="salon-cert-badge-label">KEILANCE</div>
-          <div class="salon-cert-badge-text" data-i18n="salon-cert-text">Certified Salon</div>
-        </div>
-      </div>
+      <img src="photos/site/products-snow.jpg" alt="KEILANCE products in snow" class="salon-photo" loading="lazy" style="width:100%;border-radius:2px;">
     </div>
   </div>
 </section>
@@ -870,7 +1010,7 @@
       <span class="section-label" style="color:var(--amber-light);" data-i18n="road-label">Strategic Vision</span>
       <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="road-title">成長ロードマップ<br><em style="font-size:0.5em; opacity:0.4; font-style:italic;">Growth Roadmap</em></h2>
     </header>
-    <div class="roadmap-phases">
+    <div class="roadmap-phases placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Roadmap is text-only with simple arrow separators. Consider: a more visual timeline — horizontal progress bar with milestone markers, or an infographic-style visualization showing revenue growth curve. Each phase could have a small icon (flag for current, rocket for 3yr, globe for 5yr, crown for 10yr). The dark background works well but needs more visual storytelling.">
       <div class="roadmap-phase reveal reveal-delay-1">
         <div class="phase-marker" data-i18n="phase1-marker">Now</div>
         <div class="phase-revenue">5億円</div>
@@ -901,6 +1041,571 @@
     </div>
   </div>
 </section>
+
+<!-- ══ BRAND TIMELINE ═══════════════════════════════════════ -->
+<section class="brand-timeline" aria-label="Brand Timeline">
+  <div class="timeline-header">
+    <span class="section-label reveal" style="color:var(--amber-light);">Brand Building</span>
+    <h2 class="section-title-display reveal reveal-delay-1" style="color:#F8F5F0;">ブランドの歩み<br><em style="font-size:0.5em; opacity:0.4; font-style:italic;">A Decade of Radiance</em></h2>
+  </div>
+  <div class="timeline-track-wrapper placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Brand timeline (2015-2025) is text dots only — no visual storytelling. Consider: small thumbnail photos at key milestones (2015: Ginza founding, 2017: Guangzhou flagship, 2020: PEELING launch, 2024: NYC NEDESHIKO). Even archival or product photos would add warmth. Also consider a more prominent visual connector line between nodes.">
+    <div class="timeline-track">
+      <div class="timeline-node reveal">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">東京にて<strong>Kei.beauty株式会社</strong>を正式設立<br>「全身美白」という世界初のコンセプトを提唱</div>
+      </div>
+      <div class="timeline-node reveal reveal-delay-1">
+        <div class="timeline-year">2016</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event"><strong>日本式スキンケア</strong>トレーニングセンター設立<br>KEILANCE教育プログラム始動</div>
+      </div>
+      <div class="timeline-node reveal reveal-delay-2">
+        <div class="timeline-year">2017</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">広州に<strong>フラッグシップショップ</strong>を開設<br>ロサンゼルス・カナダ・トロントに提携店</div>
+      </div>
+      <div class="timeline-node reveal reveal-delay-3">
+        <div class="timeline-year">2018</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">日本の専門講師が広州に常駐<br><strong>スキン＆ボーンケア</strong> トレーニングセンター開設</div>
+      </div>
+      <div class="timeline-node reveal">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">医学博士・住吉周子医師と提携監修<br><strong>Kei.beauty研究開発チーム</strong>を結成</div>
+      </div>
+      <div class="timeline-node reveal reveal-delay-1">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event"><strong>PEELING乳酸ピーリング</strong>正式発表<br>取り扱い店舗数が<strong>1000店</strong>を突破</div>
+      </div>
+      <div class="timeline-node reveal reveal-delay-2">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">PEELINGシリーズを研究・改良<br>世界初となる<strong>「全身美白」</strong>コンセプトを提案</div>
+      </div>
+      <div class="timeline-node reveal reveal-delay-3">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">日本の幹細胞研究所と提携<br><strong>EXOQUEEN</strong> エクソソームシリーズ正式発表</div>
+      </div>
+      <div class="timeline-node reveal">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event"><strong>ニューヨーク現地法人</strong>を設立<br>マンハッタンに「NEDESHIKO」を開設<br>グラースの調香師と<strong>専用フレグランス</strong>を開発</div>
+      </div>
+      <div class="timeline-node reveal reveal-delay-1">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event"><strong>Ficus Shining</strong>イチジク美白フレグランスシリーズを正式発表<br>アジアを起点に<strong>19の国と地域</strong>へと広がる</div>
+      </div>
+    </div>
+  </div>
+  <div class="timeline-hint reveal">Scroll to explore →</div>
+</section>
+
+<!-- ══ GLOBAL PRESENCE ═══════════════════════════════════════ -->
+<section class="global-presence" aria-label="Global Presence">
+  <div class="global-presence-inner">
+    <div class="presence-header reveal">
+      <span class="section-label" style="color:var(--amber);">Global Presence</span>
+      <div class="presence-number">19</div>
+      <div class="presence-subtitle">アジアから世界へ広がる輝き</div>
+    </div>
+
+    <div class="world-map-wrap reveal reveal-delay-1 placeholder-wrap" data-tooltip="NOTE TO KEICHAN: World map is a sparse dot grid with glowing location markers — no city names or labels visible. Consider: adding location name labels (Tokyo, NYC, Guangzhou, etc.) that appear on hover or are always visible. The dot-based map style is unique but could feel more informative. Also consider showing connection lines or arcs between key cities to show expansion flow.">
+      <svg class="world-map-svg" viewBox="-1 -1 42 22" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="locGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#C8B498" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#C8B498" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="0.3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Land mass dots -->
+        <g class="map-dots">
+                  <circle cx="1.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="6.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="7.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="9.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="10.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="14.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="15.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="16.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="26.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="28.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="29.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="30.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="31.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="32.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="33.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="34.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="35.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="36.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="37.5" cy="0" r="0.22" class="map-land-dot" />
+<circle cx="1" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="2" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="3" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="4" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="5" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="6" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="9" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="10" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="14" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="15" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="16" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="22" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="27" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="28" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="29" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="30" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="31" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="32" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="33" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="34" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="35" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="36" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="37" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="38" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="39" cy="0.8660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="0.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="1.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="2.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="3.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="4.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="5.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="6.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="7.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="8.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="9.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="14.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="17.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="21.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="25.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="26.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="27.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="28.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="29.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="30.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="31.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="32.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="33.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="34.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="35.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="36.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="37.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="38.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="39.5" cy="1.7320508075688772" r="0.22" class="map-land-dot" />
+<circle cx="1" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="2" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="3" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="4" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="5" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="6" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="7" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="8" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="12" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="21" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="22" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="25" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="26" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="27" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="28" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="29" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="30" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="31" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="32" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="33" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="34" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="35" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="36" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="37" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="38" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="39" cy="2.598076211353316" r="0.22" class="map-land-dot" />
+<circle cx="1.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="4.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="5.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="6.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="7.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="8.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="21.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="24.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="25.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="26.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="27.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="28.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="29.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="30.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="31.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="32.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="33.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="34.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="35.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="36.5" cy="3.4641016151377544" r="0.22" class="map-land-dot" />
+<circle cx="5" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="6" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="7" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="8" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="9" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="10" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="11" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="12" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="13" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="25" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="26" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="27" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="28" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="29" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="30" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="31" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="32" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="33" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="34" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="35" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="36" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="39" cy="4.330127018922193" r="0.22" class="map-land-dot" />
+<circle cx="5.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="6.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="7.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="8.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="9.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="10.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="12.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="20.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="21.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="24.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="25.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="26.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="27.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="28.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="29.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="30.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="31.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="32.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="33.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="34.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="35.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="36.5" cy="5.196152422706632" r="0.22" class="map-land-dot" />
+<circle cx="6" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="7" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="8" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="9" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="10" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="11" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="12" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="20" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="21" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="22" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="25" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="27" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="28" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="29" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="30" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="31" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="32" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="33" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="34" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="35" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="36" cy="6.06217782649107" r="0.22" class="map-land-dot" />
+<circle cx="5.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="6.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="7.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="8.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="9.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="10.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="19.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="24.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="25.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="26.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="27.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="28.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="29.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="30.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="31.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="32.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="33.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="34.5" cy="6.928203230275509" r="0.22" class="map-land-dot" />
+<circle cx="6" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="7" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="8" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="9" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="10" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="20" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="21" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="25" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="26" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="27" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="28" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="29" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="30" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="31" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="32" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="33" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="34" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="36" cy="7.794228634059947" r="0.22" class="map-land-dot" />
+<circle cx="6.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="7.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="18.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="19.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="20.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="21.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="24.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="25.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="26.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="27.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="28.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="29.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="30.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="31.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="32.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="33.5" cy="8.660254037844386" r="0.22" class="map-land-dot" />
+<circle cx="8" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="18" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="19" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="20" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="21" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="22" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="25" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="26" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="29" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="30" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="31" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="32" cy="9.526279441628825" r="0.22" class="map-land-dot" />
+<circle cx="9.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="18.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="19.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="20.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="21.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="24.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="25.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="29.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="32.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="34.5" cy="10.392304845413264" r="0.22" class="map-land-dot" />
+<circle cx="11" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="12" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="13" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="19" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="20" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="21" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="22" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="25" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="32" cy="11.258330249197702" r="0.22" class="map-land-dot" />
+<circle cx="10.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="12.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="13.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="21.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="24.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="33.5" cy="12.12435565298214" r="0.22" class="map-land-dot" />
+<circle cx="11" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="12" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="13" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="14" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="15" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="22" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="37" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="39" cy="12.990381056766578" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="12.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="13.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="14.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="21.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="24.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="35.5" cy="13.856406460551018" r="0.22" class="map-land-dot" />
+<circle cx="12" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="13" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="14" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="15" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="22" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="23" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="24" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="34" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="35" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="36" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="37" cy="14.722431864335457" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="12.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="13.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="22.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="23.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="34.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="35.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="36.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="37.5" cy="15.588457268119894" r="0.22" class="map-land-dot" />
+<circle cx="12" cy="16.454482671904334" r="0.22" class="map-land-dot" />
+<circle cx="13" cy="16.454482671904334" r="0.22" class="map-land-dot" />
+<circle cx="37" cy="16.454482671904334" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="17.32050807568877" r="0.22" class="map-land-dot" />
+<circle cx="12.5" cy="17.32050807568877" r="0.22" class="map-land-dot" />
+<circle cx="37.5" cy="17.32050807568877" r="0.22" class="map-land-dot" />
+<circle cx="11.5" cy="19.05255888325765" r="0.22" class="map-land-dot" />
+        </g>
+
+        <!-- Connection arcs from Tokyo -->
+        <g class="map-arcs">
+          <path d="M35.5,6.0 Q33,6.5 32.6,7.4"/>
+          <path d="M35.5,6.0 Q34.5,5.5 34.1,5.8"/>
+          <path d="M35.5,6.0 Q34,6.5 33.4,7.2"/>
+          <path d="M35.5,6.0 Q33.5,6.5 32.7,7.5"/>
+          <path d="M35.5,6.0 Q33,7.0 31.8,8.2"/>
+          <path d="M35.5,6.0 Q33,7.0 31.2,8.5"/>
+          <path d="M35.5,6.0 Q34,7.0 33.4,8.4"/>
+          <path d="M35.5,6.0 Q33,8.0 31.3,9.7"/>
+          <path d="M35.5,6.0 Q33,8.0 31.5,9.9"/>
+          <path d="M35.5,6.0 Q33,8.5 31.9,10.7"/>
+          <path d="M35.5,6.0 Q24,2.0 11.8,5.5"/>
+          <path d="M35.5,6.0 Q20,1.0 6.9,6.2"/>
+          <path d="M35.5,6.0 Q24,1.5 11.2,5.1"/>
+          <path d="M35.5,6.0 Q28,2.0 20.0,4.3"/>
+          <path d="M35.5,6.0 Q36,10.0 36.8,13.8"/>
+        </g>
+
+        <!-- Location markers -->
+        <g class="map-locations">
+          <!-- Tokyo HQ -->
+          <g class="map-loc map-loc-hq" data-city="Tokyo (HQ)">
+            <circle cx="35.5" cy="6.0" r="1.2" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="35.5" cy="6.0" r="0.45" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="35.5" y="4.5" class="map-city-label">TOKYO</text>
+            <text x="35.5" y="5.2" class="map-city-sub">HQ</text>
+          </g>
+          <!-- Guangzhou -->
+          <g class="map-loc" data-city="Guangzhou">
+            <circle cx="32.6" cy="7.4" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="32.6" cy="7.4" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="32.6" y="6.5" class="map-city-tooltip">GUANGZHOU</text>
+          </g>
+          <!-- Seoul -->
+          <g class="map-loc" data-city="Seoul">
+            <circle cx="34.1" cy="5.8" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="34.1" cy="5.8" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="34.1" y="5.0" class="map-city-tooltip">SEOUL</text>
+          </g>
+          <!-- Taiwan -->
+          <g class="map-loc" data-city="Taiwan">
+            <circle cx="33.4" cy="7.2" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="33.4" cy="7.2" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="33.4" y="6.4" class="map-city-tooltip">TAIWAN</text>
+          </g>
+          <!-- Hong Kong -->
+          <g class="map-loc" data-city="Hong Kong">
+            <circle cx="32.7" cy="7.5" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="32.7" cy="7.5" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="32.7" y="8.3" class="map-city-tooltip">HONG KONG</text>
+          </g>
+          <!-- Vietnam -->
+          <g class="map-loc" data-city="Vietnam">
+            <circle cx="31.8" cy="8.2" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="31.8" cy="8.2" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="31.8" y="9.0" class="map-city-tooltip">VIETNAM</text>
+          </g>
+          <!-- Thailand -->
+          <g class="map-loc" data-city="Thailand">
+            <circle cx="31.2" cy="8.5" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="31.2" cy="8.5" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="31.2" y="9.3" class="map-city-tooltip">THAILAND</text>
+          </g>
+          <!-- Philippines -->
+          <g class="map-loc" data-city="Philippines">
+            <circle cx="33.4" cy="8.4" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="33.4" cy="8.4" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="33.4" y="9.2" class="map-city-tooltip">PHILIPPINES</text>
+          </g>
+          <!-- Malaysia -->
+          <g class="map-loc" data-city="Malaysia">
+            <circle cx="31.3" cy="9.7" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="31.3" cy="9.7" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="31.3" y="10.5" class="map-city-tooltip">MALAYSIA</text>
+          </g>
+          <!-- Singapore -->
+          <g class="map-loc" data-city="Singapore">
+            <circle cx="31.5" cy="9.9" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="31.5" cy="9.9" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="31.5" y="10.7" class="map-city-tooltip">SINGAPORE</text>
+          </g>
+          <!-- Indonesia -->
+          <g class="map-loc" data-city="Indonesia">
+            <circle cx="31.9" cy="10.7" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="31.9" cy="10.7" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="31.9" y="11.5" class="map-city-tooltip">INDONESIA</text>
+          </g>
+          <!-- New York -->
+          <g class="map-loc" data-city="New York">
+            <circle cx="11.8" cy="5.5" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="11.8" cy="5.5" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="11.8" y="4.7" class="map-city-label">NEW YORK</text>
+          </g>
+          <!-- Los Angeles -->
+          <g class="map-loc" data-city="Los Angeles">
+            <circle cx="6.9" cy="6.2" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="6.9" cy="6.2" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="6.9" y="5.4" class="map-city-tooltip">LOS ANGELES</text>
+          </g>
+          <!-- Toronto -->
+          <g class="map-loc" data-city="Toronto">
+            <circle cx="11.2" cy="5.1" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="11.2" cy="5.1" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="11.2" y="4.3" class="map-city-tooltip">TORONTO</text>
+          </g>
+          <!-- London -->
+          <g class="map-loc" data-city="London">
+            <circle cx="20.0" cy="4.3" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="20.0" cy="4.3" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="20.0" y="3.5" class="map-city-label">LONDON</text>
+          </g>
+          <!-- Australia -->
+          <g class="map-loc" data-city="Australia">
+            <circle cx="36.8" cy="13.8" r="0.8" fill="url(#locGlow)" class="loc-glow"/>
+            <circle cx="36.8" cy="13.8" r="0.32" fill="#C8B498" filter="url(#softGlow)" class="loc-core"/>
+            <text x="36.8" y="14.6" class="map-city-tooltip">AUSTRALIA</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="presence-tagline reveal reveal-delay-2">すべての市場に、ひとつの魂</div>
+  </div>
+</section>
+
+<hr class="section-breath" aria-hidden="true">
 
 <!-- ══ CONTACT ═══════════════════════════════════════════════ -->
 <section class="contact-section" id="contact" aria-label="Contact">
@@ -1003,5 +1708,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/interactive.js"></script>
 </body>
 </html>
