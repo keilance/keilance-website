@@ -655,20 +655,38 @@ const hamburger = document.querySelector('.nav-hamburger');
 const navLinks  = document.querySelector('.nav-links');
 
 if (hamburger && navLinks) {
-  hamburger.addEventListener('click', () => {
-    const open = navLinks.classList.contains('mobile-open');
-    navLinks.classList.toggle('mobile-open', !open);
-    hamburger.setAttribute('aria-expanded', String(!open));
-    const spans = hamburger.querySelectorAll('span');
-    spans[0].style.transform = open ? '' : 'rotate(45deg) translate(5px,5px)';
-    spans[1].style.opacity   = open ? '' : '0';
-    spans[2].style.transform = open ? '' : 'rotate(-45deg) translate(5px,-5px)';
-  });
-  // Close on link click
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  function closeMobileMenu() {
     navLinks.classList.remove('mobile-open');
     hamburger.setAttribute('aria-expanded', 'false');
-  }));
+    document.body.style.overflow = '';
+    const spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity   = '';
+    spans[2].style.transform = '';
+  }
+
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.contains('mobile-open');
+    if (open) {
+      closeMobileMenu();
+    } else {
+      navLinks.classList.add('mobile-open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      const spans = hamburger.querySelectorAll('span');
+      spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+      spans[1].style.opacity   = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+    }
+  });
+
+  // Close on link click
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('mobile-open')) closeMobileMenu();
+  });
 }
 
 // ── Smooth scroll ──────────────────────────────────────────
@@ -1148,12 +1166,17 @@ setLang(currentLang);
 // ══════════════════════════════════════════════════════════════
 // FEATURE: Page Preloader
 // ══════════════════════════════════════════════════════════════
-window.addEventListener('load', () => {
+// Dismiss preloader — with safety timeout in case 'load' is delayed
+function dismissPreloader() {
   const preloader = document.querySelector('.preloader');
-  if (preloader) {
-    setTimeout(() => preloader.classList.add('loaded'), 400);
-    setTimeout(() => { preloader.style.display = 'none'; }, 1200);
-  }
+  if (!preloader || preloader.dataset.dismissed) return;
+  preloader.dataset.dismissed = '1';
+  setTimeout(() => preloader.classList.add('loaded'), 400);
+  setTimeout(() => { preloader.style.display = 'none'; }, 1200);
+}
+
+window.addEventListener('load', () => {
+  dismissPreloader();
 
   // Nav stagger entrance
   const navLogo = document.querySelector('.nav-logo');
@@ -1179,6 +1202,9 @@ window.addEventListener('load', () => {
   }, 800);
 });
 
+// Safety: dismiss preloader after 5s even if 'load' hasn't fired
+setTimeout(dismissPreloader, 5000);
+
 // ══════════════════════════════════════════════════════════════
 // FEATURE: Back to Top Button
 // ══════════════════════════════════════════════════════════════
@@ -1196,36 +1222,54 @@ if (backToTop) {
 // FEATURE: Active Nav Section Highlighting
 // ══════════════════════════════════════════════════════════════
 (function initActiveNav() {
-  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  // Only run on homepage
+  const isHome = window.location.pathname === '/' || window.location.pathname.endsWith('index.html');
+  if (!isHome) return;
+
+  const navAnchors = document.querySelectorAll('.nav-links a');
   if (!navAnchors.length) return;
 
-  // Build ordered list of sections that match nav links
-  const sectionIds = Array.from(navAnchors).map(a => a.getAttribute('href').slice(1));
-  const sections = sectionIds
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
-  if (!sections.length) return;
+  // Map page URLs to section IDs on the homepage
+  const linkToSection = {
+    'philosophy.html': 'philosophy',
+    'aesthetics.html': 'aesthetics',
+    'treatment.html': 'treatment',
+    'products.html': 'products',
+    'salon.html': 'salon',
+    'contact.html': 'contact',
+  };
+
+  // Build ordered list of sections
+  const entries = [];
+  navAnchors.forEach(a => {
+    const href = a.getAttribute('href');
+    const sectionId = linkToSection[href];
+    if (sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) entries.push({ anchor: a, section: section, id: sectionId });
+    }
+  });
+  if (!entries.length) return;
 
   let ticking = false;
   function updateActiveNav() {
     const scrollY = window.scrollY;
-    const offset = 120; // nav height + buffer
-    let currentId = sections[0].getAttribute('id');
+    const offset = 120;
+    let currentEntry = entries[0];
 
-    for (const section of sections) {
-      if (section.offsetTop - offset <= scrollY) {
-        currentId = section.getAttribute('id');
+    for (const entry of entries) {
+      if (entry.section.offsetTop - offset <= scrollY) {
+        currentEntry = entry;
       }
     }
 
     // If near bottom of page, activate last nav item
     if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 100) {
-      currentId = sections[sections.length - 1].getAttribute('id');
+      currentEntry = entries[entries.length - 1];
     }
 
-    navAnchors.forEach(a => {
-      a.classList.toggle('nav-active', a.getAttribute('href') === '#' + currentId);
-    });
+    navAnchors.forEach(a => a.classList.remove('nav-active'));
+    if (currentEntry) currentEntry.anchor.classList.add('nav-active');
     ticking = false;
   }
 
@@ -1808,3 +1852,55 @@ document.querySelectorAll('.brand-timeline .reveal, .global-presence .reveal, .f
     });
   });
 })();
+
+// ══════════════════════════════════════════════════════════════
+// AMBIENT SOUND TOGGLE
+// ══════════════════════════════════════════════════════════════
+(function initAmbientSound() {
+  const btn = document.querySelector('.ambient-sound-toggle');
+  const audio = document.getElementById('ambient-audio');
+  if (!btn || !audio) return;
+
+  const onIcon = btn.querySelector('.sound-on-icon');
+  const offIcon = btn.querySelector('.sound-off-icon');
+  audio.volume = 0.15;
+
+  btn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().then(() => {
+        btn.classList.add('playing');
+        if (onIcon) onIcon.style.display = '';
+        if (offIcon) offIcon.style.display = 'none';
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      btn.classList.remove('playing');
+      if (onIcon) onIcon.style.display = 'none';
+      if (offIcon) offIcon.style.display = '';
+    }
+  });
+})();
+
+// ══════════════════════════════════════════════════════════════
+// SALON LOCATOR — Filter buttons
+// ══════════════════════════════════════════════════════════════
+(function initSalonLocator() {
+  const filters = document.querySelectorAll('.locator-filter');
+  if (!filters.length) return;
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(f => f.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+})();
+
+// ══════════════════════════════════════════════════════════════
+// PWA — Register Service Worker
+// ══════════════════════════════════════════════════════════════
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

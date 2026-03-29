@@ -7,6 +7,33 @@
 'use strict';
 
 // ══════════════════════════════════════════════════════════════
+// NAV — Active page highlighting (gold underline)
+// ══════════════════════════════════════════════════════════════
+(function initNavActive() {
+  const path = window.location.pathname;
+  const page = path.split('/').pop().replace('.html', '') || 'index';
+  const map = {
+    'philosophy': 'philosophy',
+    'aesthetics': 'aesthetics',
+    'treatment': 'treatment',
+    'products': 'products',
+    'salon': 'salon',
+    'contact': 'contact',
+  };
+  // Also match product detail pages to "products"
+  if (path.includes('products/')) {
+    const navLink = document.querySelector('.nav-links a[href*="products"]');
+    if (navLink) navLink.classList.add('nav-active');
+    return;
+  }
+  const target = map[page];
+  if (target) {
+    const navLink = document.querySelector(`.nav-links a[href*="${target}"]`);
+    if (navLink) navLink.classList.add('nav-active');
+  }
+})();
+
+// ══════════════════════════════════════════════════════════════
 // 0. HERO — Interactive enhancements
 // ══════════════════════════════════════════════════════════════
 
@@ -404,112 +431,13 @@
 })();
 
 // ══════════════════════════════════════════════════════════════
-// 4. AMBIENT SOUND DESIGN — Toggleable spa atmosphere
-// ══════════════════════════════════════════════════════════════
-(function initSoundDesign() {
-  const toggle = document.getElementById('sound-toggle');
-  if (!toggle) return;
-
-  let audioCtx = null;
-  let isPlaying = false;
-  let masterGain = null;
-  let nodes = [];
-
-  function createAmbience() {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0;
-    masterGain.connect(audioCtx.destination);
-
-    // Gentle water/nature drone using filtered noise
-    function createNoiseLayer(freq, q, gain) {
-      const bufferSize = audioCtx.sampleRate * 4;
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * 0.5;
-      }
-
-      const source = audioCtx.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = freq;
-      filter.Q.value = q;
-
-      const layerGain = audioCtx.createGain();
-      layerGain.gain.value = gain;
-
-      source.connect(filter);
-      filter.connect(layerGain);
-      layerGain.connect(masterGain);
-      source.start();
-
-      nodes.push(source);
-      return { source, filter, gain: layerGain };
-    }
-
-    // Layered ambient soundscape
-    createNoiseLayer(200, 0.5, 0.03);   // Deep rumble
-    createNoiseLayer(800, 2, 0.015);     // Mid presence
-    createNoiseLayer(2000, 3, 0.008);    // Air/shimmer
-    createNoiseLayer(400, 1, 0.02);      // Water-like
-
-    // Gentle sine pad
-    [220, 330, 440].forEach(freq => {
-      const osc = audioCtx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-
-      const oscGain = audioCtx.createGain();
-      oscGain.gain.value = 0.003;
-
-      // Slow tremolo
-      const lfo = audioCtx.createOscillator();
-      lfo.frequency.value = 0.1 + Math.random() * 0.15;
-      const lfoGain = audioCtx.createGain();
-      lfoGain.gain.value = 0.002;
-      lfo.connect(lfoGain);
-      lfoGain.connect(oscGain.gain);
-      lfo.start();
-
-      osc.connect(oscGain);
-      oscGain.connect(masterGain);
-      osc.start();
-
-      nodes.push(osc, lfo);
-    });
-  }
-
-  function fadeIn() {
-    if (!audioCtx) createAmbience();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-    masterGain.gain.linearRampToValueAtTime(0.6, audioCtx.currentTime + 2);
-  }
-
-  function fadeOut() {
-    if (!audioCtx || !masterGain) return;
-    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-    masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5);
-  }
-
-  toggle.addEventListener('click', () => {
-    isPlaying = !isPlaying;
-    toggle.classList.toggle('active', isPlaying);
-    toggle.setAttribute('aria-pressed', String(isPlaying));
-    if (isPlaying) fadeIn(); else fadeOut();
-  });
-})();
-
-// ══════════════════════════════════════════════════════════════
 // 5. TEXT SCRAMBLE EFFECT — On hover for section titles
 // ══════════════════════════════════════════════════════════════
 (function initTextScramble() {
   const isDesktop = window.matchMedia('(pointer: fine)').matches;
   if (!isDesktop) return;
+  // Only run on homepage
+  if (window.location.pathname !== '/' && !window.location.pathname.endsWith('index.html')) return;
 
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   const jpChars = '美構精均恒間和丁静桧石水光輝肌';

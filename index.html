@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#F8F5F0" />
   <meta name="keywords" content="KEILANCE, body brightening, Hokkaido lactic acid, Japanese skincare, luxury body care, professional body treatment, 全身美白, 北海道乳酸" />
   <meta name="author" content="Kei.beauty Co., Ltd." />
+  <meta name="robots" content="index, follow" />
   <title>KEILANCE — The Art of Professional Body Brightening</title>
 
   <!-- Favicon -->
@@ -66,6 +67,9 @@
   }
   </script>
 
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+
   <link rel="stylesheet" href="css/style.css" />
 
   <!-- Lenis Smooth Scroll -->
@@ -93,37 +97,23 @@
 <div class="cursor" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
 
-<!-- Back to Top -->
-<!-- Sound Toggle -->
-<button id="sound-toggle" class="sound-toggle" aria-label="Toggle ambient sound" aria-pressed="false" title="Ambient Sound">
-  <svg class="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>
-  </svg>
-  <svg class="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
-    <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
-  </svg>
-</button>
-
 <button class="back-to-top" aria-label="Scroll to top" title="Back to top">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
     <path d="M8 14V2M2 7l6-5.5L14 7"/>
   </svg>
 </button>
 
-<!-- ══ VERSION BAR ═════════════════════════════════════════ -->
-<div class="version-bar" aria-label="Site version">v0.9.2 — Brand Website Preview</div>
-
 <!-- ══ NAVIGATION ══════════════════════════════════════════ -->
 <header class="nav" role="banner">
-  <a href="#" class="nav-logo" aria-label="KEILANCE Home">KEILANCE</a>
+  <a href="index.html" class="nav-logo" aria-label="KEILANCE Home">KEILANCE</a>
 
   <nav class="nav-links" aria-label="Main navigation">
-    <a href="#philosophy" data-i18n="nav-philosophy">Philosophy</a>
-    <a href="#aesthetics" data-i18n="nav-aesthetics">Aesthetics</a>
-    <a href="#treatment"  data-i18n="nav-treatment">Treatment</a>
-    <a href="#products"   data-i18n="nav-products">Products</a>
-    <a href="#salon"      data-i18n="nav-salon">Salon</a>
-    <a href="#contact"    data-i18n="nav-contact">Contact</a>
+    <a href="philosophy.html" data-i18n="nav-philosophy">Philosophy</a>
+    <a href="aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a>
+    <a href="treatment.html"  data-i18n="nav-treatment">Treatment</a>
+    <a href="products.html"   data-i18n="nav-products">Products</a>
+    <a href="salon.html"      data-i18n="nav-salon">Salon</a>
+    <a href="contact.html"    data-i18n="nav-contact">Contact</a>
   </nav>
 
   <div class="nav-lang" role="group" aria-label="Language selector">
@@ -143,14 +133,31 @@
     </svg>
   </button>
 
+  <button class="ambient-sound-toggle" aria-label="Toggle ambient sound" title="Ambient Sound">
+    <svg class="sound-on-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+    </svg>
+    <svg class="sound-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+  </button>
+
   <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </header>
 
+<!-- Ambient Sound (水の音) -->
+<audio id="ambient-audio" loop preload="none">
+  <!-- NOTE TO KEICHAN: Add ambient sound file. Recommended: gentle water stream, wind chimes, or zen garden sounds.
+       Place file at audio/ambient.mp3. Free sources: freesound.org (search "zen water" or "japanese garden").
+       File should be 2-5 min loop, under 2MB for fast loading. Currently no file = silent toggle. -->
+  <source src="audio/ambient.mp3" type="audio/mpeg">
+</audio>
+
 <!-- ══ HERO ════════════════════════════════════════════════ -->
 <section class="hero" aria-label="Hero" id="hero-section">
-  <div class="hero-bg hero-bg-ken-burns" aria-hidden="true" style="background:url('photos/site/hero-bg.jpg') center/cover no-repeat;opacity:0.25;"></div>
+  <div class="hero-bg hero-bg-ken-burns hero-bg-image" aria-hidden="true"></div>
   <div class="hero-vignette" aria-hidden="true" id="hero-vignette"></div>
   <canvas class="hero-particles" aria-hidden="true"></canvas>
   <canvas class="hero-orbs-canvas" aria-hidden="true" id="hero-orbs"></canvas>
@@ -225,66 +232,6 @@
         <div class="story-divider" aria-hidden="true"></div>
         <p class="story-body" data-i18n="story-0-body">In the heart of Ginza, founder Kei asked a question no one was asking: why does the world treat the body as an afterthought? Facial care had become art. Body care remained routine. That gap became the origin of KEILANCE.</p>
         <div class="story-accent" data-i18n="story-0-accent">「なぜ身体は、忘れられた奢侈品なのか」</div>
-        <div class="story-image-placeholder" style="display:none;">
-          <svg class="story-placeholder-illust" viewBox="0 0 600 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Night sky -->
-            <rect width="600" height="280" fill="#1A1A18"/>
-            <!-- Ginza street scene silhouette -->
-            <!-- Buildings -->
-            <rect x="0" y="60" width="80" height="220" fill="#232320"/>
-            <rect x="85" y="40" width="100" height="240" fill="#2A2A26"/>
-            <rect x="190" y="80" width="70" height="200" fill="#252522"/>
-            <rect x="340" y="50" width="90" height="230" fill="#2A2A26"/>
-            <rect x="435" y="70" width="75" height="210" fill="#232320"/>
-            <rect x="515" y="45" width="85" height="235" fill="#282825"/>
-            <!-- Warm lit storefront (center focal point) -->
-            <rect x="260" y="140" width="80" height="140" fill="#2D2B26"/>
-            <rect x="268" y="155" width="64" height="85" rx="1" fill="#3D3528" opacity="0.9"/>
-            <!-- Window warm glow -->
-            <rect x="270" y="157" width="60" height="80" rx="1" fill="#5C4A2E" opacity="0.4"/>
-            <rect x="270" y="157" width="60" height="80" rx="1" fill="url(#windowGlow)" opacity="0.6"/>
-            <!-- Bottles silhouette in window -->
-            <rect x="282" y="200" width="8" height="30" rx="2" fill="#3D3528"/>
-            <rect x="295" y="195" width="10" height="35" rx="2" fill="#3D3528"/>
-            <rect x="310" y="202" width="8" height="28" rx="2" fill="#3D3528"/>
-            <!-- Door -->
-            <rect x="285" y="242" width="30" height="38" rx="1" fill="#3A3425"/>
-            <!-- Street/ground -->
-            <rect x="0" y="265" width="600" height="15" fill="#1E1E1B"/>
-            <!-- Silhouette figure walking -->
-            <g transform="translate(220, 195)">
-              <!-- Head -->
-              <circle cx="10" cy="0" r="6" fill="#1A1A18"/>
-              <!-- Body -->
-              <rect x="5" y="6" width="10" height="30" rx="3" fill="#1A1A18"/>
-              <!-- Legs -->
-              <rect x="4" y="34" width="5" height="28" rx="2" fill="#1A1A18" transform="rotate(-5, 6, 34)"/>
-              <rect x="11" y="34" width="5" height="28" rx="2" fill="#1A1A18" transform="rotate(5, 13, 34)"/>
-            </g>
-            <!-- Window glow reflection on street -->
-            <ellipse cx="300" cy="270" rx="50" ry="6" fill="#5C4A2E" opacity="0.15"/>
-            <!-- Subtle stars -->
-            <circle cx="150" cy="25" r="1" fill="#F3EDE4" opacity="0.3"/>
-            <circle cx="400" cy="15" r="1" fill="#F3EDE4" opacity="0.2"/>
-            <circle cx="500" cy="30" r="0.8" fill="#F3EDE4" opacity="0.25"/>
-            <!-- Street lamp -->
-            <rect x="370" y="120" width="3" height="145" fill="#2A2A26"/>
-            <circle cx="371" cy="118" r="5" fill="#5C4A2E" opacity="0.3"/>
-            <circle cx="371" cy="118" r="2" fill="#8B7A5E" opacity="0.5"/>
-            <!-- Lamp glow -->
-            <circle cx="371" cy="118" r="20" fill="#5C4A2E" opacity="0.08"/>
-            <!-- Placeholder label -->
-            <rect x="220" y="10" width="160" height="22" rx="11" fill="#F3EDE4" opacity="0.08"/>
-            <text x="300" y="25" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#F3EDE4" opacity="0.35" letter-spacing="2">PLACEHOLDER</text>
-            <!-- Gradient defs -->
-            <defs>
-              <radialGradient id="windowGlow" cx="50%" cy="50%">
-                <stop offset="0%" stop-color="#D4A54A" stop-opacity="0.5"/>
-                <stop offset="100%" stop-color="#5C4A2E" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-          </svg>
-        </div>
       </div>
 
       <!-- Chapter 1: The Discovery -->
@@ -354,7 +301,7 @@
       <p class="section-title-jp" data-i18n="phil-sub">美的哲学の四柱</p>
     </header>
 
-    <div class="philosophy-pillars placeholder-wrap" role="list" data-tooltip="NOTE TO KEICHAN: Philosophy pillar cards (Structure, Precision, Balance, Longevity) are text-only. Consider: abstract geometric illustrations or lifestyle photos for each — Structure: architectural detail (Tadao Ando concrete), Precision: macro shot of instrument or ingredient measurement, Balance: balanced stones or symmetrical composition, Longevity: ancient tree or aged material. Minimal, monochromatic, elegant.">
+    <div class="philosophy-pillars" role="list">
       <article class="pillar reveal reveal-delay-1" role="listitem">
         <div class="pillar-number">01</div>
         <div class="pillar-jp">構造</div>
@@ -396,9 +343,9 @@
   <div class="origin-inner">
     <div class="origin-grid">
       <div class="origin-content reveal">
-        <span class="section-label" style="color:var(--amber);" data-i18n="origin-label">Brand Origin</span>
-        <h2 class="section-title-display" style="color:#F8F5F0; margin-bottom:2.5rem;" data-i18n="origin-title">The Name<br><em>Keilance</em></h2>
-        <p class="body-text" style="color:rgba(248,245,240,0.6); margin-bottom:3rem;" data-i18n="origin-body">Every letter carries an unwavering commitment to perfection and innovation.</p>
+        <span class="section-label text-amber" data-i18n="origin-label">Brand Origin</span>
+        <h2 class="section-title-display text-light mb-md" data-i18n="origin-title">The Name<br><em>Keilance</em></h2>
+        <p class="body-text text-light-muted mb-lg" data-i18n="origin-body">Every letter carries an unwavering commitment to perfection and innovation.</p>
         <div class="origin-letters">
           <div class="origin-letter-block">
             <span class="origin-letter">KEI</span>
@@ -427,12 +374,12 @@
         <p class="section-title-jp" data-i18n="aes-sub">日式身蕴美学 · 四次元情緒価値</p>
         <p class="body-text mt-sm" data-i18n="aes-body">気韻は全身に宿り、風骨は顔を超える。<br>身体を丁寧に慈しむことで、時を超えた美の姿勢が成就する。</p>
       </div>
-      <div class="aesthetics-photo reveal reveal-delay-1 placeholder-wrap" data-tooltip="NOTE TO KEICHAN: This photo represents the Japanese Aesthetics section header. Verify if this is the final image or a placeholder. Ideal: an elegant, warm-toned shot of luminous skin in soft natural light — emphasizing body (not face) beauty. Think: bare shoulder/back with golden light, or hands in a meditative gesture. Subtle, editorial, not clinical. Color palette: warm ivory, soft gold. Style reference: Kinfolk / Cereal magazine body photography.">
+      <div class="aesthetics-photo reveal reveal-delay-1">
         <img src="photos/site/aesthetics.jpg" alt="Japanese body aesthetics — luminous skin in warm light" loading="lazy">
       </div>
     </header>
 
-    <div class="aesthetics-grid placeholder-wrap" role="list" data-tooltip="NOTE TO KEICHAN: Aesthetic concept cards (Ma, Wa, Teinei, Shizuka) are text-only with kanji backgrounds. Consider adding: atmospheric background photos for each card — Ma: zen garden with raked sand, Wa: tea ceremony close-up, Teinei: hands carefully folding fabric, Shizuka: still water reflection. Subtle, desaturated, with dark overlay to keep text readable. Or: watercolor-style illustrations in muted tones.">
+    <div class="aesthetics-grid" role="list">
       <article class="aesthetic-card reveal reveal-delay-1" role="listitem">
         <div class="aesthetic-card-bg" aria-hidden="true">間</div>
         <div class="aesthetic-jp">間</div>
@@ -507,7 +454,7 @@
           </div>
         </div>
 
-        <a href="#salon" class="treatment-cta reveal reveal-delay-3">
+        <a href="contact.html" class="treatment-cta reveal reveal-delay-3">
           <span data-i18n="treat-cta">施術について問い合わせる</span>
           <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
             <path d="M0 5H14M10 1L14.5 5L10 9" stroke="currentColor" stroke-width="1"/>
@@ -523,9 +470,9 @@
     <div class="treatment-process reveal">
       <div class="process-header">
         <span class="section-label" data-i18n="process-label">Treatment Process</span>
-        <h3 style="font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2.5rem); font-weight:300; color:#F8F5F0; letter-spacing:0.02em;">
+        <h3 class="process-heading">
           <span data-i18n="process-title">24時間めぐる美白サイクル</span><br>
-          <span style="font-style:italic; opacity:0.5; font-size:0.6em;" data-i18n="process-subtitle">9-Step Brightening Ritual</span>
+          <span class="process-subtitle-text" data-i18n="process-subtitle">9-Step Brightening Ritual</span>
         </h3>
       </div>
       <div class="process-line-track" aria-hidden="true"><div class="process-line-fill"></div></div>
@@ -542,8 +489,8 @@
       </div>
     </div>
 
-    <div class="treatment-scene reveal" style="margin-bottom:4rem;display:flex;justify-content:center;">
-      <img src="photos/site/treatment-2.jpg" alt="Professional treatment technique" style="max-width:600px;width:100%;border-radius:2px;opacity:0.9;" loading="lazy">
+    <div class="treatment-scene reveal treatment-scene-wrap">
+      <img src="photos/site/treatment-2.jpg" alt="Professional treatment technique" class="treatment-scene-img" loading="lazy">
     </div>
 
     <div class="treatment-features" role="list">
@@ -569,9 +516,9 @@
 <!-- ══ BEFORE / AFTER ══════════════════════════════════════ -->
 <section class="before-after" aria-label="Before and After">
   <div class="before-after-inner">
-    <span class="section-label" data-i18n="ba-label" style="color:var(--amber); text-align:center; display:block;">Results</span>
-    <h2 class="section-title-display" data-i18n="ba-title" style="text-align:center; margin-bottom:4rem;">Visible Transformation</h2>
-    <div class="ba-compare placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Replace CSS gradient mock-ups with real before/after client photos. Actual skin-before.jpg and skin-after.jpg exist in photos/site/ but are unused. Need: high-res close-up skin shots showing real treatment results — consistent lighting, same body area, clinical but elegant. Warm neutral background. No harsh clinical lighting — keep it luxury. Style reference: SK-II or La Mer result photography.">
+    <span class="section-label text-amber section-label-center" data-i18n="ba-label">Results</span>
+    <h2 class="section-title-display text-center mb-xl" data-i18n="ba-title">Visible Transformation</h2>
+    <div class="ba-compare">
       <div class="ba-side ba-before-side">
         <div class="ba-skin ba-skin-before" aria-hidden="true"></div>
         <span class="ba-label-tag" data-i18n="ba-before">Before</span>
@@ -637,7 +584,7 @@
       <article class="product-card reveal reveal-delay-1" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-1">
-            <img src="photos/site/product-lineup.jpg" alt="KEILANCE product lineup" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <img src="photos/site/product-lineup.jpg" alt="KEILANCE product lineup" loading="lazy" class="img-cover">
           </div>
           <div class="product-card-inner">
             <div class="product-number">01</div>
@@ -656,7 +603,7 @@
       <article class="product-card reveal reveal-delay-2" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-2">
-            <img src="photos/site/product-shower.jpg" alt="Ficus Shining Shower Oil" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <img src="photos/site/product-shower.jpg" alt="Ficus Shining Shower Oil" loading="lazy" class="img-cover">
           </div>
           <div class="product-card-inner">
             <div class="product-number">02</div>
@@ -675,7 +622,7 @@
       <article class="product-card reveal reveal-delay-3" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-3">
-            <img src="photos/site/exoqueen.jpg" alt="EXOQUEEN products" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <img src="photos/site/exoqueen.jpg" alt="EXOQUEEN products" loading="lazy" class="img-cover">
           </div>
           <div class="product-card-inner">
             <div class="product-number">03</div>
@@ -694,7 +641,7 @@
       <article class="product-card reveal reveal-delay-4" role="listitem">
         <div class="product-card-bg">
           <div class="product-card-fill product-card-fill-4">
-            <img src="photos/site/product-oil.jpg" alt="KEILANCE Body Oil" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <img src="photos/site/product-oil.jpg" alt="KEILANCE Body Oil" loading="lazy" class="img-cover">
           </div>
           <div class="product-card-inner">
             <div class="product-number">04</div>
@@ -730,9 +677,9 @@
     <div class="ficus-detail-inner">
       <div class="ficus-top">
         <div class="ficus-text">
-          <span class="section-label" style="color:var(--amber);" data-i18n="ficus-label">Ficus Shining — Featured</span>
+          <span class="section-label text-amber" data-i18n="ficus-label">Ficus Shining — Featured</span>
           <h3 class="ficus-title" data-i18n="ficus-title">地中海の陽光を、<br><em>肌に閉じ込める</em></h3>
-          <p class="body-text" style="max-width:460px;" data-i18n="ficus-body">フランス・グラースの世界最高峰の調香師が手がける特注フレグランス。地中海の陽光・清らかさ・イチジクの芳醇な香りに肌を浸す、唯一無二のホームケア体験。</p>
+          <p class="body-text max-w-md" data-i18n="ficus-body">フランス・グラースの世界最高峰の調香師が手がける特注フレグランス。地中海の陽光・清らかさ・イチジクの芳醇な香りに肌を浸す、唯一無二のホームケア体験。</p>
         </div>
         <div class="ficus-photo-wrap">
           <img src="photos/site/ficus.jpg" alt="Applying KEILANCE Body Milk" class="ficus-photo" loading="lazy">
@@ -762,8 +709,8 @@
 <section class="spa" aria-label="Spa Concept">
   <div class="spa-inner">
     <header class="spa-header reveal">
-      <span class="section-label" style="color:var(--amber-light);" data-i18n="spa-label">Spa Experience</span>
-      <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="spa-title">Hinoki Spa<br><em style="font-size:0.55em; opacity:0.5;">桧木スパ体験</em></h2>
+      <span class="section-label text-amber-light" data-i18n="spa-label">Spa Experience</span>
+      <h2 class="section-title-display text-light" data-i18n="spa-title">Hinoki Spa<br><em class="subtitle-em">桧木スパ体験</em></h2>
     </header>
     <div class="spa-elements">
       <div class="spa-element reveal reveal-delay-1">
@@ -797,9 +744,9 @@
       <div class="film-gradient-overlay"></div>
     </div>
     <div class="brand-film-content reveal">
-      <span class="section-label" style="color:var(--amber-light);">Brand Film</span>
-      <h2 class="section-title-display" style="color:#F8F5F0;">The Art of<br><em>Radiance</em></h2>
-      <p class="body-text" style="color:rgba(248,245,240,0.5); max-width:480px; margin:0 auto 3rem;">
+      <span class="section-label text-amber-light">Brand Film</span>
+      <h2 class="section-title-display text-light">The Art of<br><em>Radiance</em></h2>
+      <p class="body-text text-light-faded max-w-lg mx-auto mb-lg">
         Experience the KEILANCE philosophy — from Hokkaido's pristine landscapes to the precision of our signature treatment ritual.
       </p>
       <button class="film-play-btn" data-video-play aria-label="Play brand film">
@@ -860,7 +807,7 @@
   <div class="manifesto-section-inner">
     <header class="manifesto-section-header reveal">
       <span class="section-label" data-i18n="manifest-label">Brand Manifesto</span>
-      <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="manifest-title">六つの誓い<br><span style="font-size:0.55em; opacity:0.5; font-style:italic;">Six Sacred Vows</span></h2>
+      <h2 class="section-title-display text-light" data-i18n="manifest-title">六つの誓い<br><span class="subtitle-em">Six Sacred Vows</span></h2>
     </header>
 
     <div class="manifesto-vows" role="list">
@@ -920,8 +867,8 @@
 <section class="testimonials" aria-label="Testimonials">
   <div class="testimonials-watermark" aria-hidden="true">声</div>
   <div class="testimonials-inner">
-    <span class="section-label" data-i18n="test-label" style="color:var(--amber-light); text-align:center; display:block;">Client Voices</span>
-    <div class="testimonial-carousel placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Testimonials need real client photos/avatars next to each quote. Currently text-only — no faces. Consider: small circular portrait photos (60x60px) for each client, or at minimum verified badges. Also verify if testimonial names/quotes are real or placeholder copy. If placeholder, collect actual client testimonials with permission to use their name and photo.">
+    <span class="section-label text-amber-light section-label-center" data-i18n="test-label">Client Voices</span>
+    <div class="testimonial-carousel">
       <div class="testimonial-track">
         <div class="testimonial-slide">
           <blockquote class="testimonial-quote" data-i18n="test-1-quote">"After just three sessions, my skin had a luminosity I hadn't seen in years. This isn't skincare — it's transformation."</blockquote>
@@ -958,7 +905,7 @@
       <p class="section-title-jp reveal reveal-delay-1" data-i18n="salon-sub">認定サロン制度</p>
 
       <div class="salon-benefits reveal reveal-delay-2">
-        <div class="salon-benefit placeholder-wrap" data-tooltip="NOTE TO KEICHAN: All 3 salon benefit icons are empty — just showing a thin amber line. Need: elegant minimal icons for each benefit. 1) Exclusive Rights → a shield or key icon, 2) Training & Certification → a certificate/diploma icon, 3) Brand Ecosystem → a connected nodes/network icon. Style: fine line art, amber/gold tone, matching the luxury aesthetic. Size: ~40x40px SVG icons.">
+        <div class="salon-benefit">
           <div class="salon-benefit-icon" aria-hidden="true"></div>
           <div class="salon-benefit-content">
             <div class="salon-benefit-title" data-i18n="benefit1-title">独占販売権</div>
@@ -981,14 +928,14 @@
         </div>
       </div>
 
-      <div class="reveal reveal-delay-3" style="display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:3rem;">
-        <a href="mailto:salon@keilance.com" class="btn-primary">
+      <div class="reveal reveal-delay-3 salon-cta-group">
+        <a href="contact.html" class="btn-primary">
           <span data-i18n="salon-cta1">サロン提携を問い合わせる</span>
           <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
             <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
           </svg>
         </a>
-        <a href="#treatment" class="btn-secondary">
+        <a href="treatment.html" class="btn-secondary">
           <span data-i18n="salon-cta2">施術について</span>
           <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
             <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
@@ -998,7 +945,7 @@
     </div>
 
     <div class="salon-visual reveal reveal-delay-2">
-      <img src="photos/site/products-snow.jpg" alt="KEILANCE products in snow" class="salon-photo" loading="lazy" style="width:100%;border-radius:2px;">
+      <img src="photos/site/products-snow.jpg" alt="KEILANCE products in snow" class="salon-photo salon-photo-full" loading="lazy">
     </div>
   </div>
 </section>
@@ -1007,10 +954,10 @@
 <section class="roadmap" aria-label="Growth Roadmap">
   <div class="roadmap-inner">
     <header class="roadmap-header reveal">
-      <span class="section-label" style="color:var(--amber-light);" data-i18n="road-label">Strategic Vision</span>
-      <h2 class="section-title-display" style="color:#F8F5F0;" data-i18n="road-title">成長ロードマップ<br><em style="font-size:0.5em; opacity:0.4; font-style:italic;">Growth Roadmap</em></h2>
+      <span class="section-label text-amber-light" data-i18n="road-label">Strategic Vision</span>
+      <h2 class="section-title-display text-light" data-i18n="road-title">成長ロードマップ<br><em class="subtitle-em-sm">Growth Roadmap</em></h2>
     </header>
-    <div class="roadmap-phases placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Roadmap is text-only with simple arrow separators. Consider: a more visual timeline — horizontal progress bar with milestone markers, or an infographic-style visualization showing revenue growth curve. Each phase could have a small icon (flag for current, rocket for 3yr, globe for 5yr, crown for 10yr). The dark background works well but needs more visual storytelling.">
+    <div class="roadmap-phases">
       <div class="roadmap-phase reveal reveal-delay-1">
         <div class="phase-marker" data-i18n="phase1-marker">Now</div>
         <div class="phase-revenue">5億円</div>
@@ -1045,10 +992,10 @@
 <!-- ══ BRAND TIMELINE ═══════════════════════════════════════ -->
 <section class="brand-timeline" aria-label="Brand Timeline">
   <div class="timeline-header">
-    <span class="section-label reveal" style="color:var(--amber-light);">Brand Building</span>
-    <h2 class="section-title-display reveal reveal-delay-1" style="color:#F8F5F0;">ブランドの歩み<br><em style="font-size:0.5em; opacity:0.4; font-style:italic;">A Decade of Radiance</em></h2>
+    <span class="section-label reveal text-amber-light">Brand Building</span>
+    <h2 class="section-title-display reveal reveal-delay-1 text-light">ブランドの歩み<br><em class="subtitle-em-sm">A Decade of Radiance</em></h2>
   </div>
-  <div class="timeline-track-wrapper placeholder-wrap" data-tooltip="NOTE TO KEICHAN: Brand timeline (2015-2025) is text dots only — no visual storytelling. Consider: small thumbnail photos at key milestones (2015: Ginza founding, 2017: Guangzhou flagship, 2020: PEELING launch, 2024: NYC NEDESHIKO). Even archival or product photos would add warmth. Also consider a more prominent visual connector line between nodes.">
+  <div class="timeline-track-wrapper">
     <div class="timeline-track">
       <div class="timeline-node reveal">
         <div class="timeline-year">2015</div>
@@ -1109,12 +1056,12 @@
 <section class="global-presence" aria-label="Global Presence">
   <div class="global-presence-inner">
     <div class="presence-header reveal">
-      <span class="section-label" style="color:var(--amber);">Global Presence</span>
+      <span class="section-label text-amber">Global Presence</span>
       <div class="presence-number">19</div>
       <div class="presence-subtitle">アジアから世界へ広がる輝き</div>
     </div>
 
-    <div class="world-map-wrap reveal reveal-delay-1 placeholder-wrap" data-tooltip="NOTE TO KEICHAN: World map is a sparse dot grid with glowing location markers — no city names or labels visible. Consider: adding location name labels (Tokyo, NYC, Guangzhou, etc.) that appear on hover or are always visible. The dot-based map style is unique but could feel more informative. Also consider showing connection lines or arcs between key cities to show expansion flow.">
+    <div class="world-map-wrap reveal reveal-delay-1">
       <svg class="world-map-svg" viewBox="-1 -1 42 22" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="locGlow" cx="50%" cy="50%" r="50%">
@@ -1607,6 +1554,393 @@
 
 <hr class="section-breath" aria-hidden="true">
 
+<!-- ══ KEILANCE APP ═══════════════════════════════════════════ -->
+<section class="app-intro" id="app" aria-label="KEILANCE App">
+  <div class="app-intro-inner">
+    <div class="app-intro-grid">
+      <div class="app-intro-content reveal">
+        <span class="section-label text-amber" data-i18n="app-label">Digital Experience</span>
+        <h2 class="section-title-display" data-i18n="app-title">KEILANCE<br><em>App</em></h2>
+        <p class="section-title-jp" data-i18n="app-sub">あなたの美の旅を、手のひらに。</p>
+        <p class="body-text mt-sm mb-md" data-i18n="app-body">
+          KEILANCEの哲学を、日常の美に。パーソナライズされた施術記録、製品管理、サロン予約を一つのアプリで。北海道乳酸の美白サイクルを、あなたのライフスタイルに溶け込ませる。
+        </p>
+
+        <div class="app-features-list">
+          <div class="app-feature-item reveal reveal-delay-1">
+            <div class="app-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <div class="app-feature-text">
+              <strong data-i18n="app-f1-title">施術トラッキング</strong>
+              <span data-i18n="app-f1-desc">あなたの美白サイクルを記録・可視化。施術前後の変化を写真で比較。</span>
+            </div>
+          </div>
+          <div class="app-feature-item reveal reveal-delay-2">
+            <div class="app-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+            </div>
+            <div class="app-feature-text">
+              <strong data-i18n="app-f2-title">サロン予約</strong>
+              <span data-i18n="app-f2-desc">認定サロンへのシームレスな予約。施術メニュー選択から日時確定まで。</span>
+            </div>
+          </div>
+          <div class="app-feature-item reveal reveal-delay-3">
+            <div class="app-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="app-feature-text">
+              <strong data-i18n="app-f3-title">ホームケアリマインダー</strong>
+              <span data-i18n="app-f3-desc">最適なタイミングでケアを通知。24時間美白サイクルを日常に。</span>
+            </div>
+          </div>
+          <div class="app-feature-item reveal reveal-delay-4">
+            <div class="app-feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.2">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="app-feature-text">
+              <strong data-i18n="app-f4-title">パーソナル美肌カルテ</strong>
+              <span data-i18n="app-f4-desc">肌質診断とAIレコメンド。あなたに最適な製品と施術プランを提案。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-store-buttons reveal reveal-delay-3">
+          <a href="#" class="app-store-btn" aria-label="Download on the App Store">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.32 2.32-2.12 4.49-3.74 4.25z"/>
+            </svg>
+            <div>
+              <span class="app-store-small" data-i18n="app-ios-small">Download on the</span>
+              <span class="app-store-big">App Store</span>
+            </div>
+          </a>
+          <a href="#" class="app-store-btn" aria-label="Get it on Google Play">
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+              <path d="M1 1.42v19.16L11.29 11 1 1.42zM14.34 8.03L3.27.72l9.73 9.73 1.34-2.42zM14.34 13.97l-1.34-2.42L3.27 21.28l11.07-7.31zM19.05 10.16l-3.17-1.76L13.72 11l2.16 2.6 3.17-1.76c.61-.34.61-1.34 0-1.68z"/>
+            </svg>
+            <div>
+              <span class="app-store-small" data-i18n="app-android-small">Get it on</span>
+              <span class="app-store-big">Google Play</span>
+            </div>
+          </a>
+        </div>
+
+        <p class="app-coming-soon reveal reveal-delay-4" data-i18n="app-coming-soon">Coming Soon — 2026</p>
+      </div>
+
+      <div class="app-intro-visual reveal reveal-delay-2">
+        <div class="app-phone-mockup">
+          <div class="app-phone-frame">
+            <div class="app-phone-notch"></div>
+            <div class="app-phone-screen">
+              <div class="app-screen-header">
+                <span class="app-screen-logo">K</span>
+                <span class="app-screen-title">KEILANCE</span>
+              </div>
+              <div class="app-screen-card">
+                <div class="app-screen-card-label">次の施術</div>
+                <div class="app-screen-card-value">Hokkaido Lactic Pelling</div>
+                <div class="app-screen-card-date">2026.04.15 — Ginza Salon</div>
+              </div>
+              <div class="app-screen-progress">
+                <div class="app-screen-progress-label">美白サイクル進捗</div>
+                <div class="app-screen-progress-bar">
+                  <div class="app-screen-progress-fill"></div>
+                </div>
+                <div class="app-screen-progress-pct">72%</div>
+              </div>
+              <div class="app-screen-grid">
+                <div class="app-screen-tile">施術記録</div>
+                <div class="app-screen-tile">予約</div>
+                <div class="app-screen-tile">製品</div>
+                <div class="app-screen-tile">肌カルテ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-breath" aria-hidden="true">
+
+<!-- ══ INGREDIENT STORY ═══════════════════════════════════════ -->
+<section class="ingredient-story" aria-label="Ingredient Journey">
+  <div class="ingredient-story-inner">
+    <header class="ingredient-story-header reveal">
+      <span class="section-label text-amber-light" data-i18n="ingr-story-label">Ingredient Journey</span>
+      <h2 class="section-title-display text-light" data-i18n="ingr-story-title">北海道から<br>あなたの肌へ</h2>
+      <p class="section-title-jp" data-i18n="ingr-story-sub">From Hokkaido to Your Skin</p>
+    </header>
+
+    <div class="ingredient-journey-track">
+      <div class="journey-step reveal reveal-delay-1">
+        <div class="journey-step-visual">
+          <div class="journey-step-img" style="background:linear-gradient(135deg, #E8E4DC 0%, #D4CFC4 100%);"></div>
+          <div class="journey-step-num">01</div>
+        </div>
+        <div class="journey-step-content">
+          <h3 data-i18n="journey-1-title">北海道の大地</h3>
+          <p data-i18n="journey-1-text">世界有数の清浄な環境から生まれる、原産地固有の乳酸菌株。北海道の厳しい寒さが、他にはない菌株の特性を育む。</p>
+        </div>
+      </div>
+      <div class="journey-connector" aria-hidden="true"></div>
+      <div class="journey-step reveal reveal-delay-2">
+        <div class="journey-step-visual">
+          <div class="journey-step-img" style="background:linear-gradient(135deg, #DCD8D0 0%, #C8C4BC 100%);"></div>
+          <div class="journey-step-num">02</div>
+        </div>
+        <div class="journey-step-content">
+          <h3 data-i18n="journey-2-title">低温発酵技術</h3>
+          <p data-i18n="journey-2-text">独自の低温発酵プロセスにより、乳酸の純度と活性を最大限に引き出す。特許技術により複製不可能。</p>
+        </div>
+      </div>
+      <div class="journey-connector" aria-hidden="true"></div>
+      <div class="journey-step reveal reveal-delay-3">
+        <div class="journey-step-visual">
+          <div class="journey-step-img" style="background:linear-gradient(135deg, #D0CCC4 0%, #BCB8B0 100%);"></div>
+          <div class="journey-step-num">03</div>
+        </div>
+        <div class="journey-step-content">
+          <h3 data-i18n="journey-3-title">精密処方</h3>
+          <p data-i18n="journey-3-text">5大美白ターゲット成分を最適な比率で配合。医学博士監修のもと、安全性と効果を両立。</p>
+        </div>
+      </div>
+      <div class="journey-connector" aria-hidden="true"></div>
+      <div class="journey-step reveal reveal-delay-4">
+        <div class="journey-step-visual">
+          <div class="journey-step-img" style="background:linear-gradient(135deg, #C4C0B8 0%, #B0ACA4 100%);"></div>
+          <div class="journey-step-num">04</div>
+        </div>
+        <div class="journey-step-content">
+          <h3 data-i18n="journey-4-title">サロンへ</h3>
+          <p data-i18n="journey-4-text">認定サロンのプロフェッショナルの手を通じて、あなたの肌に届けられる。9ステップの美白儀式の始まり。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCT COMPARISON ═════════════════════════════════════ -->
+<section class="product-compare" aria-label="Product Comparison">
+  <div class="product-compare-inner">
+    <header class="product-compare-header reveal">
+      <span class="section-label" data-i18n="compare-label">Compare</span>
+      <h2 class="section-title-display" data-i18n="compare-title">製品比較<br><em class="subtitle-em">Find Your Ritual</em></h2>
+    </header>
+
+    <div class="compare-table-wrap reveal reveal-delay-1">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>
+              <div class="compare-th-name">Hokkaido Lactic<br>Pelling</div>
+              <div class="compare-th-type" data-i18n="ct-type-pro">Professional</div>
+            </th>
+            <th>
+              <div class="compare-th-name">Ficus<br>Shining</div>
+              <div class="compare-th-type" data-i18n="ct-type-home">Home Care</div>
+            </th>
+            <th>
+              <div class="compare-th-name">EXOQUEEN</div>
+              <div class="compare-th-type" data-i18n="ct-type-med">Medical Grade</div>
+            </th>
+            <th>
+              <div class="compare-th-name">Amber</div>
+              <div class="compare-th-type" data-i18n="ct-type-long">Longevity</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="compare-row-label" data-i18n="ct-row-target">対象</td>
+            <td data-i18n="ct-hlp-target">全身美白</td>
+            <td data-i18n="ct-fs-target">デイリーケア</td>
+            <td data-i18n="ct-eq-target">エイジングケア</td>
+            <td data-i18n="ct-am-target">長期ウェルネス</td>
+          </tr>
+          <tr>
+            <td class="compare-row-label" data-i18n="ct-row-key">核心成分</td>
+            <td data-i18n="ct-hlp-key">北海道乳酸 6%</td>
+            <td data-i18n="ct-fs-key">地中海イチジク</td>
+            <td data-i18n="ct-eq-key">エクソソーム</td>
+            <td data-i18n="ct-am-key">植物由来複合体</td>
+          </tr>
+          <tr>
+            <td class="compare-row-label" data-i18n="ct-row-use">使用場所</td>
+            <td data-i18n="ct-hlp-use">認定サロン</td>
+            <td data-i18n="ct-fs-use">自宅</td>
+            <td data-i18n="ct-eq-use">サロン + 自宅</td>
+            <td data-i18n="ct-am-use">自宅</td>
+          </tr>
+          <tr>
+            <td class="compare-row-label" data-i18n="ct-row-result">効果実感</td>
+            <td data-i18n="ct-hlp-result">即日〜</td>
+            <td data-i18n="ct-fs-result">3日〜</td>
+            <td data-i18n="ct-eq-result">72時間〜</td>
+            <td data-i18n="ct-am-result">28日〜</td>
+          </tr>
+          <tr>
+            <td class="compare-row-label" data-i18n="ct-row-price">価格帯</td>
+            <td>¥30,000 — ¥80,000+</td>
+            <td>TBD</td>
+            <td>TBD</td>
+            <td>TBD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ BOOKING ════════════════════════════════════════════════ -->
+<section class="booking-section" aria-label="Treatment Booking">
+  <div class="booking-inner">
+    <div class="booking-grid">
+      <div class="booking-content reveal">
+        <span class="section-label text-amber-light" data-i18n="book-label">Reservation</span>
+        <h2 class="section-title-display text-light" data-i18n="book-title">施術予約<br><em class="subtitle-em">Book Your Treatment</em></h2>
+        <p class="body-text text-light-muted mb-sm" data-i18n="book-body">
+          KEILANCEの施術は完全予約制。あなたのためだけに用意された時間と空間で、最高の美白体験を。
+        </p>
+      </div>
+      <div class="booking-form-wrap reveal reveal-delay-1">
+        <form class="booking-form" onsubmit="return false;">
+          <div class="booking-field">
+            <label data-i18n="book-name-label">お名前</label>
+            <input type="text" placeholder="Name" aria-label="Name">
+          </div>
+          <div class="booking-field">
+            <label data-i18n="book-email-label">メールアドレス</label>
+            <input type="email" placeholder="email@example.com" aria-label="Email">
+          </div>
+          <div class="booking-field">
+            <label data-i18n="book-salon-label">サロン選択</label>
+            <select aria-label="Select salon">
+              <option value="" data-i18n="book-salon-default">サロンを選択してください</option>
+              <option>Tokyo · Ginza (HQ)</option>
+              <option>Guangzhou (Flagship)</option>
+              <option>New York · Manhattan</option>
+              <option>Los Angeles</option>
+              <option>Toronto</option>
+            </select>
+          </div>
+          <div class="booking-field">
+            <label data-i18n="book-treatment-label">施術メニュー</label>
+            <select aria-label="Select treatment">
+              <option value="" data-i18n="book-treatment-default">メニューを選択してください</option>
+              <option>Hokkaido Lactic Pelling — Full Body</option>
+              <option>Hokkaido Lactic Pelling — Half Body</option>
+              <option>EXOQUEEN — Facial</option>
+              <option>Ficus Shining — Consultation</option>
+            </select>
+          </div>
+          <div class="booking-field">
+            <label data-i18n="book-date-label">希望日</label>
+            <input type="date" aria-label="Preferred date">
+          </div>
+          <button type="submit" class="btn-primary btn-full">
+            <span data-i18n="book-submit">予約リクエストを送信</span>
+            <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+              <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ JOURNAL / BLOG TEASER ═════════════════════════════════ -->
+<section class="journal-section" aria-label="The Brightening Journal">
+  <div class="journal-inner">
+    <header class="journal-header reveal">
+      <span class="section-label" data-i18n="journal-label">The Brightening Journal</span>
+      <h2 class="section-title-display" data-i18n="journal-title">美白の知恵<br><em class="subtitle-em">Insights & Science</em></h2>
+    </header>
+
+    <div class="journal-grid">
+      <article class="journal-card reveal reveal-delay-1">
+        <div class="journal-card-img" style="background:linear-gradient(135deg, #E8E4DC 0%, #D4CFC4 100%);"></div>
+        <div class="journal-card-content">
+          <span class="journal-card-tag" data-i18n="jc-tag-science">Science</span>
+          <h3 class="journal-card-title" data-i18n="jc-1-title">乳酸と美白の科学</h3>
+          <p class="journal-card-excerpt" data-i18n="jc-1-excerpt">北海道産乳酸がなぜ他のAHA成分と異なるのか。低温発酵がもたらす分子構造の違いと、肌への浸透メカニズムを解説。</p>
+          <a href="#" class="journal-card-link" data-i18n="jc-read">Read More →</a>
+        </div>
+      </article>
+      <article class="journal-card reveal reveal-delay-2">
+        <div class="journal-card-img" style="background:linear-gradient(135deg, #DCD8D0 0%, #C8C4BC 100%);"></div>
+        <div class="journal-card-content">
+          <span class="journal-card-tag" data-i18n="jc-tag-routine">Routine</span>
+          <h3 class="journal-card-title" data-i18n="jc-2-title">春のホームケアルーティン</h3>
+          <p class="journal-card-excerpt" data-i18n="jc-2-excerpt">紫外線が強まる季節に。施術後の美白効果を最大限に維持するための、プロが教えるデイリーケア。</p>
+          <a href="#" class="journal-card-link" data-i18n="jc-read">Read More →</a>
+        </div>
+      </article>
+      <article class="journal-card reveal reveal-delay-3">
+        <div class="journal-card-img" style="background:linear-gradient(135deg, #D0CCC4 0%, #BCB8B0 100%);"></div>
+        <div class="journal-card-content">
+          <span class="journal-card-tag" data-i18n="jc-tag-interview">Interview</span>
+          <h3 class="journal-card-title" data-i18n="jc-3-title">住吉医師が語る全身美白の未来</h3>
+          <p class="journal-card-excerpt" data-i18n="jc-3-excerpt">KEILANCE医学監修・住吉周子医師に聞く、ボディブライトニングの最前線と次世代テクノロジー。</p>
+          <a href="#" class="journal-card-link" data-i18n="jc-read">Read More →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ═════════════════════════════════════════════ -->
+<section class="newsletter-section" aria-label="Newsletter">
+  <div class="newsletter-inner">
+    <div class="newsletter-content reveal">
+      <h2 class="newsletter-title" data-i18n="news-title">美の最新情報をお届け</h2>
+      <p class="newsletter-text" data-i18n="news-text">新製品、サロンイベント、美白の科学。月に一度、KEILANCEからのレター。</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" class="newsletter-input" placeholder="your@email.com" aria-label="Email address" required>
+        <button type="submit" class="newsletter-btn">
+          <span data-i18n="news-btn">Subscribe</span>
+          <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
+            <path d="M0 4.5H12M8.5 1L12.5 4.5L8.5 8" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </button>
+      </form>
+      <p class="newsletter-privacy" data-i18n="news-privacy">プライバシーを尊重します。いつでも解除可能。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSTAGRAM FEED ════════════════════════════════════════ -->
+<section class="instagram-section" aria-label="Instagram">
+  <div class="instagram-inner">
+    <header class="instagram-header reveal">
+      <span class="section-label" data-i18n="ig-label">@keilance_official</span>
+      <h2 class="section-title-display" data-i18n="ig-title">Instagram</h2>
+    </header>
+    <div class="instagram-grid reveal reveal-delay-1">
+      <a href="#" class="ig-tile" aria-label="Instagram post 1"><div class="ig-tile-img" style="background:linear-gradient(135deg, #E8E4DC 0%, #C8B498 100%);"></div></a>
+      <a href="#" class="ig-tile" aria-label="Instagram post 2"><div class="ig-tile-img" style="background:linear-gradient(135deg, #D4CFC4 0%, #B8A080 100%);"></div></a>
+      <a href="#" class="ig-tile" aria-label="Instagram post 3"><div class="ig-tile-img" style="background:linear-gradient(135deg, #DCD8D0 0%, #C8C4BC 100%);"></div></a>
+      <a href="#" class="ig-tile" aria-label="Instagram post 4"><div class="ig-tile-img" style="background:linear-gradient(135deg, #C8C4BC 0%, #A89880 100%);"></div></a>
+      <a href="#" class="ig-tile" aria-label="Instagram post 5"><div class="ig-tile-img" style="background:linear-gradient(135deg, #E0DCD4 0%, #B8B4AC 100%);"></div></a>
+      <a href="#" class="ig-tile" aria-label="Instagram post 6"><div class="ig-tile-img" style="background:linear-gradient(135deg, #D0CCC4 0%, #C8B498 100%);"></div></a>
+    </div>
+  </div>
+</section>
+
 <!-- ══ CONTACT ═══════════════════════════════════════════════ -->
 <section class="contact-section" id="contact" aria-label="Contact">
   <div class="contact-inner">
@@ -1621,7 +1955,7 @@
       </div>
       <div class="contact-item">
         <span class="contact-label" data-i18n="c-tel-label">Phone</span>
-        <span class="contact-value"><a href="tel:0368227983">03-6822-7983</a><span style="font-size:0.72rem; color:var(--text-muted);" data-i18n="c-tel-hours"> （平日 9:00〜18:00）</span></span>
+        <span class="contact-value"><a href="tel:0368227983">03-6822-7983</a><span class="tel-hours" data-i18n="c-tel-hours"> （平日 9:00〜18:00）</span></span>
       </div>
       <div class="contact-item">
         <span class="contact-label" data-i18n="c-access-label">Access</span>
@@ -1641,10 +1975,10 @@
       <div class="location-list">
         <span class="location-item">🇯🇵 Tokyo · Ginza (HQ)</span>
         <span class="location-item">🇨🇳 Guangzhou (Flagship)</span>
-        <span class="location-item">🇺🇸 New York · Manhattan<br><em style="font-size:0.8em; opacity:0.6;">NEDESHIKO</em></span>
+        <span class="location-item">🇺🇸 New York · Manhattan<br><em class="nedeshiko-label">NEDESHIKO</em></span>
         <span class="location-item">🇺🇸 Los Angeles</span>
         <span class="location-item">🇨🇦 Toronto</span>
-        <span class="location-item" style="color:var(--amber);">+ 19 Countries &amp; Regions</span>
+        <span class="location-item location-highlight">+ 19 Countries &amp; Regions</span>
       </div>
     </div>
   </div>
@@ -1662,25 +1996,25 @@
       <nav>
         <div class="footer-col-title" data-i18n="foot-col-nav">Navigation</div>
         <ul class="footer-links">
-          <li><a href="#philosophy" data-i18n="nav-philosophy">Philosophy</a></li>
-          <li><a href="#aesthetics" data-i18n="nav-aesthetics">Aesthetics</a></li>
-          <li><a href="#treatment"  data-i18n="nav-treatment">Treatment</a></li>
-          <li><a href="#products"   data-i18n="nav-products">Products</a></li>
-          <li><a href="#salon"      data-i18n="nav-salon">Salon</a></li>
-          <li><a href="#contact"    data-i18n="nav-contact">Contact</a></li>
+          <li><a href="philosophy.html" data-i18n="nav-philosophy">Philosophy</a></li>
+          <li><a href="aesthetics.html" data-i18n="nav-aesthetics">Aesthetics</a></li>
+          <li><a href="treatment.html"  data-i18n="nav-treatment">Treatment</a></li>
+          <li><a href="products.html"   data-i18n="nav-products">Products</a></li>
+          <li><a href="salon.html"      data-i18n="nav-salon">Salon</a></li>
+          <li><a href="contact.html"    data-i18n="nav-contact">Contact</a></li>
         </ul>
       </nav>
       <nav>
         <div class="footer-col-title" data-i18n="foot-col-prod">Products</div>
         <ul class="footer-links">
-          <li><a href="#products">Hokkaido Lactic Pelling</a></li>
-          <li><a href="#products">Ficus Shining</a></li>
-          <li><a href="#products">EXOQUEEN</a></li>
-          <li><a href="#products">Amber</a></li>
+          <li><a href="products/hokkaido-lactic-pelling.html">Hokkaido Lactic Pelling</a></li>
+          <li><a href="products/ficus-shining.html">Ficus Shining</a></li>
+          <li><a href="products/exoqueen.html">EXOQUEEN</a></li>
+          <li><a href="products/amber.html">Amber</a></li>
         </ul>
-        <div style="margin-top:2rem;">
+        <div class="footer-extra-block">
           <div class="footer-col-title" data-i18n="foot-col-medical">Medical Supervision</div>
-          <p style="font-size:0.72rem; font-weight:300; color:rgba(248,245,240,0.35); line-height:1.8;" data-i18n="foot-medical-text">医学博士<br>住吉周子医師<br>監修・提携</p>
+          <p class="footer-medical-text" data-i18n="foot-medical-text">医学博士<br>住吉周子医師<br>監修・提携</p>
         </div>
       </nav>
       <div>
@@ -1690,7 +2024,7 @@
           <li><a href="mailto:info@keilance.com">info@keilance.com</a></li>
           <li><a href="mailto:salon@keilance.com">salon@keilance.com</a></li>
         </ul>
-        <div style="margin-top:2rem;">
+        <div class="footer-extra-block">
           <div class="footer-col-title" data-i18n="foot-col-markets">Markets</div>
           <ul class="footer-links">
             <li><a href="#">Japan · China</a></li>

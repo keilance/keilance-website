@@ -5,6 +5,7 @@ keilance_tmall/
 .DS_Store
 ._*
 keilance 官方拍摄素材/
+assets-local/
 
 # Large raw assets (not for GitHub)
 *.mov
